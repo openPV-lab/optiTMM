@@ -4,6 +4,10 @@
 
 # optiTMM
 
+[![Docs](https://github.com/openPV-lab/optiTMM/actions/workflows/documentation.yaml/badge.svg)](https://openpv-lab.github.io/optiTMM/)
+
+📖 **Documentation: https://openpv-lab.github.io/optiTMM/**
+
 JAX transfer-matrix optics for thin-film and tandem solar cells (OPV, perovskite, Si, tandems), and the future optics engine behind [optimPV](https://github.com/openPV-lab/optimPV)'s transfer-matrix agent.
 
 * Reflectance, transmittance and absorptance of each layer for coherent and incoherent layers anywhere in the stack, at any angle, with s, p or unpolarized light, lit from the front or the back.
@@ -65,7 +69,7 @@ Materials are `nk_<name>.txt` files (header `lambda n k`, wavelength in m) or di
 
 ## Documentation
 
-The user documentation (installation, getting started, user guide, notebooks, theory, validation and API reference) is a Sphinx site in [`docs/source`](docs/source), built and published to GitHub Pages by the `Docs` workflow on pushes to `main`. To build it locally:
+The user documentation (installation, getting started, user guide, notebooks, theory, validation and API reference) is online at **https://openpv-lab.github.io/optiTMM/**. It is a Sphinx site in [`docs/source`](docs/source), built and published to GitHub Pages by the `Docs` workflow on pushes to `main`. To build it locally:
 
 ```bash
 uv sync --extra docs --extra plot
