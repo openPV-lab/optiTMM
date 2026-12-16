@@ -34,7 +34,7 @@ def _cmd_run(args) -> int:
     """
     run = load_run(args.file)
     result = run.solve()
-    sweep = run.run_sweep(run.sweep.layer, run.sweep.values) if run.sweep else None
+    sweep = run.run_sweep() if run.sweep else None
     outdir = Path(args.out) if args.out else Path(args.file).with_suffix("")
     written = write_outputs(result, outdir, source=args.file, sweep=sweep, plot=args.plot)
     if result.has_illumination:

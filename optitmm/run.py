@@ -36,8 +36,7 @@ class IncoherentApproximationWarning(UserWarning):
 def check_passive(stack: Stack, R, T, A, tol: float = 1e-9) -> bool:
     """Warn if R, T or a layer absorptance is non-physical; return whether all pass.
 
-    R and T must lie in [0, 1] and every layer absorptance must be >= 0, within the
-    tolerance. On a violation an :class:`IncoherentApproximationWarning` naming the
+    R, T and every layer absorptance must lie in [0, 1], within the tolerance. On a violation an :class:`IncoherentApproximationWarning` naming the
     stack's incoherent layers is issued.
 
     Coherent stacks never trigger this (exact theory). The incoherent treatment
@@ -71,7 +70,7 @@ def check_passive(stack: Stack, R, T, A, tol: float = 1e-9) -> bool:
     R, T, A = (np.asarray(x) for x in (R, T, A))
     tol = max(tol, 1e3 * float(np.finfo(R.dtype).eps))  # float32 rounding is ~1e-7
     bad = (np.min(R) < -tol or np.max(R) > 1 + tol or np.min(T) < -tol or np.max(T) > 1 + tol
-           or np.min(A) < -tol)
+           or np.min(A) < -tol or np.max(A) > 1 + tol)
     if bad:
         inc = [name for name, flag in zip(stack.names, stack.incoherent) if flag]
         warnings.warn(
@@ -282,8 +281,9 @@ class Run:
         Uniform output grid spacing for profiles, in m; overrides
         ``points_per_layer``. Default is None.
     sweep : SweepSpec or None, optional
-        Sweep to run alongside the solve (the command-line interface passes it to
-        :meth:`run_sweep`). Default is None.
+        Default sweep of :meth:`run_sweep`, which uses it when called without
+        arguments (as the command-line interface does). :meth:`solve` ignores it.
+        Default is None.
 
     Raises
     ------
@@ -457,7 +457,7 @@ class Run:
             check_passive(self.stack, optics.R, optics.T, optics.A)
         return RunResult(self, optics, self.illumination_spectrum(), self.photopic_spectrum())
 
-    def run_sweep(self, layer: str | int, thicknesses) -> "SweepResult":
+    def run_sweep(self, layer: str | int | None = None, thicknesses=None) -> "SweepResult":
         """Solve for each thickness of one layer in a single compiled, vmapped call.
 
         A swept layer marked incoherent is solved coherently below 1 um, so the values
@@ -467,16 +467,28 @@ class Run:
 
         Parameters
         ----------
-        layer : str or int
-            Name or index of the swept layer.
-        thicknesses : array_like
-            Thicknesses of that layer, in m, shape ``(N,)``.
+        layer : str or int, optional
+            Name or index of the swept layer. Default is the layer of the run's own
+            :attr:`sweep`.
+        thicknesses : array_like, optional
+            Thicknesses of that layer, in m, shape ``(N,)``. Default is the values of
+            the run's own :attr:`sweep`.
 
         Returns
         -------
         result : SweepResult
             R, T and A for every thickness, with the sweep axis first.
+
+        Raises
+        ------
+        ValueError
+            If ``layer`` or ``thicknesses`` is not given and the run defines no sweep.
         """
+        if layer is None or thicknesses is None:
+            if self.sweep is None:
+                raise ValueError("run_sweep needs a layer and thicknesses, or a Run with a sweep")
+            layer = self.sweep.layer if layer is None else layer
+            thicknesses = self.sweep.values if thicknesses is None else thicknesses
         i = self.stack.index(layer)
         values = np.asarray(thicknesses, dtype=float)
         n, d, n_in, n_out, wl = self.arrays()

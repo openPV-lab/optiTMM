@@ -96,6 +96,29 @@ def test_sweep_matches_individual_solves(data_dir):
         assert j == pytest.approx(single.jsc_subcells["cell"], rel=1e-10)
 
 
+def test_run_sweep_defaults_to_the_runs_own_sweep(data_dir):
+    from optitmm.run import SweepSpec
+    values = np.array([80e-9, 150e-9])
+    run = Run(opv_stack(), WL, materials_dir=data_dir, sweep=SweepSpec("Absorber", values))
+    default, explicit = run.run_sweep(), run.run_sweep("Absorber", values)
+    np.testing.assert_array_equal(default.R, explicit.R)
+    assert default.layer == "Absorber"
+    np.testing.assert_array_equal(run.run_sweep(thicknesses=values[:1]).R, explicit.R[:1])
+    with pytest.raises(ValueError, match="needs a layer"):
+        Run(opv_stack(), WL, materials_dir=data_dir).run_sweep()
+
+
+def test_check_passive_flags_absorptance_above_one():
+    from optitmm.run import IncoherentApproximationWarning, check_passive
+    stack = opv_stack()
+    ok = np.zeros((1, 4, 3))
+    assert check_passive(stack, np.full(3, 0.1), np.full(3, 0.1), ok)
+    bad = ok.copy()
+    bad[0, 2, 1] = 1.01
+    with pytest.warns(IncoherentApproximationWarning):
+        assert not check_passive(stack, np.full(3, 0.1), np.full(3, 0.1), bad)
+
+
 def test_avt_and_lue(data_dir):
     stack = Stack([Layer("TCO", 100e-9), Layer("Absorber", 60e-9), Layer("TCO", 100e-9, name="top")],
                   incident="Air", exit="Glass")

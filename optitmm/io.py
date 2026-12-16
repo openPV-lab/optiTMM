@@ -78,7 +78,7 @@ def write_generation_profiles(result: RunResult, outdir: Path) -> list[Path]:
     return written
 
 
-def summary_lines(result: RunResult, sweep: SweepResult | None = None) -> list[str]:
+def summary_lines(result: RunResult) -> list[str]:
     """Lines of ``summary.txt``: Jsc_max values, current mismatch, AVT and LUE.
 
     The first lines are comments giving the stack and the current units (A/m^2). Each
@@ -90,8 +90,6 @@ def summary_lines(result: RunResult, sweep: SweepResult | None = None) -> list[s
     ----------
     result : RunResult
         The forward-solve result.
-    sweep : SweepResult, optional
-        Accepted but not used. Default is None.
 
     Returns
     -------
@@ -169,7 +167,7 @@ def write_outputs(result: RunResult, outdir: str | os.PathLike, source: str | os
     if result.has_illumination:
         written += write_generation_profiles(result, outdir)
     summary = outdir / "summary.txt"
-    summary.write_text("\n".join(summary_lines(result, sweep)) + "\n")
+    summary.write_text("\n".join(summary_lines(result)) + "\n")
     written.append(summary)
     if sweep is not None and result.has_illumination:
         written.append(outdir / "sweep.txt")

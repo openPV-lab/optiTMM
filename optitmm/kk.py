@@ -67,7 +67,7 @@ def kk_matrix(source, target) -> np.ndarray:
     ----------
     source : array_like
         Energies on which ``f`` is given, shape ``(S,)``; must be strictly
-        increasing and positive.
+        increasing and non-negative.
     target : array_like
         Energies at which ``g`` is evaluated, shape ``(T,)``, in the same unit
         as ``source``.
