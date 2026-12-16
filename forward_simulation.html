@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forward simulation &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="YAML run files and the command line" href="yaml_and_cli.html" />
+    <link rel="prev" title="Materials" href="materials.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Forward simulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#stacks-and-layers">Stacks and layers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#coherent-and-incoherent-layers">Coherent and incoherent layers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#run-options">Run options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#results">Results</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#profiles-inside-layers">Profiles inside layers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sweeps">Sweeps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#jax-gradients-batching-and-precision">JAX: gradients, batching and precision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#notes-on-the-physics">Notes on the physics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Forward simulation</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/forward_simulation.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="forward-simulation">
+<h1>Forward simulation<a class="headerlink" href="#forward-simulation" title="Link to this heading"></a></h1>
+<p>A forward simulation computes how a known stack reflects, transmits and absorbs light. This page goes through the options of <code class="xref py py-class docutils literal notranslate"><span class="pre">Stack</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Run</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">RunResult</span></code>. The snippets run from the repository root and build on this stack:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">optitmm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ot</span>
+
+<span class="n">stack</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Stack</span><span class="p">([</span><span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"glass"</span><span class="p">,</span> <span class="mf">1.1e-3</span><span class="p">,</span> <span class="n">coherent</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"ITO"</span><span class="p">,</span> <span class="mf">110e-9</span><span class="p">),</span>
+                  <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"PTAA"</span><span class="p">,</span> <span class="mf">20e-9</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"MAPI"</span><span class="p">,</span> <span class="mf">500e-9</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"C60_1"</span><span class="p">,</span> <span class="mf">30e-9</span><span class="p">),</span>
+                  <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"BCP"</span><span class="p">,</span> <span class="mf">8e-9</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"Ag"</span><span class="p">,</span> <span class="mf">100e-9</span><span class="p">)])</span>
+<span class="n">wl</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">wavelength_range</span><span class="p">(</span><span class="mf">350e-9</span><span class="p">,</span> <span class="mf">800e-9</span><span class="p">,</span> <span class="mf">2e-9</span><span class="p">)</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Run</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">materials_dir</span><span class="o">=</span><span class="s2">"data/simsalabim"</span><span class="p">,</span> <span class="n">subcells</span><span class="o">=</span><span class="p">{</span><span class="s2">"perovskite"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"MAPI"</span><span class="p">]})</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+<section id="stacks-and-layers">
+<h2>Stacks and layers<a class="headerlink" href="#stacks-and-layers" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Layer names</strong> default to the material name. Repeated materials get a suffix (<code class="docutils literal notranslate"><span class="pre">ITO</span></code>, <code class="docutils literal notranslate"><span class="pre">ITO_2</span></code>), or you can set <code class="docutils literal notranslate"><span class="pre">name=</span></code>. Names are how subcells, results and sweeps refer to layers.</p></li>
+<li><p><strong>Incident and exit media</strong> default to <code class="docutils literal notranslate"><span class="pre">Air</span></code>. They are semi-infinite. The medium light comes from must be non-absorbing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stack.reversed()</span></code> gives the same stack seen from the other side.</p></li>
+</ul>
+<section id="coherent-and-incoherent-layers">
+<h3>Coherent and incoherent layers<a class="headerlink" href="#coherent-and-incoherent-layers" title="Link to this heading"></a></h3>
+<p>Light reflected inside a <strong>coherent</strong> layer interferes; optiTMM tracks field amplitudes and phases through it. Inside an <strong>incoherent</strong> layer the phase is effectively random (thickness variation across the light spot, or a layer much thicker than the coherence length), so only intensities are tracked. Mark glass substrates and Si wafers incoherent (<code class="docutils literal notranslate"><span class="pre">coherent=False</span></code>). Leave thin films coherent.</p>
+<p>Incoherent layers can sit anywhere in the stack, for example a wafer between two thin-film stacks.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Layers thinner than 1 µm are <strong>always solved coherently</strong>, even when marked incoherent, and optiTMM warns when it does this. The incoherent treatment can give non-physical results (R &lt; 0, A &lt; 0) for thin absorbing layers, and a sub-micron layer is not incoherent under sunlight anyway. See <a class="reference internal" href="validation.html"><span class="doc">Validating optiTMM</span></a>.</p>
+</div>
+</section>
+</section>
+<section id="run-options">
+<h2>Run options<a class="headerlink" href="#run-options" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wavelengths</span></code></p></td>
+<td><p>300–1000 nm, 1 nm</p></td>
+<td><p>vacuum wavelengths in m; <code class="docutils literal notranslate"><span class="pre">ot.wavelength_range(start,</span> <span class="pre">stop,</span> <span class="pre">step)</span></code> builds a grid</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">materials_dir</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>where <code class="docutils literal notranslate"><span class="pre">nk_&lt;name&gt;.txt</span></code> and spectra are found</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">illumination</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;AM15G&quot;</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">I</span></code> file name or path, a <code class="xref py py-class docutils literal notranslate"><span class="pre">Spectrum</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for optics only</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">angle_deg</span></code></p></td>
+<td><p>0</p></td>
+<td><p>angle of incidence in the incident medium, in degrees, 0 ≤ θ &lt; 90</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">polarization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;unpolarized&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;s&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;p&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;unpolarized&quot;</span></code> (the mean of s and p)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">illumination_side</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;front&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;back&quot;</span></code> lights the stack from the exit medium</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">subcells</span></code></p></td>
+<td><p>none</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">[layer,</span> <span class="pre">…]}</span></code>: contiguous layers whose absorption is photocurrent</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photopic</span></code></p></td>
+<td><p>none</p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">photopic</span></code> file; enables AVT and LUE</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">points_per_layer</span></code>, <code class="docutils literal notranslate"><span class="pre">profile_step</span></code></p></td>
+<td><p>100, none</p></td>
+<td><p>the grid used for profile outputs (the profiles themselves are analytic)</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Back illumination</strong> solves the reversed stack and maps everything back, so all outputs stay in the original front-to-back order and positions. Bifacial cells or semi-transparent cells lit from the rear are simulated this way:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rear</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Run</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">materials_dir</span><span class="o">=</span><span class="s2">"data/simsalabim"</span><span class="p">,</span> <span class="n">illumination_side</span><span class="o">=</span><span class="s2">"back"</span><span class="p">,</span>
+              <span class="n">illumination</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">angle_deg</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">polarization</span><span class="o">=</span><span class="s2">"s"</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading"></a></h2>
+<p><code class="xref py py-class docutils literal notranslate"><span class="pre">RunResult</span></code> returns NumPy arrays and floats in SI units:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Shape</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">R</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
+<td><p>(W,)</p></td>
+<td><p>reflectance and transmittance</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></td>
+<td><p>(L, W)</p></td>
+<td><p>absorptance of every layer, in stack order</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">absorptance</span></code></p></td>
+<td><p>dict</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{layer:</span> <span class="pre">(W,)}</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">subcell_absorptance()</span></code></p></td>
+<td><p>dict</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{subcell:</span> <span class="pre">(W,)}</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parasitic_absorptance</span></code></p></td>
+<td><p>(W,)</p></td>
+<td><p>absorptance outside all subcells</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photon_flux</span></code></p></td>
+<td><p>(W,)</p></td>
+<td><p>incident photon flux, m⁻² s⁻¹ m⁻¹</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jsc_layers</span></code>, <code class="docutils literal notranslate"><span class="pre">jsc_subcells</span></code></p></td>
+<td><p>dict</p></td>
+<td><p>Jsc_max in A m⁻², assuming one collected carrier per absorbed photon</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jsc_parasitic</span></code></p></td>
+<td><p>float</p></td>
+<td><p>current lost to parasitic absorption</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">current_mismatch</span></code></p></td>
+<td><p>float</p></td>
+<td><p>max − min subcell Jsc_max (≥ 2 subcells)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">avt</span></code>, <code class="docutils literal notranslate"><span class="pre">lue</span></code></p></td>
+<td><p>float</p></td>
+<td><p>average visible transmittance and light-utilisation efficiency (needs <code class="docutils literal notranslate"><span class="pre">photopic</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>R + T + ΣA = 1 at every wavelength. AVT = ∫ I V T dλ / ∫ I V dλ with V the photopic response, and LUE = Jsc_max (summed over subcells) × AVT, as in optimPV.</p>
+<section id="profiles-inside-layers">
+<h3>Profiles inside layers<a class="headerlink" href="#profiles-inside-layers" title="Link to this heading"></a></h3>
+<p>The absorption in every layer has the closed form</p>
+<div class="math notranslate nohighlight">
+\[A(x) = c_f\, e^{-\alpha x} + c_b\, e^{-\alpha (d - x)} + \mathrm{Re}\left(c_x\, e^{i q x}\right),\]</div>
+<p>so profiles are exact at any position and need no spatial grid:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">500e-9</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>                  <span class="c1"># positions inside MAPI, from its front</span>
+<span class="n">res</span><span class="o">.</span><span class="n">absorption_profile</span><span class="p">(</span><span class="s2">"MAPI"</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>              <span class="c1"># (6, W): absorbed power per length, 1/m</span>
+<span class="n">res</span><span class="o">.</span><span class="n">field_intensity</span><span class="p">(</span><span class="s2">"MAPI"</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>                 <span class="c1"># (6, W): |E|^2 / |E_incident|^2</span>
+<span class="n">res</span><span class="o">.</span><span class="n">generation</span><span class="p">(</span><span class="s2">"MAPI"</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>                      <span class="c1"># (6,): G in m^-3 s^-1</span>
+<span class="n">x_all</span><span class="p">,</span> <span class="n">E2</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">field_profile</span><span class="p">()</span>                <span class="c1"># |E|^2 through the whole stack, on the output grid</span>
+<span class="n">x_cell</span><span class="p">,</span> <span class="n">G</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">generation_profile</span><span class="p">(</span><span class="s2">"perovskite"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Integrating G(x) over a subcell gives exactly <code class="docutils literal notranslate"><span class="pre">jsc_subcells</span> <span class="pre">/</span> <span class="pre">q</span></code>. In incoherent layers the profile is Beer–Lambert for the forward and backward beams.</p>
+</section>
+</section>
+<section id="sweeps">
+<h2>Sweeps<a class="headerlink" href="#sweeps" title="Link to this heading"></a></h2>
+<p><code class="xref py py-meth docutils literal notranslate"><span class="pre">run_sweep()</span></code> varies one layer’s thickness in a single compiled, vectorised call and returns a <code class="xref py py-class docutils literal notranslate"><span class="pre">SweepResult</span></code> with <code class="docutils literal notranslate"><span class="pre">R</span></code>, <code class="docutils literal notranslate"><span class="pre">T</span></code>, <code class="docutils literal notranslate"><span class="pre">A</span></code> and Jsc arrays that have the sweep axis first:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">200e-9</span><span class="p">,</span> <span class="mf">800e-9</span><span class="p">,</span> <span class="mi">61</span><span class="p">)</span>
+<span class="n">sweep</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">run_sweep</span><span class="p">(</span><span class="s2">"MAPI"</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="n">sweep</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="p">[</span><span class="s2">"perovskite"</span><span class="p">]</span>      <span class="c1"># (61,) A/m^2</span>
+</pre></div>
+</div>
+<p>For other single changes, <code class="docutils literal notranslate"><span class="pre">run.solve(thicknesses=[...])</span></code> overrides all thicknesses at once.</p>
+</section>
+<section id="jax-gradients-batching-and-precision">
+<h2>JAX: gradients, batching and precision<a class="headerlink" href="#jax-gradients-batching-and-precision" title="Link to this heading"></a></h2>
+<p>The optical core, <code class="xref py py-func docutils literal notranslate"><span class="pre">optitmm.solve_arrays()</span></code>, is a pure JAX function of arrays. It can be differentiated with respect to thicknesses, n, k and angle, and batched with <code class="docutils literal notranslate"><span class="pre">jax.vmap</span></code>. <code class="xref py py-meth docutils literal notranslate"><span class="pre">arrays()</span></code> gives the inputs for a run:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">optitmm.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">Q</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">optitmm.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">trapezoid_weights</span>
+
+<span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl_</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">arrays</span><span class="p">()</span>
+<span class="n">weights</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">photon_flux</span> <span class="o">*</span> <span class="n">trapezoid_weights</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+<span class="n">i</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"MAPI"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">jsc</span><span class="p">(</span><span class="n">d_mapi</span><span class="p">):</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">solve_arrays</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">d_mapi</span><span class="p">),</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl_</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">stack</span><span class="o">.</span><span class="n">incoherent</span><span class="p">,</span> <span class="s2">"unpolarized"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Q</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">weights</span><span class="p">)</span>
+
+<span class="n">jsc</span><span class="p">(</span><span class="mf">500e-9</span><span class="p">),</span> <span class="n">jax</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">jsc</span><span class="p">)(</span><span class="mf">500e-9</span><span class="p">)</span>            <span class="c1"># A/m^2 and A/m^2 per m</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">solve_arrays</span></code> takes the coherence flags exactly as given. The 1 µm rule is applied by <code class="docutils literal notranslate"><span class="pre">Stack.incoherent</span></code>, as above.</p>
+<p>Importing optiTMM switches JAX to 64-bit floats. <code class="docutils literal notranslate"><span class="pre">ot.use_float32()</span></code> trades precision (about 1e-4 in R, T and A) for speed on GPUs, and <code class="docutils literal notranslate"><span class="pre">ot.use_float64()</span></code> switches back.</p>
+</section>
+<section id="notes-on-the-physics">
+<h2>Notes on the physics<a class="headerlink" href="#notes-on-the-physics" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The incident medium must not absorb: R and T have no unique meaning otherwise, and <code class="xref py py-class docutils literal notranslate"><span class="pre">Run</span></code> raises an error.</p></li>
+<li><p>Beyond the critical angle the exit medium carries no power: T = 0 and everything not absorbed is reflected. An incoherent layer cannot transmit by tunnelling either.</p></li>
+<li><p>Gain media (k &lt; 0) are not supported.</p></li>
+</ul>
+<p><a class="reference internal" href="theory.html"><span class="doc">Theory</span></a> describes the equations and <a class="reference internal" href="validation.html"><span class="doc">Validating optiTMM</span></a> the tests behind them.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="materials.html" class="btn btn-neutral float-left" title="Materials" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="yaml_and_cli.html" class="btn btn-neutral float-right" title="YAML run files and the command line" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

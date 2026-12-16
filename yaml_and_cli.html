@@ -1,0 +1,364 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAML run files and the command line &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="n,k inversion" href="inversion.html" />
+    <link rel="prev" title="Forward simulation" href="forward_simulation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">YAML run files and the command line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#a-complete-run-file">A complete run file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#keys">Keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#loading-a-run-file-from-python">Loading a run file from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#command-line">Command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">YAML run files and the command line</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/yaml_and_cli.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="yaml-run-files-and-the-command-line">
+<h1>YAML run files and the command line<a class="headerlink" href="#yaml-run-files-and-the-command-line" title="Link to this heading"></a></h1>
+<p>Everything a <code class="xref py py-class docutils literal notranslate"><span class="pre">Run</span></code> takes can also be written in a YAML run file. The same
+file drives the command line and <code class="xref py py-func docutils literal notranslate"><span class="pre">optitmm.load_run()</span></code>, so a calculation set up in a
+notebook can be handed to a script, a cluster job or a colleague without code.</p>
+<section id="a-complete-run-file">
+<h2>A complete run file<a class="headerlink" href="#a-complete-run-file" title="Link to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># examples/opv_p3ht.yaml</span>
+<span class="nt">materials_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../data/simsalabim</span><span class="w">        </span><span class="c1"># relative to this file</span>
+<span class="nt">stack</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">incident</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Air</span>
+<span class="w">  </span><span class="nt">layers</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">SiO2</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0e-3</span><span class="p p-Indicator">,</span><span class="nt"> coherent</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># 1 mm glass substrate</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">ITO</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">110e-9</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">PEDOT</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">35e-9</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">P3HTPCBM_BHJ</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">220e-9</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">Ca</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">7e-9</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">Al</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">200e-9</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">exit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Air</span>
+<span class="nt">wavelengths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="nv">350e-9</span><span class="p p-Indicator">,</span><span class="nt"> stop</span><span class="p">:</span><span class="w"> </span><span class="nv">800e-9</span><span class="p p-Indicator">,</span><span class="nt"> step</span><span class="p">:</span><span class="w"> </span><span class="nv">1e-9</span><span class="p p-Indicator">}</span>
+<span class="nt">illumination</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AM15G</span>
+<span class="nt">subcells</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">P3HTPCBM_BHJ</span><span class="p p-Indicator">]}</span>
+<span class="nt">sweep</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">layer</span><span class="p">:</span><span class="w"> </span><span class="nv">P3HTPCBM_BHJ</span><span class="p p-Indicator">,</span><span class="nt"> start</span><span class="p">:</span><span class="w"> </span><span class="nv">50e-9</span><span class="p p-Indicator">,</span><span class="nt"> stop</span><span class="p">:</span><span class="w"> </span><span class="nv">300e-9</span><span class="p p-Indicator">,</span><span class="nt"> num</span><span class="p">:</span><span class="w"> </span><span class="nv">51</span><span class="p p-Indicator">}</span>
+<span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">points_per_layer</span><span class="p">:</span><span class="w"> </span><span class="nv">100</span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<p>All values are in SI units (m, degrees for the angle). YAML reads <code class="docutils literal notranslate"><span class="pre">1e-9</span></code> as a string,
+so optiTMM converts every number itself; write <code class="docutils literal notranslate"><span class="pre">110e-9</span></code> or <code class="docutils literal notranslate"><span class="pre">1.1e-7</span></code>, whichever you prefer.</p>
+</section>
+<section id="keys">
+<h2>Keys<a class="headerlink" href="#keys" title="Link to this heading"></a></h2>
+<p>Only <code class="docutils literal notranslate"><span class="pre">stack</span></code> is required. Unknown keys are an error (a typo such as <code class="docutils literal notranslate"><span class="pre">angle</span></code> instead of
+<code class="docutils literal notranslate"><span class="pre">angle_deg</span></code> is caught instead of silently ignored).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">materials_dir</span></code></p></td>
+<td><p>the run file’s directory</p></td>
+<td><p>Folder with the <code class="docutils literal notranslate"><span class="pre">nk_&lt;name&gt;.txt</span></code> files and spectra, relative to the run file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stack.incident</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Air</span></code></p></td>
+<td><p>Incident medium (non-absorbing)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stack.layers</span></code></p></td>
+<td><p>required</p></td>
+<td><p>List of layers, front to back</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stack.exit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Air</span></code></p></td>
+<td><p>Exit medium</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wavelengths</span></code></p></td>
+<td><p>300–1000 nm, 1 nm</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{start,</span> <span class="pre">stop,</span> <span class="pre">step}</span></code> or an explicit list, in m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">illumination</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AM15G</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;materials_dir&gt;/&lt;name&gt;.txt</span></code> or a path to a <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">I</span></code> file; <code class="docutils literal notranslate"><span class="pre">null</span></code> for optics only</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">illumination_side</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">front</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">front</span></code> or <code class="docutils literal notranslate"><span class="pre">back</span></code> (light enters from the exit medium)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">angle_deg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Angle of incidence in the incident medium</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">polarization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">unpolarized</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code> or <code class="docutils literal notranslate"><span class="pre">unpolarized</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">photopic</span></code></p></td>
+<td><p>none</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">photopic</span></code> file; enables AVT and LUE</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">subcells</span></code></p></td>
+<td><p>none</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">[layer,</span> <span class="pre">...]}</span></code>: layers whose generation counts as one subcell</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sweep</span></code></p></td>
+<td><p>none</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{layer,</span> <span class="pre">start,</span> <span class="pre">stop,</span> <span class="pre">num}</span></code> or <code class="docutils literal notranslate"><span class="pre">{layer,</span> <span class="pre">values:</span> <span class="pre">[...]}</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{points_per_layer:</span> <span class="pre">100}</span></code></p></td>
+<td><p>Profile grid: <code class="docutils literal notranslate"><span class="pre">points_per_layer</span></code> or a fixed <code class="docutils literal notranslate"><span class="pre">step</span></code> in m</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each entry of <code class="docutils literal notranslate"><span class="pre">stack.layers</span></code> has:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
+<td><p>required</p></td>
+<td><p>A material name (<code class="docutils literal notranslate"><span class="pre">nk_&lt;name&gt;.txt</span></code>), a constant (<code class="docutils literal notranslate"><span class="pre">{n:</span> <span class="pre">1.5,</span> <span class="pre">k:</span> <span class="pre">0}</span></code>) or a dispersion model (<code class="docutils literal notranslate"><span class="pre">{model:</span> <span class="pre">[...]}</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">thickness</span></code></p></td>
+<td><p>required</p></td>
+<td><p>In m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coherent</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code> marks a thick layer (substrate, wafer) as incoherent; ignored below 1 µm, see <a class="reference internal" href="forward_simulation.html"><span class="doc">Forward simulation</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>the material name</p></td>
+<td><p>Label used in outputs and in <code class="docutils literal notranslate"><span class="pre">subcells</span></code> / <code class="docutils literal notranslate"><span class="pre">sweep</span></code>; needed when a material appears twice</p></td>
+</tr>
+</tbody>
+</table>
+<p>A dispersion-model material uses the terms listed in <a class="reference internal" href="materials.html"><span class="doc">Materials</span></a>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">material</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">term</span><span class="p">:</span><span class="w"> </span><span class="nv">eps_inf</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">2.5</span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">term</span><span class="p">:</span><span class="w"> </span><span class="nv">tauc_lorentz</span><span class="p p-Indicator">,</span><span class="nt"> A</span><span class="p">:</span><span class="w"> </span><span class="nv">50</span><span class="p p-Indicator">,</span><span class="nt"> E0</span><span class="p">:</span><span class="w"> </span><span class="nv">1.9</span><span class="p p-Indicator">,</span><span class="nt"> C</span><span class="p">:</span><span class="w"> </span><span class="nv">0.3</span><span class="p p-Indicator">,</span><span class="nt"> Eg</span><span class="p">:</span><span class="w"> </span><span class="nv">1.4</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">thickness</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100e-9</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">absorber</span>
+</pre></div>
+</div>
+</section>
+<section id="loading-a-run-file-from-python">
+<h2>Loading a run file from Python<a class="headerlink" href="#loading-a-run-file-from-python" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">optitmm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ot</span>
+
+<span class="n">run</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">load_run</span><span class="p">(</span><span class="s2">"examples/opv_p3ht.yaml"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="p">[</span><span class="s1">'active'</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> mA/cm2"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">run_from_dict()</span></code> does the same from a dictionary, e.g. one built in a script.</p>
+</section>
+<section id="command-line">
+<h2>Command line<a class="headerlink" href="#command-line" title="Link to this heading"></a></h2>
+<p>Installing optiTMM adds an <code class="docutils literal notranslate"><span class="pre">optitmm</span></code> command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>optitmm<span class="w"> </span>run<span class="w"> </span>examples/opv_p3ht.yaml<span class="w"> </span>--plot
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Jsc_max active: 13.940 mA/cm^2
+Wrote 8 files to examples/opv_p3ht
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">DIR</span></code></p></td>
+<td><p>Output folder (default: the run file’s name without <code class="docutils literal notranslate"><span class="pre">.yaml</span></code>, next to it)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--plot</span></code></p></td>
+<td><p>Also write PNG plots of R/T/A and G(x)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The exit code is 0 on success and 2 for an invalid run file, a missing material or a
+wavelength outside a material’s data range; the message names the problem.</p>
+</section>
+<section id="output-files">
+<h2>Output files<a class="headerlink" href="#output-files" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RTA.txt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">R</span> <span class="pre">T</span> <span class="pre">A_&lt;layer&gt;...</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gen_profile_&lt;subcell&gt;.txt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">G_ehp</span></code>, x measured from the start of the subcell (<code class="docutils literal notranslate"><span class="pre">gen_profile.txt</span></code> over all layers without subcells)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">summary.txt</span></code></p></td>
+<td><p>Jsc_max per layer and subcell, parasitic Jsc, current mismatch, AVT and LUE when available</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sweep.txt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">thickness</span> <span class="pre">Jsc_&lt;subcell&gt;...</span></code> when a sweep is defined</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run.yaml</span></code></p></td>
+<td><p>Copy of the run file, for reproducibility</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*.png</span></code></p></td>
+<td><p>Only with <code class="docutils literal notranslate"><span class="pre">--plot</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The format of each file is detailed in <a class="reference internal" href="units_and_files.html"><span class="doc">Units and file formats</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An <code class="docutils literal notranslate"><span class="pre">optitmm</span> <span class="pre">invert</span></code> command, driving an <a class="reference internal" href="inversion.html"><span class="doc">inversion</span></a> from a YAML file, is
+planned. For now inversions are set up in Python.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="forward_simulation.html" class="btn btn-neutral float-left" title="Forward simulation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="inversion.html" class="btn btn-neutral float-right" title="n,k inversion" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

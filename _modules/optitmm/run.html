@@ -1,0 +1,1174 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>optitmm.run &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../optitmm.html">optitmm</a></li>
+      <li class="breadcrumb-item active">optitmm.run</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for optitmm.run</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Run: a stack plus wavelengths, illumination and settings; and its results.</span>
+
+<span class="sd">A :class:`Run` bundles a :class:`~optitmm.Stack` with the wavelengths, illumination</span>
+<span class="sd">spectrum, angle of incidence, polarization, subcells, photopic curve and profile output</span>
+<span class="sd">grid needed for a forward solve. :meth:`Run.solve` returns a :class:`RunResult` and</span>
+<span class="sd">:meth:`Run.run_sweep` a :class:`SweepResult`. All quantities are in SI units.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">core</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">C</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">Q</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaterialError</span><span class="p">,</span> <span class="n">MaterialLibrary</span><span class="p">,</span> <span class="n">read_table</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stack</span>
+
+<span class="n">DEFAULT_WAVELENGTHS</span> <span class="o">=</span> <span class="p">(</span><span class="mf">300e-9</span><span class="p">,</span> <span class="mf">1000e-9</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="IncoherentApproximationWarning">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.IncoherentApproximationWarning">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">IncoherentApproximationWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Warning: the incoherent-layer approximation gave non-physical results.</span>
+
+<span class="sd">    Issued by :func:`check_passive`.</span>
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="check_passive">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.check_passive">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_passive</span><span class="p">(</span><span class="n">stack</span><span class="p">:</span> <span class="n">Stack</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Warn if R, T or a layer absorptance is non-physical; return whether all pass.</span>
+
+<span class="sd">    R, T and every layer absorptance must lie in [0, 1], within the tolerance. On a violation an :class:`IncoherentApproximationWarning` naming the</span>
+<span class="sd">    stack's incoherent layers is issued.</span>
+
+<span class="sd">    Coherent stacks never trigger this (exact theory). The incoherent treatment</span>
+<span class="sd">    (Byrnes/Katsidis intensity combination) is exact for lossless incoherent layers</span>
+<span class="sd">    but is an approximation for absorbing ones, and for thin absorbing layers it can</span>
+<span class="sd">    give R &lt; 0 or A &lt; 0; tmm's ``inc_tmm`` gives the same numbers. Layers below</span>
+<span class="sd">    ``MIN_INCOHERENT_THICKNESS`` (1 um) are therefore always solved coherently. Random</span>
+<span class="sd">    tests found no violation for incoherent layers &gt;= 1 um with n &gt;= 1; this check is</span>
+<span class="sd">    a backstop for exotic cases (e.g. n &lt; 1 with little loss). See</span>
+<span class="sd">    ``docs/source/validation.md``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    stack : Stack</span>
+<span class="sd">        The stack that was solved; used to name its incoherent layers in the warning.</span>
+<span class="sd">    R : array_like</span>
+<span class="sd">        Reflectance, any shape.</span>
+<span class="sd">    T : array_like</span>
+<span class="sd">        Transmittance, any shape.</span>
+<span class="sd">    A : array_like</span>
+<span class="sd">        Layer absorptance, any shape.</span>
+<span class="sd">    tol : float, optional</span>
+<span class="sd">        Allowed excursion outside the physical range. Default is ``1e-9``; it is raised to</span>
+<span class="sd">        ``1e3`` times the machine epsilon of ``R``'s dtype (float32 rounding is ~1e-7).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    passive : bool</span>
+<span class="sd">        True if all values are physical, False if the warning was issued.</span>
+<span class="sd">    """</span>
+    <span class="n">R</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">A</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">A</span><span class="p">))</span>
+    <span class="n">tol</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">tol</span><span class="p">,</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">R</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span><span class="p">))</span>  <span class="c1"># float32 rounding is ~1e-7</span>
+    <span class="n">bad</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">tol</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">tol</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">tol</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">tol</span>
+           <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">tol</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">tol</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+        <span class="n">inc</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">flag</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="n">stack</span><span class="o">.</span><span class="n">incoherent</span><span class="p">)</span> <span class="k">if</span> <span class="n">flag</span><span class="p">]</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+            <span class="s2">"Non-physical result (R, T or A outside [0, 1]) from the incoherent-layer approximation. "</span>
+            <span class="sa">f</span><span class="s2">"Incoherent layers: </span><span class="si">{</span><span class="n">inc</span><span class="si">}</span><span class="s2">. Consider making them coherent."</span><span class="p">,</span>
+            <span class="n">IncoherentApproximationWarning</span><span class="p">,</span>
+            <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="ow">not</span> <span class="n">bad</span></div>
+
+
+
+<div class="viewcode-block" id="wavelength_range">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.wavelength_range">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">wavelength_range</span><span class="p">(</span><span class="n">start</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">stop</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Inclusive, evenly spaced wavelengths in m.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    start : float</span>
+<span class="sd">        First wavelength, in m.</span>
+<span class="sd">    stop : float</span>
+<span class="sd">        Last wavelength, in m; included when ``stop - start`` is a whole number of steps</span>
+<span class="sd">        (the number of points is ``round((stop - start) / step) + 1``).</span>
+<span class="sd">    step : float</span>
+<span class="sd">        Spacing, in m.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    wavelengths : numpy.ndarray</span>
+<span class="sd">        The wavelengths, in m.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If not ``0 &lt; start &lt; stop`` or if ``step &lt;= 0``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="n">stop</span><span class="p">)</span> <span class="ow">or</span> <span class="n">step</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Need 0 &lt; start &lt; stop and step &gt; 0 (all in m)"</span><span class="p">)</span>
+    <span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">((</span><span class="n">stop</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span> <span class="o">/</span> <span class="n">step</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">start</span> <span class="o">+</span> <span class="n">step</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">num</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="trapezoid_weights">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.trapezoid_weights">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">trapezoid_weights</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Weights ``w`` such that ``sum(w * f)`` is the trapezoid integral of ``f``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : numpy.ndarray</span>
+<span class="sd">        Sample positions, shape ``(N,)``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    w : numpy.ndarray</span>
+<span class="sd">        Integration weights, shape ``(N,)``; a single point gets weight 1.</span>
+<span class="sd">    """</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">dx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">w</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">dx</span>
+    <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">dx</span>
+    <span class="k">return</span> <span class="n">w</span></div>
+
+
+
+<div class="viewcode-block" id="Spectrum">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.Spectrum">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Spectrum</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A tabulated spectrum (e.g. AM1.5G irradiance or the photopic response).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    wavelengths : numpy.ndarray</span>
+<span class="sd">        Wavelengths in m.</span>
+<span class="sd">    values : numpy.ndarray</span>
+<span class="sd">        Spectrum values at ``wavelengths`` (e.g. irradiance in W m^-2 m^-1).</span>
+<span class="sd">    source : str, optional</span>
+<span class="sd">        Where the spectrum came from (e.g. its file path), used in error messages.</span>
+<span class="sd">        Default is ``""``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">wavelengths</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+
+<div class="viewcode-block" id="Spectrum.from_file">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.Spectrum.from_file">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_file</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Spectrum"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Read a spectrum from a text file with columns ``lambda`` and ``column``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : str or os.PathLike</span>
+<span class="sd">            The file to read.</span>
+<span class="sd">        column : str</span>
+<span class="sd">            Header name of the value column, e.g. ``"I"`` or ``"photopic"``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spectrum : Spectrum</span>
+<span class="sd">            The spectrum, with ``source`` set to ``path``.</span>
+<span class="sd">        """</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">read_table</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">[</span><span class="s2">"lambda"</span><span class="p">,</span> <span class="n">column</span><span class="p">])</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"lambda"</span><span class="p">],</span> <span class="n">t</span><span class="p">[</span><span class="n">column</span><span class="p">],</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="Spectrum.at">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.Spectrum.at">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Linearly interpolate the spectrum at the given wavelengths.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Wavelengths in m; must lie within the tabulated range (to a relative</span>
+<span class="sd">            tolerance of 1e-6 of its span).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        values : numpy.ndarray</span>
+<span class="sd">            Interpolated values, same shape as ``wavelengths``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If a requested wavelength lies outside the tabulated range.</span>
+<span class="sd">        """</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+        <span class="n">tol</span> <span class="o">=</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">wl</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">lo</span> <span class="o">-</span> <span class="n">tol</span> <span class="ow">or</span> <span class="n">wl</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">hi</span> <span class="o">+</span> <span class="n">tol</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Spectrum </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="si">}</span><span class="s2"> covers </span><span class="si">{</span><span class="n">lo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">hi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> nm but "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wl</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">wl</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> nm was requested"</span>
+            <span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">order</span><span class="p">])</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_file</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">materials_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Find a spectrum file.</span>
+
+<span class="sd">    Tries ``&lt;materials_dir&gt;/&lt;spec&gt;.txt``, then ``&lt;materials_dir&gt;/&lt;spec&gt;``, then ``spec``</span>
+<span class="sd">    as a path.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : str or os.PathLike</span>
+<span class="sd">        File name (with or without ``.txt``) or path.</span>
+<span class="sd">    materials_dir : pathlib.Path</span>
+<span class="sd">        Directory searched first.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    path : pathlib.Path or None</span>
+<span class="sd">        The first existing file, or None if none exists.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="n">materials_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">.txt"</span><span class="p">,</span> <span class="n">materials_dir</span> <span class="o">/</span> <span class="nb">str</span><span class="p">(</span><span class="n">spec</span><span class="p">),</span> <span class="n">Path</span><span class="p">(</span><span class="n">spec</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">path</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<div class="viewcode-block" id="SweepSpec">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.SweepSpec">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SweepSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Definition of a sweep: one layer and the thicknesses it takes.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    layer : str</span>
+<span class="sd">        Name of the swept layer.</span>
+<span class="sd">    values : numpy.ndarray</span>
+<span class="sd">        Thicknesses of that layer, in m.</span>
+<span class="sd">    """</span>
+
+    <span class="n">layer</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></div>
+
+
+
+<div class="viewcode-block" id="Run">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.Run">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Run</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Everything needed for a forward solve.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    stack : Stack</span>
+<span class="sd">        The layer stack.</span>
+<span class="sd">    wavelengths : sequence of float or numpy.ndarray, optional</span>
+<span class="sd">        Vacuum wavelengths in m. Default (None) is 300-1000 nm in 1 nm steps.</span>
+<span class="sd">    illumination : str, os.PathLike, Spectrum or None, optional</span>
+<span class="sd">        Name of a ``lambda I`` file in ``materials_dir`` (without ``.txt``), a path,</span>
+<span class="sd">        a :class:`Spectrum`, or None for optics only. The default ``"AM15G"`` is</span>
+<span class="sd">        skipped silently if the file does not exist.</span>
+<span class="sd">    materials_dir : str or os.PathLike, optional</span>
+<span class="sd">        Where ``nk_&lt;name&gt;.txt`` and spectra are looked up. Default is ``"."``.</span>
+<span class="sd">    angle_deg : float, optional</span>
+<span class="sd">        Angle of incidence in the incident medium, in deg, 0 &lt;= angle &lt; 90.</span>
+<span class="sd">        Default is 0.</span>
+<span class="sd">    polarization : str, optional</span>
+<span class="sd">        ``"s"``, ``"p"`` or ``"unpolarized"`` (the mean of s and p). Default is</span>
+<span class="sd">        ``"unpolarized"``.</span>
+<span class="sd">    illumination_side : str, optional</span>
+<span class="sd">        ``"front"`` (light from the incident medium) or ``"back"`` (from the exit</span>
+<span class="sd">        medium). Default is ``"front"``.</span>
+<span class="sd">    subcells : mapping of str to sequence of str, optional</span>
+<span class="sd">        ``{name: [layer names]}``, each a contiguous, non-empty run of layers; a layer</span>
+<span class="sd">        belongs to at most one subcell. Default is no subcells.</span>
+<span class="sd">    photopic : str, os.PathLike, Spectrum or None, optional</span>
+<span class="sd">        ``lambda photopic`` file or :class:`Spectrum`; enables AVT and LUE.</span>
+<span class="sd">        Default is None.</span>
+<span class="sd">    points_per_layer : int, optional</span>
+<span class="sd">        Number of output points per layer for profiles (used when ``profile_step`` is</span>
+<span class="sd">        not set). Default is 100.</span>
+<span class="sd">    profile_step : float or None, optional</span>
+<span class="sd">        Uniform output grid spacing for profiles, in m; overrides</span>
+<span class="sd">        ``points_per_layer``. Default is None.</span>
+<span class="sd">    sweep : SweepSpec or None, optional</span>
+<span class="sd">        Default sweep of :meth:`run_sweep`, which uses it when called without</span>
+<span class="sd">        arguments (as the command-line interface does). :meth:`solve` ignores it.</span>
+<span class="sd">        Default is None.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a wavelength is not in (0, 1e-3] m, ``polarization``, ``illumination_side``</span>
+<span class="sd">        or ``angle_deg`` is invalid, a subcell is not a contiguous non-empty run of</span>
+<span class="sd">        layers, a layer is in more than one subcell, or ``points_per_layer &lt; 1``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">stack</span><span class="p">:</span> <span class="n">Stack</span>
+    <span class="n">wavelengths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">illumination</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="s2">"AM15G"</span>
+    <span class="n">materials_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">=</span> <span class="s2">"."</span>
+    <span class="n">angle_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">polarization</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"unpolarized"</span>
+    <span class="n">illumination_side</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"front"</span>
+    <span class="n">subcells</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">photopic</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">points_per_layer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span>
+    <span class="n">profile_step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">sweep</span><span class="p">:</span> <span class="n">SweepSpec</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_library</span><span class="p">:</span> <span class="n">MaterialLibrary</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">=</span> <span class="n">wavelength_range</span><span class="p">(</span><span class="o">*</span><span class="n">DEFAULT_WAVELENGTHS</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">&gt;</span> <span class="mf">1e-3</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Wavelengths must be in metres, e.g. 300e-9"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">polarization</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">core</span><span class="o">.</span><span class="n">POLARIZATIONS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"polarization must be one of </span><span class="si">{</span><span class="n">core</span><span class="o">.</span><span class="n">POLARIZATIONS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">illumination_side</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"front"</span><span class="p">,</span> <span class="s2">"back"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"illumination_side must be 'front' or 'back'"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">angle_deg</span> <span class="o">&lt;</span> <span class="mi">90</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"angle_deg must be in [0, 90)"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_library</span> <span class="o">=</span> <span class="n">MaterialLibrary</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">subcells</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">subcells</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">layers</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">subcells</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">idx</span> <span class="ow">or</span> <span class="n">idx</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">idx</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">idx</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Subcell '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' must be a contiguous, non-empty run of layers"</span><span class="p">)</span>
+        <span class="n">claimed</span> <span class="o">=</span> <span class="p">[</span><span class="n">layer</span> <span class="k">for</span> <span class="n">layers</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">subcells</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">claimed</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">claimed</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"A layer can belong to at most one subcell"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">points_per_layer</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"points_per_layer must be &gt;= 1"</span><span class="p">)</span>
+
+    <span class="c1"># -- inputs -------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="Run.illumination_spectrum">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.Run.illumination_spectrum">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">illumination_spectrum</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Spectrum</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load the illumination spectrum.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spectrum : Spectrum or None</span>
+<span class="sd">            The ``illumination`` spectrum (column ``I``), or None for optics only,</span>
+<span class="sd">            including when the default ``"AM15G"`` file does not exist.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If a non-default illumination file is not found.</span>
+<span class="sd">        """</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">illumination</span>
+        <span class="k">if</span> <span class="n">spec</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Spectrum</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">spec</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">_find_file</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">spec</span> <span class="o">==</span> <span class="s2">"AM15G"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># default: optics-only when no spectrum is available</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Illumination spectrum '</span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">' not found in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Spectrum</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"I"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Run.photopic_spectrum">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.Run.photopic_spectrum">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">photopic_spectrum</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Spectrum</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load the photopic (eye) response.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spectrum : Spectrum or None</span>
+<span class="sd">            The ``photopic`` spectrum (column ``photopic``), or None if not set.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If the photopic file is not found.</span>
+<span class="sd">        """</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">photopic</span>
+        <span class="k">if</span> <span class="n">spec</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Spectrum</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">spec</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">_find_file</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Photopic file '</span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">' not found in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Spectrum</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"photopic"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Run.arrays">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.Run.arrays">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">arrays</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Optical constants, thicknesses and wavelengths as arrays, front to back.</span>
+
+<span class="sd">        The arrays describe the stack as lit from the front, whatever</span>
+<span class="sd">        ``illumination_side`` is.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        n : jax.Array</span>
+<span class="sd">            Complex refractive index of each layer, shape ``(L, W)``.</span>
+<span class="sd">        d : jax.Array</span>
+<span class="sd">            Layer thicknesses in m, shape ``(L,)``.</span>
+<span class="sd">        n_in : jax.Array</span>
+<span class="sd">            Complex refractive index of the incident medium, shape ``(W,)``.</span>
+<span class="sd">        n_out : jax.Array</span>
+<span class="sd">            Complex refractive index of the exit medium, shape ``(W,)``.</span>
+<span class="sd">        wavelengths : jax.Array</span>
+<span class="sd">            Vacuum wavelengths in m, shape ``(W,)``.</span>
+<span class="sd">        """</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span>
+        <span class="n">lib</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_library</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">lib</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">material</span><span class="p">)</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">layers</span><span class="p">])</span>
+        <span class="n">n_in</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">incident</span><span class="p">)</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+        <span class="n">n_out</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">exit</span><span class="p">)</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">n</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">thicknesses</span><span class="p">),</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span></div>
+
+
+    <span class="c1"># -- solving ------------------------------------------------------------</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_optics</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">incoherent</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">core</span><span class="o">.</span><span class="n">OpticalResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Solve the optics for the given arrays, honouring ``illumination_side``.</span>
+
+<span class="sd">        With back illumination the reversed stack is solved and the result mapped back</span>
+<span class="sd">        to front-to-back order. ``incoherent`` defaults to the stack's flags for the</span>
+<span class="sd">        thicknesses ``d`` (or the stack's own flags when ``d`` is traced).</span>
+<span class="sd">        """</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle_deg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">incoherent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">concrete</span> <span class="o">=</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Tracer</span><span class="p">)</span>
+            <span class="n">incoherent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">incoherent_for</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">d</span><span class="p">))</span> <span class="k">if</span> <span class="n">concrete</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">incoherent</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">illumination_side</span> <span class="o">==</span> <span class="s2">"back"</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">solve_arrays_jit</span><span class="p">(</span>
+                <span class="n">n</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">d</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">incoherent</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">polarization</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">core</span><span class="o">.</span><span class="n">reverse_result</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">core</span><span class="o">.</span><span class="n">solve_arrays_jit</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">incoherent</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">polarization</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_media</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Raise :class:`MaterialError` if the medium light comes from is absorbing."""</span>
+        <span class="n">lit</span> <span class="o">=</span> <span class="n">n_in</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">illumination_side</span> <span class="o">==</span> <span class="s2">"front"</span> <span class="k">else</span> <span class="n">n_out</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lit</span><span class="p">))))</span> <span class="o">&gt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="s2">"The medium light comes from must be non-absorbing (k = 0)"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Run.solve">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.Run.solve">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">thicknesses</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"RunResult"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Forward solve.</span>
+
+<span class="sd">        When the stack has incoherent layers, the result is checked with</span>
+<span class="sd">        :func:`check_passive`. A :class:`MaterialError` is raised if the medium light</span>
+<span class="sd">        comes from is absorbing.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        thicknesses : array_like, optional</span>
+<span class="sd">            Layer thicknesses in m, shape ``(L,)``, overriding the stack's.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        result : RunResult</span>
+<span class="sd">            The optical response and derived quantities.</span>
+<span class="sd">        """</span>
+        <span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">arrays</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_media</span><span class="p">(</span><span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">thicknesses</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">thicknesses</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">d</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="n">optics</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optics</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">incoherent_for</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">d</span><span class="p">)))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">optics</span><span class="o">.</span><span class="n">R</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Tracer</span><span class="p">):</span>
+            <span class="n">check_passive</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="p">,</span> <span class="n">optics</span><span class="o">.</span><span class="n">R</span><span class="p">,</span> <span class="n">optics</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">optics</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">RunResult</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">optics</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">illumination_spectrum</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">photopic_spectrum</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="Run.run_sweep">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.Run.run_sweep">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_sweep</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">thicknesses</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"SweepResult"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Solve for each thickness of one layer in a single compiled, vmapped call.</span>
+
+<span class="sd">        A swept layer marked incoherent is solved coherently below 1 um, so the values</span>
+<span class="sd">        are grouped by the resulting coherence pattern, with one compiled call per group.</span>
+<span class="sd">        Groups with incoherent layers are checked with :func:`check_passive`. A</span>
+<span class="sd">        :class:`MaterialError` is raised if the medium light comes from is absorbing.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        layer : str or int, optional</span>
+<span class="sd">            Name or index of the swept layer. Default is the layer of the run's own</span>
+<span class="sd">            :attr:`sweep`.</span>
+<span class="sd">        thicknesses : array_like, optional</span>
+<span class="sd">            Thicknesses of that layer, in m, shape ``(N,)``. Default is the values of</span>
+<span class="sd">            the run's own :attr:`sweep`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        result : SweepResult</span>
+<span class="sd">            R, T and A for every thickness, with the sweep axis first.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``layer`` or ``thicknesses`` is not given and the run defines no sweep.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">layer</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">thicknesses</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sweep</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"run_sweep needs a layer and thicknesses, or a Run with a sweep"</span><span class="p">)</span>
+            <span class="n">layer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sweep</span><span class="o">.</span><span class="n">layer</span> <span class="k">if</span> <span class="n">layer</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">layer</span>
+            <span class="n">thicknesses</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sweep</span><span class="o">.</span><span class="n">values</span> <span class="k">if</span> <span class="n">thicknesses</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">thicknesses</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">thicknesses</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">arrays</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_media</span><span class="p">(</span><span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">)</span>
+
+        <span class="c1"># A swept layer marked incoherent is solved coherently below 1 um: group the values by</span>
+        <span class="c1"># the resulting coherence pattern, one compiled call per group.</span>
+        <span class="n">d_np</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">flags</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">incoherent_for</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">d_np</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="o">==</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">d_np</span><span class="p">))</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">values</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">wl</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">values</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">wl</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">values</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">wl</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">flags</span><span class="p">):</span>
+            <span class="n">sel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">f</span> <span class="o">==</span> <span class="n">pattern</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">flags</span><span class="p">])</span>
+
+            <span class="k">def</span><span class="w"> </span><span class="nf">one</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="n">pattern</span><span class="p">):</span>
+                <span class="n">res</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_optics</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">incoherent</span><span class="o">=</span><span class="n">pattern</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">res</span><span class="o">.</span><span class="n">R</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">A</span>
+
+            <span class="n">r</span><span class="p">,</span> <span class="n">tt</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">one</span><span class="p">))(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">sel</span><span class="p">]))</span>
+            <span class="n">R</span><span class="p">[</span><span class="n">sel</span><span class="p">],</span> <span class="n">T</span><span class="p">[</span><span class="n">sel</span><span class="p">],</span> <span class="n">A</span><span class="p">[</span><span class="n">sel</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">tt</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">pattern</span><span class="p">):</span>
+                <span class="n">check_passive</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="p">,</span> <span class="n">R</span><span class="p">[</span><span class="n">sel</span><span class="p">],</span> <span class="n">T</span><span class="p">[</span><span class="n">sel</span><span class="p">],</span> <span class="n">A</span><span class="p">[</span><span class="n">sel</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">SweepResult</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">values</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span>
+                           <span class="bp">self</span><span class="o">.</span><span class="n">illumination_spectrum</span><span class="p">())</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_photon_flux</span><span class="p">(</span><span class="n">spectrum</span><span class="p">:</span> <span class="n">Spectrum</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">wl</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Photon flux in m^-2 s^-1 m^-1 from an irradiance spectrum; None without one."""</span>
+    <span class="k">if</span> <span class="n">spectrum</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">spectrum</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span> <span class="o">*</span> <span class="n">wl</span> <span class="o">/</span> <span class="p">(</span><span class="n">H</span> <span class="o">*</span> <span class="n">C</span><span class="p">)</span>  <span class="c1"># photons m^-2 s^-1 m^-1</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_JscMixin</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Shared Jsc_max integration for :class:`RunResult` and :class:`SweepResult`."""</span>
+
+    <span class="n">run</span><span class="p">:</span> <span class="n">Run</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_layer_jsc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Jsc_max in A/m^2: q times the wavelength integral of A times photon flux.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        A : numpy.ndarray</span>
+<span class="sd">            Absorptance, any shape with wavelengths on the last axis.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        jsc : numpy.ndarray</span>
+<span class="sd">            Jsc_max in A/m^2, with the wavelength axis integrated out.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If there is no illumination spectrum.</span>
+<span class="sd">        """</span>
+        <span class="n">flux</span> <span class="o">=</span> <span class="n">_photon_flux</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">illumination</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">flux</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="s2">"No illumination spectrum: Jsc needs e.g. AM15G.txt"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Q</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tensordot</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">flux</span> <span class="o">*</span> <span class="n">trapezoid_weights</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">),</span> <span class="n">axes</span><span class="o">=</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+
+<div class="viewcode-block" id="RunResult">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.RunResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RunResult</span><span class="p">(</span><span class="n">_JscMixin</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Result of :meth:`Run.solve`. Arrays are NumPy; units are SI.</span>
+
+<span class="sd">    R + T + sum of A = 1 at every wavelength. Spectra have ``W`` wavelengths and the</span>
+<span class="sd">    stack ``L`` layers.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    run : Run</span>
+<span class="sd">        The run that was solved.</span>
+<span class="sd">    optics : core.OpticalResult</span>
+<span class="sd">        The raw optical result.</span>
+<span class="sd">    illumination : Spectrum or None</span>
+<span class="sd">        Illumination spectrum, or None for optics only.</span>
+<span class="sd">    photopic : Spectrum or None</span>
+<span class="sd">        Photopic response, or None.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    run : Run</span>
+<span class="sd">        The run that was solved.</span>
+<span class="sd">    optics : core.OpticalResult</span>
+<span class="sd">        The raw optical result, including the profile coefficients.</span>
+<span class="sd">    illumination : Spectrum or None</span>
+<span class="sd">        Illumination spectrum, or None for optics only.</span>
+<span class="sd">    photopic : Spectrum or None</span>
+<span class="sd">        Photopic response, or None.</span>
+<span class="sd">    wavelengths : numpy.ndarray</span>
+<span class="sd">        Vacuum wavelengths in m, shape ``(W,)``.</span>
+<span class="sd">    layer_names : tuple of str</span>
+<span class="sd">        Layer names in stack order.</span>
+<span class="sd">    R : numpy.ndarray</span>
+<span class="sd">        Reflectance, shape ``(W,)``.</span>
+<span class="sd">    T : numpy.ndarray</span>
+<span class="sd">        Transmittance, shape ``(W,)``.</span>
+<span class="sd">    A : numpy.ndarray</span>
+<span class="sd">        Absorptance of every layer, in stack order, shape ``(L, W)``.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">run</span><span class="p">:</span> <span class="n">Run</span><span class="p">,</span> <span class="n">optics</span><span class="p">:</span> <span class="n">core</span><span class="o">.</span><span class="n">OpticalResult</span><span class="p">,</span> <span class="n">illumination</span><span class="p">,</span> <span class="n">photopic</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">run</span> <span class="o">=</span> <span class="n">run</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">optics</span> <span class="o">=</span> <span class="n">optics</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">illumination</span> <span class="o">=</span> <span class="n">illumination</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">photopic</span> <span class="o">=</span> <span class="n">photopic</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">wavelengths</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer_names</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">names</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optics</span><span class="o">.</span><span class="n">R</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optics</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optics</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>
+
+    <span class="c1"># -- spectra ------------------------------------------------------------</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">absorptance</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Layer absorptance as ``{layer name: (W,) array}``, in stack order."""</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layer_names</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">photon_flux</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Incident photon flux in m^-2 s^-1 m^-1, shape ``(W,)``.</span>
+
+<span class="sd">        None without an illumination spectrum.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">_photon_flux</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">illumination</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">)</span>
+
+<div class="viewcode-block" id="RunResult.subcell_absorptance">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.RunResult.subcell_absorptance">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">subcell_absorptance</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Absorptance of each subcell, summed over its layers.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        absorptance : dict of str to numpy.ndarray</span>
+<span class="sd">            ``{subcell name: (W,) array}``; empty without subcells.</span>
+<span class="sd">        """</span>
+        <span class="n">stack</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">stack</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">[</span><span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">layer</span><span class="p">)]</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">layers</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">subcells</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parasitic_absorptance</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Parasitic absorptance (in layers outside all subcells), shape ``(W,)``.</span>
+
+<span class="sd">        None without subcells; zeros when every layer belongs to a subcell.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">subcells</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">claimed</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span> <span class="k">for</span> <span class="n">layers</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">subcells</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">}</span>
+        <span class="n">rest</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layer_names</span><span class="p">))</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">claimed</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">[</span><span class="n">rest</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">rest</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">R</span><span class="p">)</span>
+
+    <span class="c1"># -- currents -----------------------------------------------------------</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_illumination</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether an illumination spectrum is available (needed for currents and G)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">illumination</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">jsc_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Jsc_max of each layer in A/m^2, as ``{layer name: float}``.</span>
+
+<span class="sd">        Assumes one collected carrier per absorbed photon. Raises</span>
+<span class="sd">        :class:`MaterialError` without illumination.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layer_names</span><span class="p">,</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layer_jsc</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">))))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">jsc_subcells</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Jsc_max of each subcell in A/m^2, as ``{subcell name: float}``.</span>
+
+<span class="sd">        Raises :class:`MaterialError` without illumination.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_layer_jsc</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">subcell_absorptance</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">jsc_parasitic</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Current lost to parasitic absorption, in A/m^2; None without subcells."""</span>
+        <span class="n">pa</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parasitic_absorptance</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">pa</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_layer_jsc</span><span class="p">(</span><span class="n">pa</span><span class="p">))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">current_mismatch</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Max minus min subcell Jsc_max in A/m^2; None with fewer than two subcells."""</span>
+        <span class="n">js</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">jsc_subcells</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">js</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">js</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">js</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">avt</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Average visible transmittance (AVT), a fraction.</span>
+
+<span class="sd">        AVT = integral of I V T over wavelength / integral of I V, with I the</span>
+<span class="sd">        illumination and V the photopic response. None without photopic data or</span>
+<span class="sd">        illumination.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">photopic</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">illumination</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">trapezoid_weights</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">illumination</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">)</span> \
+            <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">photopic</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span><span class="p">))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">lue</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Light utilisation efficiency (LUE): Jsc_max (sum over subcells) times AVT.</span>
+
+<span class="sd">        In A/m^2. None without subcells or photopic data (or illumination).</span>
+<span class="sd">        """</span>
+        <span class="n">avt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">avt</span>
+        <span class="k">if</span> <span class="n">avt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">subcells</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">*</span> <span class="n">avt</span>
+
+    <span class="c1"># -- profiles -----------------------------------------------------------</span>
+
+<div class="viewcode-block" id="RunResult.absorption_profile">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.RunResult.absorption_profile">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">absorption_profile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Absorption profile: absorbed power per length, normalised to incident power.</span>
+
+<span class="sd">        The profile is analytic, so it is exact at any position.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        layer : str or int</span>
+<span class="sd">            Name or index of the layer.</span>
+<span class="sd">        x : array_like</span>
+<span class="sd">            Positions in m, measured from the layer's front side, shape ``(P,)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        profile : numpy.ndarray</span>
+<span class="sd">            Absorbed power per unit length in 1/m, shape ``(P, W)``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If a position lies outside the layer (0 to its thickness).</span>
+<span class="sd">        """</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
+        <span class="n">o</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">optics</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1e-15</span><span class="p">)</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-15</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Positions must lie inside layer </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">layer_names</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2"> (0..</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2"> m)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">core</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">c_f</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">o</span><span class="o">.</span><span class="n">c_b</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">o</span><span class="o">.</span><span class="n">c_x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">o</span><span class="o">.</span><span class="n">alpha</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">o</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">d</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="RunResult.field_intensity">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.RunResult.field_intensity">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">field_intensity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Field intensity ``|E|^2``, normalised to the incident field, inside a layer.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        layer : str or int</span>
+<span class="sd">            Name or index of the layer.</span>
+<span class="sd">        x : array_like</span>
+<span class="sd">            Positions in m, measured from the layer's front side, shape ``(P,)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        intensity : numpy.ndarray</span>
+<span class="sd">            ``|E|^2 / |E_incident|^2``, shape ``(P, W)``.</span>
+<span class="sd">        """</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span>
+        <span class="n">o</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">optics</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">core</span><span class="o">.</span><span class="n">profile</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">e_f</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">o</span><span class="o">.</span><span class="n">e_b</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">o</span><span class="o">.</span><span class="n">e_x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">o</span><span class="o">.</span><span class="n">alpha</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">o</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="nb">float</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">x</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="RunResult.field_profile">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.RunResult.field_profile">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">field_profile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Field intensity ``|E|^2`` on the output grid over the given layers.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        layers : sequence of str, optional</span>
+<span class="sd">            Layers to cover. Default (None) is all layers.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        x : numpy.ndarray</span>
+<span class="sd">            Positions in m from the start of the first layer, shape ``(P,)``; see</span>
+<span class="sd">            :meth:`profile_grid`.</span>
+<span class="sd">        E2 : numpy.ndarray</span>
+<span class="sd">            ``|E|^2`` normalised to the incident field, shape ``(P, W)``.</span>
+<span class="sd">        """</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">owners</span><span class="p">,</span> <span class="n">local</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profile_grid</span><span class="p">(</span><span class="n">layers</span><span class="p">)</span>
+        <span class="n">E2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">owners</span><span class="p">):</span>
+            <span class="n">sel</span> <span class="o">=</span> <span class="n">owners</span> <span class="o">==</span> <span class="n">i</span>
+            <span class="n">E2</span><span class="p">[</span><span class="n">sel</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">field_intensity</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">local</span><span class="p">[</span><span class="n">sel</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">E2</span></div>
+
+
+<div class="viewcode-block" id="RunResult.generation">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.RunResult.generation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Generation rate G(x) at positions inside a layer.</span>
+
+<span class="sd">        The absorption profile weighted by the photon flux and integrated over</span>
+<span class="sd">        wavelength (trapezoid rule).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        layer : str or int</span>
+<span class="sd">            Name or index of the layer.</span>
+<span class="sd">        x : array_like</span>
+<span class="sd">            Positions in m, measured from the layer's front side, shape ``(P,)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        G : numpy.ndarray</span>
+<span class="sd">            Generation rate in m^-3 s^-1, shape ``(P,)``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If there is no illumination spectrum.</span>
+<span class="sd">        """</span>
+        <span class="n">flux</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">photon_flux</span>
+        <span class="k">if</span> <span class="n">flux</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="s2">"No illumination spectrum: G(x) needs e.g. AM15G.txt"</span><span class="p">)</span>
+        <span class="n">prof</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">absorption_profile</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">prof</span> <span class="o">@</span> <span class="p">(</span><span class="n">flux</span> <span class="o">*</span> <span class="n">trapezoid_weights</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="RunResult.profile_grid">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.RunResult.profile_grid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">profile_grid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Positions for profile output.</span>
+
+<span class="sd">        With ``profile_step`` set on the run, points are spaced by ``profile_step``,</span>
+<span class="sd">        starting at ``profile_step / 2``, over the total thickness of the layers;</span>
+<span class="sd">        otherwise each layer gets ``points_per_layer`` points at the centres of equal</span>
+<span class="sd">        sub-intervals. Layers are taken in stack order and ``x`` accumulates only their</span>
+<span class="sd">        thicknesses.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        layers : sequence of str, optional</span>
+<span class="sd">            Layers to cover. Default (None) is all layers.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        x : numpy.ndarray</span>
+<span class="sd">            Positions in m from the start of the first layer, shape ``(P,)``.</span>
+<span class="sd">        owners : numpy.ndarray</span>
+<span class="sd">            Index of the layer containing each point, shape ``(P,)``.</span>
+<span class="sd">        local : numpy.ndarray</span>
+<span class="sd">            Positions in m from the front of the owning layer, shape ``(P,)``.</span>
+<span class="sd">        """</span>
+        <span class="n">stack</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">stack</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">layer</span><span class="p">)</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">]</span> <span class="k">if</span> <span class="n">layers</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">layers</span><span class="p">)))</span>
+        <span class="n">idx</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">thicknesses</span>
+        <span class="n">offset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">idx</span><span class="p">])])</span>
+        <span class="n">xs</span><span class="p">,</span> <span class="n">owners</span><span class="p">,</span> <span class="n">local</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">profile_step</span><span class="p">:</span>
+            <span class="n">step</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">profile_step</span>
+            <span class="n">total</span> <span class="o">=</span> <span class="n">offset</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">step</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">:</span>
+                <span class="n">j</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">offset</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="n">xs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+                <span class="n">owners</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">idx</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+                <span class="n">local</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">offset</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">points_per_layer</span>
+            <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">idx</span><span class="p">):</span>
+                <span class="n">loc</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">m</span>
+                <span class="n">xs</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">offset</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">loc</span><span class="p">)</span>
+                <span class="n">owners</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">m</span><span class="p">)</span>
+                <span class="n">local</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">loc</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">owners</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">local</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RunResult.generation_profile">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.RunResult.generation_profile">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generation_profile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">subcell</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Generation profile over a subcell or over all layers, on the output grid.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        subcell : str, optional</span>
+<span class="sd">            Subcell to cover. Default (None) is all layers.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        x : numpy.ndarray</span>
+<span class="sd">            Positions in m from the front of the subcell (or of the first layer),</span>
+<span class="sd">            shape ``(P,)``.</span>
+<span class="sd">        G : numpy.ndarray</span>
+<span class="sd">            Generation rate in m^-3 s^-1, shape ``(P,)``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        KeyError</span>
+<span class="sd">            If ``subcell`` is not a subcell of the run.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">subcell</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">subcell</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">subcells</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No subcell '</span><span class="si">{</span><span class="n">subcell</span><span class="si">}</span><span class="s2">'. Subcells: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">subcells</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">layers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">subcells</span><span class="p">[</span><span class="n">subcell</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">layers</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">owners</span><span class="p">,</span> <span class="n">local</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">profile_grid</span><span class="p">(</span><span class="n">layers</span><span class="p">)</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">owners</span><span class="p">):</span>
+            <span class="n">sel</span> <span class="o">=</span> <span class="n">owners</span> <span class="o">==</span> <span class="n">i</span>
+            <span class="n">G</span><span class="p">[</span><span class="n">sel</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generation</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">local</span><span class="p">[</span><span class="n">sel</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">G</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="SweepResult">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.run.SweepResult">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SweepResult</span><span class="p">(</span><span class="n">_JscMixin</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Result of a thickness sweep: arrays have the sweep axis first.</span>
+
+<span class="sd">    Returned by :meth:`Run.run_sweep`.</span>
+
+<span class="sd">    ``N`` is the number of swept thicknesses, ``L`` the number of layers and ``W`` the</span>
+<span class="sd">    number of wavelengths.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    run : Run</span>
+<span class="sd">        The run that was swept.</span>
+<span class="sd">    layer : str</span>
+<span class="sd">        Name of the swept layer.</span>
+<span class="sd">    values : numpy.ndarray</span>
+<span class="sd">        Thicknesses of the swept layer in m, shape ``(N,)``.</span>
+<span class="sd">    R : numpy.ndarray</span>
+<span class="sd">        Reflectance, shape ``(N, W)``.</span>
+<span class="sd">    T : numpy.ndarray</span>
+<span class="sd">        Transmittance, shape ``(N, W)``.</span>
+<span class="sd">    A : numpy.ndarray</span>
+<span class="sd">        Layer absorptance, shape ``(N, L, W)``.</span>
+<span class="sd">    illumination : Spectrum or None</span>
+<span class="sd">        Illumination spectrum, or None for optics only.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    run : Run</span>
+<span class="sd">        The run that was swept.</span>
+<span class="sd">    layer : str</span>
+<span class="sd">        Name of the swept layer.</span>
+<span class="sd">    values : numpy.ndarray</span>
+<span class="sd">        Thicknesses of the swept layer in m, shape ``(N,)``.</span>
+<span class="sd">    R : numpy.ndarray</span>
+<span class="sd">        Reflectance, shape ``(N, W)``.</span>
+<span class="sd">    T : numpy.ndarray</span>
+<span class="sd">        Transmittance, shape ``(N, W)``.</span>
+<span class="sd">    A : numpy.ndarray</span>
+<span class="sd">        Layer absorptance, shape ``(N, L, W)``.</span>
+<span class="sd">    illumination : Spectrum or None</span>
+<span class="sd">        Illumination spectrum, or None for optics only.</span>
+<span class="sd">    layer_names : tuple of str</span>
+<span class="sd">        Layer names in stack order.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">run</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">illumination</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">run</span> <span class="o">=</span> <span class="n">run</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer</span> <span class="o">=</span> <span class="n">layer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">=</span> <span class="n">values</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">R</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="n">R</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">A</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">illumination</span> <span class="o">=</span> <span class="n">illumination</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer_names</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">names</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">jsc_layers</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Jsc_max of each layer in A/m^2, as ``{layer name: (N,) array}``.</span>
+
+<span class="sd">        Raises :class:`MaterialError` without illumination.</span>
+<span class="sd">        """</span>
+        <span class="n">jsc</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layer_jsc</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>  <span class="c1"># (N, L)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">jsc</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layer_names</span><span class="p">)}</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">jsc_subcells</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Jsc_max of each subcell in A/m^2, as ``{subcell name: (N,) array}``.</span>
+
+<span class="sd">        Empty without subcells. Raises :class:`MaterialError` without illumination.</span>
+<span class="sd">        """</span>
+        <span class="n">jl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">jsc_layers</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">jl</span><span class="p">[</span><span class="n">layer</span><span class="p">]</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="o">.</span><span class="n">subcells</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

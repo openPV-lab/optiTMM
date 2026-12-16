@@ -1,0 +1,248 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Getting started" href="getting_started.html" />
+    <link rel="prev" title="optiTMM: JAX transfer-matrix optics for solar cells" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#with-pip">With pip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#with-uv">With uv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#with-conda">With conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#precision-and-gpus">Precision and GPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#optical-data">Optical data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-the-documentation">Building the documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/installation.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>optiTMM needs Python 3.11 or newer. Its dependencies are JAX, NumPy, SciPy and PyYAML.</p>
+<section id="with-pip">
+<h2>With pip<a class="headerlink" href="#with-pip" title="Link to this heading"></a></h2>
+<p>Install optiTMM from the GitHub repository:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/openPV-lab/optiTMM
+</pre></div>
+</div>
+<p>or clone the repository and install it in editable mode, with the plotting extra:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/openPV-lab/optiTMM
+<span class="nb">cd</span><span class="w"> </span>optiTMM
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[plot]"</span>
+</pre></div>
+</div>
+</section>
+<section id="with-uv">
+<h2>With uv<a class="headerlink" href="#with-uv" title="Link to this heading"></a></h2>
+<p>The repository is set up for <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>, which creates the environment and installs the locked dependencies, including the test tools:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>plot
+</pre></div>
+</div>
+</section>
+<section id="with-conda">
+<h2>With conda<a class="headerlink" href="#with-conda" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>optitmm<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11
+conda<span class="w"> </span>activate<span class="w"> </span>optitmm
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[plot]"</span>
+</pre></div>
+</div>
+<p>if you want you can also clone your base environment by replacing the first line with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>optitmm<span class="w"> </span>--clone<span class="w"> </span>base
+</pre></div>
+</div>
+</section>
+<section id="optional-extras">
+<h2>Optional extras<a class="headerlink" href="#optional-extras" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Extra</p></th>
+<th class="head"><p>Installs</p></th>
+<th class="head"><p>Needed for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot</span></code></p></td>
+<td><p>matplotlib</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optitmm</span> <span class="pre">run</span> <span class="pre">--plot</span></code> and the notebooks</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs</span></code></p></td>
+<td><p>Sphinx, nbsphinx, MyST and the theme</p></td>
+<td><p>building this documentation</p></td>
+</tr>
+</tbody>
+</table>
+<p>The optimPV agents (<a class="reference internal" href="optimpv_agents.html"><span class="doc">optimPV agents</span></a>) also need <a class="reference external" href="https://github.com/openPV-lab/optimPV">optimPV</a>. The Bayesian example uses <a class="reference external" href="https://num.pyro.ai">numpyro</a>.</p>
+</section>
+<section id="precision-and-gpus">
+<h2>Precision and GPUs<a class="headerlink" href="#precision-and-gpus" title="Link to this heading"></a></h2>
+<p>Importing <code class="docutils literal notranslate"><span class="pre">optitmm</span></code> switches JAX to 64-bit floats. That is the default because it is the robust choice for thick absorbing layers and for inversion. Call <code class="docutils literal notranslate"><span class="pre">optitmm.use_float32()</span></code> before solving for faster runs on a GPU; on a full device stack float32 stays within 1e-4 of float64 (see <a class="reference internal" href="validation.html"><span class="doc">Validating optiTMM</span></a>).</p>
+<p>optiTMM runs on CPU out of the box. For a GPU, install the CUDA build of JAX as described in the <a class="reference external" href="https://docs.jax.dev/en/latest/installation.html">JAX installation guide</a>.</p>
+</section>
+<section id="optical-data">
+<h2>Optical data<a class="headerlink" href="#optical-data" title="Link to this heading"></a></h2>
+<p>optiTMM reads SIMsalabim-style <code class="docutils literal notranslate"><span class="pre">nk_&lt;name&gt;.txt</span></code> files. The repository ships three sets in <code class="docutils literal notranslate"><span class="pre">data/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data/simsalabim</span></code>: n,k data from SIMsalabim, and the AM1.5G spectrum</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/nkfinder</span></code>: the NKFinder example spectra</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/refractiveindex</span></code>: a starter set converted from refractiveindex.info</p></li>
+</ul>
+<p>Each set comes with its sources and licences. <a class="reference internal" href="materials.html"><span class="doc">Materials</span></a> explains how to add your own, including from <a class="reference external" href="https://refractiveindex.info">refractiveindex.info</a>.</p>
+</section>
+<section id="testing">
+<h2>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
+<p>The physics of the solver is validated against closed-form optics, exact physical rules, Byrnes’ <code class="docutils literal notranslate"><span class="pre">tmm</span></code> and pinned device results, as described in <a class="reference internal" href="validation.html"><span class="doc">Validating optiTMM</span></a>. Run the tests with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pytest</span> <span class="pre">-m</span> <span class="pre">&quot;not</span> <span class="pre">slow&quot;</span></code> skips the slow tests (inversion round trips, uncertainty calibration and second-order gradients) and takes about a minute.</p>
+</section>
+<section id="building-the-documentation">
+<h2>Building the documentation<a class="headerlink" href="#building-the-documentation" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span>docs
+uv<span class="w"> </span>run<span class="w"> </span>sphinx-build<span class="w"> </span>docs/source<span class="w"> </span>docs/build
+</pre></div>
+</div>
+<p>The figures of <a class="reference internal" href="validation.html"><span class="doc">Validating optiTMM</span></a> are regenerated with <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">docs/scripts/make_validation_figures.py</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="optiTMM: JAX transfer-matrix optics for solar cells" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="getting_started.html" class="btn btn-neutral float-right" title="Getting started" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

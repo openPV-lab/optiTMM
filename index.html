@@ -1,0 +1,407 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>optiTMM: JAX transfer-matrix optics for solar cells &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#">
+            
+              <img src="_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">optiTMM: JAX transfer-matrix optics for solar cells</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <a class="reference internal image-reference" href="_images/optiTMM_logo.png"><img alt="optiTMM logo" class="align-left" src="_images/optiTMM_logo.png" style="width: 200px;" />
+</a>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<section id="optitmm-jax-transfer-matrix-optics-for-solar-cells">
+<h1>optiTMM: JAX transfer-matrix optics for solar cells<a class="headerlink" href="#optitmm-jax-transfer-matrix-optics-for-solar-cells" title="Link to this heading"></a></h1>
+<div class="line-block">
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+</div>
+<p>Welcome to the optiTMM documentation!</p>
+<p><strong>optiTMM</strong> computes the optics of thin-film and wafer solar cells (OPV, perovskite, Si and tandems) with the transfer-matrix method, written in <a class="reference external" href="https://docs.jax.dev">JAX</a>. It also recovers physical n,k from measured reflectance and transmittance spectra. It uses SIMsalabim’s units and file formats throughout, and it is the optics engine behind the transfer-matrix and NKFinder agents of <a class="reference external" href="https://github.com/openPV-lab/optimPV">optimPV</a>.</p>
+<section id="authors">
+<h2>Authors<a class="headerlink" href="#authors" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/VMLC-PV">Vincent M. Le Corre</a></p></li>
+</ul>
+</section>
+<section id="institution">
+<h2>Institution<a class="headerlink" href="#institution" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="_images/sdu_logo.jpg"><img alt="SDU logo" src="_images/sdu_logo.jpg" style="width: 100px;" />
+</a>
+<p>CAPE - Centre for Advanced Photovoltaics and Thin-film Energy Devices, University of Southern Denmark, Denmark</p>
+</section>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading"></a></h2>
+<p>optiTMM has two parts:</p>
+<ol class="arabic simple">
+<li><p><strong>Forward simulation</strong> of a known stack:</p>
+<ul class="simple">
+<li><p>reflectance, transmittance and the absorptance of every layer</p></li>
+<li><p>coherent layers, and incoherent ones (glass, wafers) anywhere in the stack</p></li>
+<li><p>any angle; s, p or unpolarized light; lit from the front or the back</p></li>
+<li><p><strong>analytic</strong> absorption profiles and generation rate G(x), with no spatial grid</p></li>
+<li><p>Jsc_max per layer and per subcell, parasitic absorption, current mismatch, AVT and LUE</p></li>
+<li><p>thickness sweeps in one compiled call, and gradients with respect to thicknesses, n,k and angle</p></li>
+</ul>
+</li>
+<li><p><strong>n,k inversion</strong> from R/T spectra, in the spirit of NKFinder but gradient-based and Kramers–Kronig consistent, in three stages:</p>
+<ul class="simple">
+<li><p>a thickness search</p></li>
+<li><p>a dispersion-model fit (Tauc–Lorentz, Cody–Lorentz, Gaussian, Lorentz, Drude, …) with uncertainties</p></li>
+<li><p>a KK-consistent refinement of n and k</p></li>
+</ul>
+</li>
+</ol>
+<p>Inputs and outputs follow <a class="reference external" href="https://github.com/kostergroup/SIMsalabim">SIMsalabim</a>: SI units, <code class="docutils literal notranslate"><span class="pre">nk_&lt;name&gt;.txt</span></code> material files and <code class="docutils literal notranslate"><span class="pre">AM15G.txt</span></code> spectra. The generation profiles optiTMM writes can be read directly by SIMsalabim as <code class="docutils literal notranslate"><span class="pre">genProfile</span></code>.</p>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/openPV-lab/optiTMM
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> for uv, conda, optional extras and GPU support.</p>
+</section>
+<section id="disclaimer">
+<h2>Disclaimer<a class="headerlink" href="#disclaimer" title="Link to this heading"></a></h2>
+<p>This package is still under development. If you find any bugs or have any questions, please contact us.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#with-pip">With pip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#with-uv">With uv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#with-conda">With conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#precision-and-gpus">Precision and GPUs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#optical-data">Optical data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#building-the-documentation">Building the documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#a-first-device-in-python">A first device in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#the-same-device-from-yaml">The same device from YAML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#where-next">Where next</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="change_log.html">Change Log</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="change_log.html#v0-1-0-2026-12-15-vmlc-pv">v0.1.0 - 2026-12-15 - VMLC-PV</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units_and_files.html">Units and file formats</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="units_and_files.html#si-units-everywhere">SI units everywhere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="units_and_files.html#input-files">Input files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="units_and_files.html#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="materials.html#tabulated-materials-nk-files">Tabulated materials (nk files)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="materials.html#dispersion-models">Dispersion models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="materials.html#refractiveindex-info">refractiveindex.info</a></li>
+<li class="toctree-l2"><a class="reference internal" href="materials.html#data-shipped-with-optitmm">Data shipped with optiTMM</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="forward_simulation.html">Forward simulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="forward_simulation.html#stacks-and-layers">Stacks and layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="forward_simulation.html#run-options">Run options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="forward_simulation.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="forward_simulation.html#sweeps">Sweeps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="forward_simulation.html#jax-gradients-batching-and-precision">JAX: gradients, batching and precision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="forward_simulation.html#notes-on-the-physics">Notes on the physics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_and_cli.html">YAML run files and the command line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="yaml_and_cli.html#a-complete-run-file">A complete run file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yaml_and_cli.html#keys">Keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yaml_and_cli.html#loading-a-run-file-from-python">Loading a run file from Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yaml_and_cli.html#command-line">Command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yaml_and_cli.html#output-files">Output files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="inversion.html">n,k inversion</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="inversion.html#the-building-blocks">The building blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inversion.html#a-complete-example">A complete example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inversion.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inversion.html#practical-advice">Practical advice</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="optimpv_agents.html">optimPV agents</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="optimpv_agents.html#transfermatrixagent-v2">TransferMatrixAgent (v2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimpv_agents.html#nkfinderagent">NKFinderAgent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optimpv_agents.html#testing-the-agents">Testing the agents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_stanford_style_forward.html#User-configuration">User configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_stanford_style_forward.html#1.-|E|²-profile-in-the-device">1. |E|² profile in the device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_stanford_style_forward.html#2.-Fraction-of-light-absorbed-in-each-layer,-and-reflection">2. Fraction of light absorbed in each layer, and reflection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_stanford_style_forward.html#3.-Generation-rate-and-Jsc">3. Generation rate and Jsc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_stanford_style_forward.html#4.-Parasitic-absorption">4. Parasitic absorption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_stanford_style_forward.html#5.-Varying-the-active-layer-thickness-(TransferMatrix_VaryThickness)">5. Varying the active-layer thickness (<code class="docutils literal notranslate"><span class="pre">TransferMatrix_VaryThickness</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_stanford_style_forward.html#6.-What-JAX-adds">6. What JAX adds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_stanford_style_forward.html#7.-Hand-off-to-SIMsalabim,-and-the-YAML-equivalent">7. Hand-off to SIMsalabim, and the YAML equivalent</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/05_refractiveindex_info.html#1.-The-catalog">1. The catalog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/05_refractiveindex_info.html#2.-One-entry,-up-close">2. One entry, up close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/05_refractiveindex_info.html#Same-material,-different-sources">Same material, different sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/05_refractiveindex_info.html#3.-A-solar-cell-starter-set">3. A solar-cell starter set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/05_refractiveindex_info.html#4.-Save-as-SIMsalabim-nk-files,-with-their-sources">4. Save as SIMsalabim nk files, with their sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/05_refractiveindex_info.html#5.-Use-them:-a-c-Si-cell-with-a-SiNx-anti-reflection-coating">5. Use them: a c-Si cell with a SiNx anti-reflection coating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/05_refractiveindex_info.html#Adding-your-own">Adding your own</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html#Manual-input">Manual input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html#Transmission-data-(for-choosing-the-transparent-range)">Transmission data (for choosing the transparent range)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html#Starting-dispersion-model">Starting dispersion model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html#Stage-0:-thickness-search-in-the-transparent-range-(NKFinder's-GT_Finder)">Stage 0: thickness search in the transparent range (NKFinder’s <code class="docutils literal notranslate"><span class="pre">GT_Finder</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html#Stage-1:-fit-the-dispersion-model">Stage 1: fit the dispersion model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html#Stage-2:-KK-refinement">Stage 2: KK refinement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html#Residuals">Residuals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html#Save-the-result-and-use-it-in-a-device">Save the result and use it in a device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html#Notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html#The-%22true%22-material">The “true” material</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html#The-%22measurements%22">The “measurements”</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html#Setting-up-the-problem">Setting up the problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html#Stage-0:-thicknesses-from-the-transparent-range">Stage 0: thicknesses from the transparent range</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html#Stage-1:-dispersion-model-fit">Stage 1: dispersion-model fit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html#Stage-2:-Kramers–Kronig-refinement">Stage 2: Kramers–Kronig refinement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html#Which-measurements-do-you-need?">Which measurements do you need?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html#What-it-means-for-a-device">What it means for a device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html#Take-aways">Take-aways</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html#Data">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html#The-agent">The agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html#Stage-0:-thicknesses-with-an-optimPV-optimizer">Stage 0: thicknesses with an optimPV optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html#Stage-1:-the-full-model-with-an-optimPV-optimizer">Stage 1: the full model with an optimPV optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html#Bayesian-posterior-with-NUTS">Bayesian posterior with NUTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html#KK-refinement-from-the-posterior-mean">KK refinement from the posterior mean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html#From-n,k-uncertainty-to-Jsc-uncertainty">From n,k uncertainty to Jsc uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html#Notes">Notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Notebook_Gallery.html">Notebook gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#conventions">Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#coherent-layers">Coherent layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#absorption-profile">Absorption profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#incoherent-layers">Incoherent layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#illumination-from-the-back">Illumination from the back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#device-quantities">Device quantities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#dispersion-models-and-kramerskronig">Dispersion models and Kramers–Kronig</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#differentiability-and-precision">Differentiability and precision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validating optiTMM</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#three-kinds-of-reference">1. Three kinds of reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#closed-form-optics">2. Closed-form optics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#exact-rules">3. Exact rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#the-coherent-incoherent-limit">4. The coherent → incoherent limit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#fields-and-absorption-profiles">5. Fields and absorption profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#passivity-on-random-stacks">6. Passivity on random stacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#differentiability-and-precision">7. Differentiability and precision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#dispersion-models">8. Dispersion models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#devices-cross-code-and-pinned-values">9. Devices: cross-code and pinned values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#inversion">10. Inversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#what-this-review-found-and-changed">11. What this review found and changed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#not-covered-yet">12. Not covered (yet)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="glossary.html#core-terms">Core terms</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html">optitmm package</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

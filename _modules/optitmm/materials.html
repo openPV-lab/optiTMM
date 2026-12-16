@@ -1,0 +1,1163 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>optitmm.materials &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../optitmm.html">optitmm</a></li>
+      <li class="breadcrumb-item active">optitmm.materials</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for optitmm.materials</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Materials: tabulated nk files (SIMsalabim format) and dispersion models.</span>
+
+<span class="sd">Every material returns its complex refractive index n + ik (k &gt;= 0 absorbing)</span>
+<span class="sd">at vacuum wavelengths given in metres.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">HC_EV_M</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.kk</span><span class="w"> </span><span class="kn">import</span> <span class="n">MODEL_GRID</span><span class="p">,</span> <span class="n">model_kk_matrix</span>
+
+
+<div class="viewcode-block" id="MaterialError">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.MaterialError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MaterialError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A material could not be found, parsed or evaluated.</span>
+
+<span class="sd">    Subclass of :class:`ValueError`, raised by the readers, the material classes and</span>
+<span class="sd">    :class:`MaterialLibrary`.</span>
+<span class="sd">    """</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_concrete</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return True if `x` is a concrete value rather than a JAX tracer.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : object</span>
+<span class="sd">        Value to test.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    concrete : bool</span>
+<span class="sd">        False when `x` is a :class:`jax.core.Tracer` (inside ``jit``/``grad``).</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">Tracer</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="Material">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.Material">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Material</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Base class for materials: anything with a name and ``nk(wavelengths)``.</span>
+
+<span class="sd">    Subclasses provide a ``name`` attribute and implement :meth:`nk`; they may</span>
+<span class="sd">    override :attr:`wavelength_range` when the optical constants are only defined</span>
+<span class="sd">    over a limited wavelength range.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Display name of the material (defined by the subclasses).</span>
+<span class="sd">    """</span>
+
+
+<div class="viewcode-block" id="Material.nk">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.Material.nk">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>  <span class="c1"># pragma: no cover - interface</span>
+<span class="w">        </span><span class="sd">"""Complex refractive index at the given wavelengths.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Vacuum wavelengths in m.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        nk : jax.Array</span>
+<span class="sd">            Complex refractive index n + ik (k &gt;= 0 for absorption), same shape as</span>
+<span class="sd">            `wavelengths`.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        NotImplementedError</span>
+<span class="sd">            Always, in the base class; subclasses implement it.</span>
+<span class="sd">        """</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wavelength_range</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Valid wavelength range ``(min, max)`` in m, or None if unbounded."""</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># Tabulated materials</span>
+<span class="c1"># ----------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="TabulatedMaterial">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.TabulatedMaterial">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TabulatedMaterial</span><span class="p">(</span><span class="n">Material</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Tabulated material: n, k measured at discrete wavelengths, interpolated linearly.</span>
+
+<span class="sd">    Requests outside the tabulated range raise :class:`MaterialError` unless</span>
+<span class="sd">    `extrapolate` is True, in which case the end values are held constant.</span>
+<span class="sd">    The data are sorted by wavelength on construction. Usually created with</span>
+<span class="sd">    :func:`load_nk_file` from a SIMsalabim ``nk_&lt;name&gt;.txt`` file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Display name of the material.</span>
+<span class="sd">    wavelengths : numpy.ndarray</span>
+<span class="sd">        Tabulated vacuum wavelengths in m (at least two, no duplicates).</span>
+<span class="sd">    n : numpy.ndarray</span>
+<span class="sd">        Real part of the refractive index at `wavelengths`.</span>
+<span class="sd">    k : numpy.ndarray</span>
+<span class="sd">        Extinction coefficient (imaginary part, &gt;= 0 for absorption) at</span>
+<span class="sd">        `wavelengths`.</span>
+<span class="sd">    extrapolate : bool, optional</span>
+<span class="sd">        If True, hold the end values constant outside the tabulated range instead</span>
+<span class="sd">        of raising. Default is False.</span>
+<span class="sd">    source : str or None, optional</span>
+<span class="sd">        Where the data came from (e.g. the file path); used in error messages.</span>
+<span class="sd">        Default is None.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If fewer than two wavelengths are given or a wavelength is duplicated.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">wavelengths</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">n</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">extrapolate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">=</span> <span class="n">wl</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[</span><span class="n">order</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[</span><span class="n">order</span><span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: need at least two tabulated wavelengths"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: duplicate wavelengths in nk data"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wavelength_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Tabulated wavelength range ``(min, max)`` in m."""</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<div class="viewcode-block" id="TabulatedMaterial.check_range">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.TabulatedMaterial.check_range">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_range</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check that the requested wavelengths lie in the tabulated range.</span>
+
+<span class="sd">        The check is skipped when `extrapolate` is True or when `wavelengths` is a</span>
+<span class="sd">        JAX tracer. A relative tolerance of 1e-6 of the range width is allowed at</span>
+<span class="sd">        both ends.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Vacuum wavelengths in m.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If any wavelength lies outside the tabulated range and `extrapolate`</span>
+<span class="sd">            is False.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">extrapolate</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">_is_concrete</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">):</span>
+            <span class="k">return</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_range</span>
+        <span class="n">tol</span> <span class="o">=</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">wl</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">lo</span> <span class="o">-</span> <span class="n">tol</span> <span class="ow">or</span> <span class="n">wl</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">hi</span> <span class="o">+</span> <span class="n">tol</span><span class="p">:</span>
+            <span class="n">where</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">source</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Material '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">'</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2"> is tabulated from </span><span class="si">{</span><span class="n">lo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">hi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> nm, "</span>
+                <span class="sa">f</span><span class="s2">"but </span><span class="si">{</span><span class="n">wl</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">wl</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> nm was requested. Narrow the wavelength "</span>
+                <span class="s2">"range or set extrapolate: true for this material."</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="TabulatedMaterial.nk">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.TabulatedMaterial.nk">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Complex refractive index, linearly interpolated in wavelength.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Vacuum wavelengths in m.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        nk : jax.Array</span>
+<span class="sd">            Complex refractive index n + ik, same shape as `wavelengths`. Outside the</span>
+<span class="sd">            tabulated range (with `extrapolate` True) the end values are used.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If a wavelength lies outside the tabulated range and `extrapolate` is</span>
+<span class="sd">            False (see :meth:`check_range`).</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">check_range</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">k</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="read_table">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.read_table">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_table</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Read a SIMsalabim-style whitespace table with a one-line header.</span>
+
+<span class="sd">    The header must contain the requested column names (any order, case</span>
+<span class="sd">    insensitive). Comment lines starting with ``#`` or ``*`` and blank lines are</span>
+<span class="sd">    ignored; commas are treated as whitespace.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : str or os.PathLike</span>
+<span class="sd">        Path of the table file.</span>
+<span class="sd">    columns : sequence of str</span>
+<span class="sd">        Column names to read.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    table : dict of str to numpy.ndarray</span>
+<span class="sd">        One array per requested column, keyed by the names as given in `columns`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If the file does not exist or is empty, the header lacks a requested</span>
+<span class="sd">        column, a value cannot be parsed as a number, or there are no data rows.</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"File not found: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">ln</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()]</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">ln</span> <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="n">lines</span> <span class="k">if</span> <span class="n">ln</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">ln</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"#"</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">))]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> is empty"</span><span class="p">)</span>
+    <span class="n">header</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="n">lower</span> <span class="o">=</span> <span class="p">[</span><span class="n">h</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">header</span><span class="p">]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">lower</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: header </span><span class="si">{</span><span class="n">header</span><span class="si">}</span><span class="s2"> must contain columns </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ln</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span> <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">[</span><span class="mi">1</span><span class="p">:]])</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: could not parse numbers (</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: no data rows"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">idx</span><span class="p">)}</span></div>
+
+
+
+<div class="viewcode-block" id="load_nk_file">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.load_nk_file">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_nk_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">extrapolate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TabulatedMaterial</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Load a tabulated material from an nk file with header ``lambda n k``.</span>
+
+<span class="sd">    The file is a SIMsalabim-style table (see :func:`read_table`) with</span>
+<span class="sd">    wavelengths in m.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : str or os.PathLike</span>
+<span class="sd">        Path of the nk file.</span>
+<span class="sd">    name : str or None, optional</span>
+<span class="sd">        Material name. Default is None: the file stem, without an ``nk_`` prefix</span>
+<span class="sd">        (``nk_ITO.txt`` gives ``"ITO"``).</span>
+<span class="sd">    extrapolate : bool, optional</span>
+<span class="sd">        If True, hold the end values constant outside the tabulated range instead</span>
+<span class="sd">        of raising. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    material : TabulatedMaterial</span>
+<span class="sd">        The tabulated material, with `source` set to the file path.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If the file cannot be read (see :func:`read_table`), or if the largest</span>
+<span class="sd">        wavelength exceeds 1e-3, i.e. the wavelengths look like nm instead of m.</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span> <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"nk_"</span><span class="p">)</span> <span class="k">else</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">read_table</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="p">[</span><span class="s2">"lambda"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">t</span><span class="p">[</span><span class="s2">"lambda"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">1e-3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: wavelengths look like nm, but SI units (m) are expected, e.g. 300E-9"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">TabulatedMaterial</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="s2">"lambda"</span><span class="p">],</span> <span class="n">t</span><span class="p">[</span><span class="s2">"n"</span><span class="p">],</span> <span class="n">t</span><span class="p">[</span><span class="s2">"k"</span><span class="p">],</span> <span class="n">extrapolate</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="write_nk_file">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.write_nk_file">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_nk_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">,</span> <span class="n">nk</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write n, k to a file in SIMsalabim format.</span>
+
+<span class="sd">    The file has the header ``lambda n k`` and one row per wavelength, written</span>
+<span class="sd">    with format ``%.6e``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : str or os.PathLike</span>
+<span class="sd">        Output file path.</span>
+<span class="sd">    wavelengths : array_like</span>
+<span class="sd">        Vacuum wavelengths in m.</span>
+<span class="sd">    nk : array_like</span>
+<span class="sd">        Complex refractive index n + ik at `wavelengths`.</span>
+<span class="sd">    """</span>
+    <span class="n">nk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">nk</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">),</span> <span class="n">nk</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">nk</span><span class="o">.</span><span class="n">imag</span><span class="p">])</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">savetxt</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"</span><span class="si">%.6e</span><span class="s2">"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="s2">"lambda n k"</span><span class="p">,</span> <span class="n">comments</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># Constant and dispersion-model materials</span>
+<span class="c1"># ----------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="ConstantMaterial">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.ConstantMaterial">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConstantMaterial</span><span class="p">(</span><span class="n">Material</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Material with a wavelength-independent refractive index n + ik.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n : float</span>
+<span class="sd">        Real part of the refractive index.</span>
+<span class="sd">    k : float, optional</span>
+<span class="sd">        Extinction coefficient. Default is 0.</span>
+<span class="sd">    name : str, optional</span>
+<span class="sd">        Display name. Default is ``"constant"``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">n</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"constant"</span>
+
+<div class="viewcode-block" id="ConstantMaterial.nk">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.ConstantMaterial.nk">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Constant complex refractive index at the given wavelengths.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Vacuum wavelengths in m (only their shape is used).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        nk : jax.Array</span>
+<span class="sd">            Complex index n + ik, same shape as `wavelengths`.</span>
+<span class="sd">        """</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">wl</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_energy_ev</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert vacuum wavelengths in m to photon energies in eV."""</span>
+    <span class="k">return</span> <span class="n">HC_EV_M</span> <span class="o">/</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_um</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert wavelengths from m to um."""</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e6</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_eps_inf</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">wl</span><span class="p">),</span> <span class="n">p</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cauchy</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">_um</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"A"</span><span class="p">]</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">lam</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">lam</span><span class="o">**</span><span class="mi">4</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sellmeier</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">lam2</span> <span class="o">=</span> <span class="n">_um</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">eps</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">wl</span><span class="p">))</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span>
+    <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"B"</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]):</span>
+        <span class="n">eps</span> <span class="o">=</span> <span class="n">eps</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">lam2</span> <span class="o">/</span> <span class="p">(</span><span class="n">lam2</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">eps</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_lorentz</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">_energy_ev</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">p</span><span class="p">[</span><span class="s2">"A"</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"E0"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"E0"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">E</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]</span> <span class="o">*</span> <span class="n">E</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_drude</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">_energy_ev</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">p</span><span class="p">[</span><span class="s2">"Ep"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">E</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"Gamma"</span><span class="p">]</span> <span class="o">*</span> <span class="n">E</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_safe_above</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">Eg</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mask energies above a gap and replace the others by a safe value.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    E : jax.Array</span>
+<span class="sd">        Photon energies in eV.</span>
+<span class="sd">    Eg : float</span>
+<span class="sd">        Gap energy in eV.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    above : jax.Array</span>
+<span class="sd">        Boolean mask ``E &gt; Eg``.</span>
+<span class="sd">    Es : jax.Array</span>
+<span class="sd">        `E` where `above`, otherwise ``Eg + 1``, so that expressions evaluated on</span>
+<span class="sd">        `Es` stay finite (and have finite gradients) below the gap.</span>
+<span class="sd">    """</span>
+    <span class="n">above</span> <span class="o">=</span> <span class="n">E</span> <span class="o">&gt;</span> <span class="n">Eg</span>
+    <span class="k">return</span> <span class="n">above</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">above</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">Eg</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tauc_lorentz_e2</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Tauc-Lorentz imaginary permittivity (Jellison-Modine).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    E : jax.Array</span>
+<span class="sd">        Photon energies in eV.</span>
+<span class="sd">    p : mapping</span>
+<span class="sd">        Term parameters ``A``, ``E0``, ``C`` and ``Eg`` (energies in eV).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    eps2 : jax.Array</span>
+<span class="sd">        ``A E0 C (E - Eg)^2 / ((E^2 - E0^2)^2 + C^2 E^2) / E`` above ``Eg``,</span>
+<span class="sd">        zero below.</span>
+<span class="sd">    """</span>
+    <span class="n">above</span><span class="p">,</span> <span class="n">Es</span> <span class="o">=</span> <span class="n">_safe_above</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">"Eg"</span><span class="p">])</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"A"</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"E0"</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">Es</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s2">"Eg"</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span>
+        <span class="p">((</span><span class="n">Es</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s2">"E0"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">Es</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">Es</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">above</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cody_lorentz_e2</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cody-Lorentz imaginary permittivity (Ferlauto et al., 2002).</span>
+
+<span class="sd">    Above ``Et`` the result is the Cody gap function</span>
+<span class="sd">    ``G(E) = (E - Eg)^2 / ((E - Eg)^2 + Ep^2)`` times the Lorentz oscillator</span>
+<span class="sd">    ``L(E) = A E0 C E / ((E^2 - E0^2)^2 + C^2 E^2)``. Below ``Et`` an Urbach tail</span>
+<span class="sd">    ``Et G(Et) L(Et) / E exp((E - Et) / Eu)`` continues it; the tail is zero when</span>
+<span class="sd">    ``Et &lt;= Eg``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    E : jax.Array</span>
+<span class="sd">        Photon energies in eV.</span>
+<span class="sd">    p : mapping</span>
+<span class="sd">        Term parameters ``A``, ``E0``, ``C``, ``Eg``, ``Ep`` and optionally ``Et``</span>
+<span class="sd">        (default ``Eg``) and ``Eu`` (default 0.05), all in eV except ``A``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    eps2 : jax.Array</span>
+<span class="sd">        Imaginary part of the permittivity at `E`.</span>
+<span class="sd">    """</span>
+    <span class="n">Eg</span><span class="p">,</span> <span class="n">Ep</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"Eg"</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">"Ep"</span><span class="p">]</span>
+    <span class="n">Et</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Et"</span><span class="p">,</span> <span class="n">Eg</span><span class="p">)</span>
+    <span class="n">Eu</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Eu"</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">GL</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">Eg</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">Eg</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">Ep</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">L</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"A"</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"E0"</span><span class="p">]</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="p">((</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s2">"E0"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">G</span> <span class="o">*</span> <span class="n">L</span>
+
+    <span class="n">above</span><span class="p">,</span> <span class="n">Es</span> <span class="o">=</span> <span class="n">_safe_above</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">Et</span><span class="p">)</span>
+    <span class="n">Eb</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">above</span><span class="p">,</span> <span class="n">Et</span><span class="p">,</span> <span class="n">E</span><span class="p">)</span>
+    <span class="n">urbach</span> <span class="o">=</span> <span class="n">Et</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Et</span> <span class="o">&gt;</span> <span class="n">Eg</span><span class="p">,</span> <span class="n">GL</span><span class="p">(</span><span class="n">Et</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">Eb</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">exp</span><span class="p">((</span><span class="n">Eb</span> <span class="o">-</span> <span class="n">Et</span><span class="p">)</span> <span class="o">/</span> <span class="n">Eu</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">above</span><span class="p">,</span> <span class="n">GL</span><span class="p">(</span><span class="n">Es</span><span class="p">),</span> <span class="n">urbach</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_gaussian_e2</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Gaussian oscillator imaginary permittivity, antisymmetric in E.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    E : jax.Array</span>
+<span class="sd">        Photon energies in eV.</span>
+<span class="sd">    p : mapping</span>
+<span class="sd">        Term parameters ``A`` (amplitude), ``E0`` (centre, eV) and ``B`` (full</span>
+<span class="sd">        width at half maximum, eV).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    eps2 : jax.Array</span>
+<span class="sd">        ``A (exp(-((E - E0)/sigma)^2) - exp(-((E + E0)/sigma)^2))`` with</span>
+<span class="sd">        ``sigma = B / (2 sqrt(ln 2))``.</span>
+<span class="sd">    """</span>
+    <span class="n">sigma</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">"B"</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">p</span><span class="p">[</span><span class="s2">"A"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(((</span><span class="n">E</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s2">"E0"</span><span class="p">])</span> <span class="o">/</span> <span class="n">sigma</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span> <span class="o">-</span> <span class="n">jnp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(((</span><span class="n">E</span> <span class="o">+</span> <span class="n">p</span><span class="p">[</span><span class="s2">"E0"</span><span class="p">])</span> <span class="o">/</span> <span class="n">sigma</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)))</span>
+
+
+<div class="viewcode-block" id="TermType">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.TermType">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TermType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A kind of dispersion term: its parameters and contribution to epsilon.</span>
+
+<span class="sd">    Registered in :data:`TERM_TYPES` by `name`. A term type is defined either by a</span>
+<span class="sd">    closed-form `eps` (as a function of wavelength) or by `eps2` (as a function of</span>
+<span class="sd">    energy), in which case the real part follows by a numerical Kramers-Kronig</span>
+<span class="sd">    transform.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Term name used in model specifications (e.g. ``"tauc_lorentz"``).</span>
+<span class="sd">    parameters : tuple of str</span>
+<span class="sd">        Required parameter names.</span>
+<span class="sd">    eps : callable or None</span>
+<span class="sd">        ``eps(wavelengths, params)`` giving the complex permittivity contribution</span>
+<span class="sd">        at wavelengths in m, or None for terms defined by `eps2`.</span>
+<span class="sd">    optional : tuple of str, optional</span>
+<span class="sd">        Optional parameter names. Default is ``()``.</span>
+<span class="sd">    eps2 : callable or None, optional</span>
+<span class="sd">        ``eps2(energies_ev, params)`` giving the imaginary permittivity at photon</span>
+<span class="sd">        energies in eV; the real part is obtained by Kramers-Kronig. Default is</span>
+<span class="sd">        None.</span>
+<span class="sd">    kk_consistent : bool, optional</span>
+<span class="sd">        Whether the contribution satisfies the Kramers-Kronig relations. Default</span>
+<span class="sd">        is True.</span>
+<span class="sd">    doc : str, optional</span>
+<span class="sd">        Short human-readable description. Default is ``""``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">eps</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">optional</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">eps2</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># eV -&gt; eps2; eps1 by KK</span>
+    <span class="n">kk_consistent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">doc</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span></div>
+
+
+
+<span class="n">TERM_TYPES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">TermType</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">t</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">[</span>
+        <span class="n">TermType</span><span class="p">(</span><span class="s2">"eps_inf"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"value"</span><span class="p">,),</span> <span class="n">_eps_inf</span><span class="p">,</span> <span class="n">doc</span><span class="o">=</span><span class="s2">"constant background epsilon"</span><span class="p">),</span>
+        <span class="n">TermType</span><span class="p">(</span><span class="s2">"cauchy"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"A"</span><span class="p">,),</span> <span class="n">_cauchy</span><span class="p">,</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">),</span> <span class="n">kk_consistent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                 <span class="n">doc</span><span class="o">=</span><span class="s2">"n = A + B/lambda^2 + C/lambda^4 (lambda in um); use alone, k = 0"</span><span class="p">),</span>
+        <span class="n">TermType</span><span class="p">(</span><span class="s2">"sellmeier"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">),</span> <span class="n">_sellmeier</span><span class="p">,</span> <span class="n">kk_consistent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                 <span class="n">doc</span><span class="o">=</span><span class="s2">"eps += sum B_i lambda^2/(lambda^2 - C_i) (lambda in um); add eps_inf 1"</span><span class="p">),</span>
+        <span class="n">TermType</span><span class="p">(</span><span class="s2">"lorentz"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">),</span> <span class="n">_lorentz</span><span class="p">,</span>
+                 <span class="n">doc</span><span class="o">=</span><span class="s2">"eps += A E0^2/(E0^2 - E^2 - i C E), energies in eV"</span><span class="p">),</span>
+        <span class="n">TermType</span><span class="p">(</span><span class="s2">"drude"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"Ep"</span><span class="p">,</span> <span class="s2">"Gamma"</span><span class="p">),</span> <span class="n">_drude</span><span class="p">,</span> <span class="n">doc</span><span class="o">=</span><span class="s2">"eps += -Ep^2/(E^2 + i Gamma E), eV"</span><span class="p">),</span>
+        <span class="n">TermType</span><span class="p">(</span><span class="s2">"tauc_lorentz"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"Eg"</span><span class="p">),</span> <span class="kc">None</span><span class="p">,</span> <span class="n">eps2</span><span class="o">=</span><span class="n">_tauc_lorentz_e2</span><span class="p">,</span>
+                 <span class="n">doc</span><span class="o">=</span><span class="s2">"Jellison-Modine Tauc-Lorentz (eV); eps1 by numerical KK"</span><span class="p">),</span>
+        <span class="n">TermType</span><span class="p">(</span><span class="s2">"cody_lorentz"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"Eg"</span><span class="p">,</span> <span class="s2">"Ep"</span><span class="p">),</span> <span class="kc">None</span><span class="p">,</span> <span class="p">(</span><span class="s2">"Et"</span><span class="p">,</span> <span class="s2">"Eu"</span><span class="p">),</span> <span class="n">eps2</span><span class="o">=</span><span class="n">_cody_lorentz_e2</span><span class="p">,</span>
+                 <span class="n">doc</span><span class="o">=</span><span class="s2">"Cody-Lorentz with optional Urbach tail Et, Eu (eV); eps1 by numerical KK"</span><span class="p">),</span>
+        <span class="n">TermType</span><span class="p">(</span><span class="s2">"gaussian"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">),</span> <span class="kc">None</span><span class="p">,</span> <span class="n">eps2</span><span class="o">=</span><span class="n">_gaussian_e2</span><span class="p">,</span>
+                 <span class="n">doc</span><span class="o">=</span><span class="s2">"Gaussian oscillator, B = FWHM (eV); eps1 by numerical KK"</span><span class="p">),</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="Term">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.Term">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Term</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One term of a dispersion model with its parameter values.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    kind : str</span>
+<span class="sd">        Term type, a key of :data:`TERM_TYPES`: ``"eps_inf"``, ``"cauchy"``,</span>
+<span class="sd">        ``"sellmeier"``, ``"lorentz"``, ``"drude"``, ``"tauc_lorentz"``,</span>
+<span class="sd">        ``"cody_lorentz"`` or ``"gaussian"``.</span>
+<span class="sd">    params : dict</span>
+<span class="sd">        Parameter values by name. Energies and widths are in eV; Cauchy and</span>
+<span class="sd">        Sellmeier wavelengths are in um.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If `kind` is unknown, or a required parameter is missing or an unknown</span>
+<span class="sd">        parameter is given.</span>
+<span class="sd">    """</span>
+
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">TERM_TYPES</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Unknown dispersion term '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">'. Available: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">TERM_TYPES</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">tt</span> <span class="o">=</span> <span class="n">TERM_TYPES</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">]</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">tt</span><span class="o">.</span><span class="n">parameters</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">]</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span> <span class="k">if</span> <span class="n">p</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">tt</span><span class="o">.</span><span class="n">parameters</span> <span class="o">+</span> <span class="n">tt</span><span class="o">.</span><span class="n">optional</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">missing</span> <span class="ow">or</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Term '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">' takes parameters </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">tt</span><span class="o">.</span><span class="n">parameters</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tt</span><span class="o">.</span><span class="n">optional</span><span class="p">)</span><span class="si">}</span><span class="s2">; "</span>
+                <span class="sa">f</span><span class="s2">"missing </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">, unknown </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">kk_numerical</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the term is defined by eps2 (eps1 from a numerical KK transform)."""</span>
+        <span class="k">return</span> <span class="n">TERM_TYPES</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">eps2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="Term.eps">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.Term.eps">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eps</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Analytic epsilon contribution (terms with a closed form only).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Vacuum wavelengths in m.</span>
+<span class="sd">        params : mapping, optional</span>
+<span class="sd">            Parameter values to use instead of :attr:`params`. Default is None.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        eps : jax.Array</span>
+<span class="sd">            Complex permittivity contribution at `wavelengths`.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">TERM_TYPES</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">eps</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span> <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">params</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Term.eps2">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.Term.eps2">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eps2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">energies_ev</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Imaginary permittivity of an eps2-defined term (see :attr:`kk_numerical`).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        energies_ev : array_like</span>
+<span class="sd">            Photon energies in eV.</span>
+<span class="sd">        params : mapping, optional</span>
+<span class="sd">            Parameter values to use instead of :attr:`params`. Default is None.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        eps2 : jax.Array</span>
+<span class="sd">            Imaginary part of the permittivity at `energies_ev`.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">TERM_TYPES</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="p">]</span><span class="o">.</span><span class="n">eps2</span><span class="p">(</span><span class="n">energies_ev</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span> <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">params</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DispersionModel">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.DispersionModel">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DispersionModel</span><span class="p">(</span><span class="n">Material</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Dispersion model: n + ik = sqrt(sum of epsilon terms), root with k &gt;= 0.</span>
+
+<span class="sd">    Terms with a closed form contribute their complex permittivity directly. Terms</span>
+<span class="sd">    defined only by eps2 contribute eps2 at the requested energies, and their eps1</span>
+<span class="sd">    is obtained by an exact Kramers-Kronig transform of the summed eps2 on the</span>
+<span class="sd">    fixed energy grid :data:`~optitmm.kk.MODEL_GRID`</span>
+<span class="sd">    (:func:`~optitmm.kk.model_kk_matrix`). Energies are E = hc/lambda in eV.</span>
+<span class="sd">    The parameters form a JAX pytree (:meth:`params`), so the model can be</span>
+<span class="sd">    differentiated and fitted in an inversion.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    terms : list of Term</span>
+<span class="sd">        The terms, summed in the permittivity.</span>
+<span class="sd">    name : str, optional</span>
+<span class="sd">        Display name. Default is ``"model"``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If `terms` is empty.</span>
+<span class="sd">    """</span>
+
+    <span class="n">terms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Term</span><span class="p">]</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"model"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">terms</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Dispersion model '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' has no terms"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DispersionModel.params">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.DispersionModel.params">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">params</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Parameter values, one dict per term (a JAX pytree).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        params : list of dict</span>
+<span class="sd">            Copies of each term's parameter dict, in term order.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">params</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">terms</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="DispersionModel.eps">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.DispersionModel.eps">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eps</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Complex permittivity: the sum of all term contributions.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Vacuum wavelengths in m. Must be concrete (not traced) if the model</span>
+<span class="sd">            has eps2-defined (Kramers-Kronig) terms.</span>
+<span class="sd">        params : list of dict, optional</span>
+<span class="sd">            Parameter values, one dict per term, as returned by :meth:`params`.</span>
+<span class="sd">            Default is None (the terms' own values).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        eps : jax.Array</span>
+<span class="sd">            Complex permittivity at `wavelengths`.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If the model has Kramers-Kronig terms and `wavelengths` is a JAX tracer.</span>
+<span class="sd">        """</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">()</span> <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">params</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span><span class="n">j</span>
+        <span class="n">eps2_grid</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">E</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">term</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">terms</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">kk_numerical</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">E</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">E</span> <span class="o">=</span> <span class="n">_energy_ev</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>
+                <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">term</span><span class="o">.</span><span class="n">eps2</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+                <span class="n">g</span> <span class="o">=</span> <span class="n">term</span><span class="o">.</span><span class="n">eps2</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">MODEL_GRID</span><span class="p">),</span> <span class="n">p</span><span class="p">)</span>
+                <span class="n">eps2_grid</span> <span class="o">=</span> <span class="n">g</span> <span class="k">if</span> <span class="n">eps2_grid</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">eps2_grid</span> <span class="o">+</span> <span class="n">g</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">term</span><span class="o">.</span><span class="n">eps</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">eps2_grid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_concrete</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="s2">"KK-based terms need concrete (non-traced) wavelengths"</span><span class="p">)</span>
+            <span class="n">K</span> <span class="o">=</span> <span class="n">model_kk_matrix</span><span class="p">(</span><span class="n">HC_EV_M</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+            <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">K</span><span class="p">)</span> <span class="o">@</span> <span class="n">eps2_grid</span>
+        <span class="k">return</span> <span class="n">total</span></div>
+
+
+<div class="viewcode-block" id="DispersionModel.nk">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.DispersionModel.nk">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Complex refractive index, the square root of :meth:`eps` with k &gt;= 0.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Vacuum wavelengths in m.</span>
+<span class="sd">        params : list of dict, optional</span>
+<span class="sd">            Parameter values, one dict per term. Default is None (the terms' own</span>
+<span class="sd">            values).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        nk : jax.Array</span>
+<span class="sd">            Complex refractive index n + ik at `wavelengths`.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            See :meth:`eps`.</span>
+<span class="sd">        """</span>
+        <span class="n">nk</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">params</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">nk</span><span class="o">.</span><span class="n">imag</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">nk</span><span class="p">,</span> <span class="n">nk</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DispersionModel.from_spec">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.DispersionModel.from_spec">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_spec</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">spec</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"model"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"DispersionModel"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a dispersion model from a list of term mappings.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        spec : sequence of mapping</span>
+<span class="sd">            One mapping per term, with the term type under ``"term"`` and its</span>
+<span class="sd">            parameters as the other keys, e.g.</span>
+<span class="sd">            ``{"term": "tauc_lorentz", "A": 60, "E0": 3.5, "C": 1.0, "Eg": 1.6}``.</span>
+<span class="sd">        name : str, optional</span>
+<span class="sd">            Display name. Default is ``"model"``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        model : DispersionModel</span>
+<span class="sd">            The dispersion model.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If a term has no ``"term"`` key (or is invalid, see :class:`Term`).</span>
+<span class="sd">        """</span>
+        <span class="n">terms</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+            <span class="n">item</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+            <span class="n">kind</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"term"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Each model term needs a 'term' key, got </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Term</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">item</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">terms</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># Resolving material references</span>
+<span class="c1"># ----------------------------------------------------------------------------</span>
+
+<span class="n">VACUUM_NAMES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"air"</span><span class="p">,</span> <span class="s2">"vacuum"</span><span class="p">}</span>
+
+
+<div class="viewcode-block" id="MaterialLibrary">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.MaterialLibrary">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MaterialLibrary</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Resolves material references (names, dicts, Material objects) from a directory.</span>
+
+<span class="sd">    A name ``X`` refers to ``&lt;materials_dir&gt;/nk_X.txt``. ``Air`` and ``Vacuum``</span>
+<span class="sd">    always mean n = 1 (tabulated air files would only limit the wavelength range).</span>
+<span class="sd">    Materials resolved by name are cached.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    materials_dir : str or os.PathLike, optional</span>
+<span class="sd">        Directory holding the ``nk_&lt;name&gt;.txt`` files. Default is ``"."``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    materials_dir : pathlib.Path</span>
+<span class="sd">        The materials directory.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">materials_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">materials_dir</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Material</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+<div class="viewcode-block" id="MaterialLibrary.resolve">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.MaterialLibrary.resolve">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spec</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Material</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Turn a material reference into a :class:`Material`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        spec : Material, str or mapping</span>
+<span class="sd">            A :class:`Material` (returned as is); a name (``nk_&lt;name&gt;.txt`` in the</span>
+<span class="sd">            materials directory, a file in it, or a path; ``Air``/``Vacuum``</span>
+<span class="sd">            give n = 1); or a mapping with ``"model"`` (a dispersion model</span>
+<span class="sd">            specification, see :meth:`DispersionModel.from_spec`), ``"file"`` (an</span>
+<span class="sd">            nk file, relative to the materials directory unless absolute),</span>
+<span class="sd">            ``"n"`` (and optionally ``"k"``) for a constant material, or</span>
+<span class="sd">            ``"name"``. Mappings may also give ``"name"`` (display name) and</span>
+<span class="sd">            ``"extrapolate"`` (for tabulated materials).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        material : Material</span>
+<span class="sd">            The resolved material.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If `spec` cannot be interpreted, or the material cannot be found or</span>
+<span class="sd">            loaded.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Material</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">spec</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_by_name</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_from_mapping</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cannot interpret material </span><span class="si">{</span><span class="n">spec</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_by_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">extrapolate</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Material</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Resolve a material by name, with caching.</span>
+
+<span class="sd">        Looks for ``&lt;materials_dir&gt;/nk_&lt;name&gt;.txt``, then ``&lt;materials_dir&gt;/&lt;name&gt;``,</span>
+<span class="sd">        then `name` as a path. ``Air`` and ``Vacuum`` (any case) give a constant</span>
+<span class="sd">        n = 1 material.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            Material name or file path.</span>
+<span class="sd">        extrapolate : bool, optional</span>
+<span class="sd">            Passed to :func:`load_nk_file`. Default is False.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        material : Material</span>
+<span class="sd">            The resolved material.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If no matching file is found.</span>
+<span class="sd">        """</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">extrapolate</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">VACUUM_NAMES</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">ConstantMaterial</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"nk_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.txt"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span> <span class="o">/</span> <span class="n">name</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">name</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+                <span class="n">mat</span> <span class="o">=</span> <span class="n">load_nk_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">name</span> <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"nk_"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">extrapolate</span><span class="p">)</span>
+                <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Material '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' not found: looked for </span><span class="si">{</span><span class="n">candidates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> (SIMsalabim format, "</span>
+                <span class="s2">"header 'lambda n k', wavelength in m)"</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">mat</span>
+        <span class="k">return</span> <span class="n">mat</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_from_mapping</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Material</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Resolve a material given as a mapping.</span>
+
+<span class="sd">        The keys are checked in the order ``"model"``, ``"file"``, ``"n"``,</span>
+<span class="sd">        ``"name"``; the first one present decides the material type.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        spec : mapping</span>
+<span class="sd">            Material specification (see :meth:`resolve`).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        material : Material</span>
+<span class="sd">            The resolved material.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If none of the recognised keys is present.</span>
+<span class="sd">        """</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+        <span class="n">extrapolate</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"extrapolate"</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+        <span class="k">if</span> <span class="s2">"model"</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">DispersionModel</span><span class="o">.</span><span class="n">from_spec</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"model"</span><span class="p">],</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="s2">"file"</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"file"</span><span class="p">])</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">():</span>
+                <span class="n">path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">materials_dir</span> <span class="o">/</span> <span class="n">path</span>
+            <span class="k">return</span> <span class="n">load_nk_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">),</span> <span class="n">extrapolate</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"n"</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ConstantMaterial</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"k"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"constant"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="s2">"name"</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_by_name</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">extrapolate</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Material </span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2"> needs one of: a name, 'file', 'model', or 'n' (and 'k')"</span>
+        <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="material_label">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.materials.material_label">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">material_label</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Default display name for a material reference.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : Material, str or mapping</span>
+<span class="sd">        Material reference, as accepted by :meth:`MaterialLibrary.resolve`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    label : str</span>
+<span class="sd">        For a :class:`Material`, its name. A string is returned unchanged unless</span>
+<span class="sd">        it starts with ``nk_``, in which case the prefix and file extension are</span>
+<span class="sd">        dropped. For a mapping, its ``"name"``, else the ``"file"`` stem without</span>
+<span class="sd">        ``nk_``, else ``"model"`` or ``"constant"``. Anything else gives</span>
+<span class="sd">        ``"material"``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Material</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">spec</span><span class="o">.</span><span class="n">name</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span> <span class="k">if</span> <span class="n">spec</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"nk_"</span><span class="p">)</span> <span class="k">else</span> <span class="n">spec</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">if</span> <span class="s2">"name"</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="s2">"file"</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+            <span class="n">stem</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"file"</span><span class="p">])</span><span class="o">.</span><span class="n">stem</span>
+            <span class="k">return</span> <span class="n">stem</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span> <span class="k">if</span> <span class="n">stem</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"nk_"</span><span class="p">)</span> <span class="k">else</span> <span class="n">stem</span>
+        <span class="k">if</span> <span class="s2">"model"</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"model"</span>
+        <span class="k">return</span> <span class="s2">"constant"</span>
+    <span class="k">return</span> <span class="s2">"material"</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

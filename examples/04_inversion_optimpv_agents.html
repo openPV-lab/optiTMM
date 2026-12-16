@@ -1,0 +1,607 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Notebook gallery" href="../Notebook_Gallery.html" />
+    <link rel="prev" title="n,k inversion from R and T: a guided tour on synthetic data" href="03_inversion_tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#Data">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#The-agent">The agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Stage-0:-thicknesses-with-an-optimPV-optimizer">Stage 0: thicknesses with an optimPV optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Stage-1:-the-full-model-with-an-optimPV-optimizer">Stage 1: the full model with an optimPV optimizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Bayesian-posterior-with-NUTS">Bayesian posterior with NUTS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#n,k-with-credible-bands">n,k with credible bands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#KK-refinement-from-the-posterior-mean">KK refinement from the posterior mean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#From-n,k-uncertainty-to-Jsc-uncertainty">From n,k uncertainty to Jsc uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Notes">Notes</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/examples/04_inversion_optimpv_agents.ipynb" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="n,k-inversion-with-the-optimPV-agents:-optimisation,-Bayesian-posterior,-device-uncertainty">
+<h1>n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty<a class="headerlink" href="#n,k-inversion-with-the-optimPV-agents:-optimisation,-Bayesian-posterior,-device-uncertainty" title="Link to this heading"></a></h1>
+<p>The same synthetic perovskite-like film as notebook 03, this time through the <strong>optimPV agents</strong> staged in <code class="docutils literal notranslate"><span class="pre">integrations/optimpv</span></code>:</p>
+<ol class="arabic simple">
+<li><p><strong>Stage 0</strong> with optimPV’s <code class="docutils literal notranslate"><span class="pre">ScipyOptimizer</span></code> on a Cauchy agent (<code class="docutils literal notranslate"><span class="pre">NKFinderAgent.cauchy_agent</span></code>).</p></li>
+<li><p><strong>Stage 1</strong> with the same optimizer on the <code class="docutils literal notranslate"><span class="pre">NKFinderAgent</span></code>. The agent’s FitParams cover the dispersion model, the thicknesses and the <strong>noise levels</strong>, which are unknown here.</p></li>
+<li><p><strong>Bayesian posterior</strong> with numpyro’s NUTS, which uses the agent’s exact JAX gradients (<code class="docutils literal notranslate"><span class="pre">agent.numpyro_model()</span></code>).</p></li>
+<li><p><strong>Device uncertainty</strong>: posterior samples of the dispersion model go into the <code class="docutils literal notranslate"><span class="pre">TransferMatrixAgent</span></code> (<code class="docutils literal notranslate"><span class="pre">model__&lt;layer&gt;__&lt;term&gt;__&lt;parameter&gt;</span></code> parameters), giving a distribution of Jsc instead of a single value.</p></li>
+</ol>
+<p><strong>Requirements</strong>: <code class="docutils literal notranslate"><span class="pre">optimpv</span></code> must be importable, either installed or as a checkout on <code class="docutils literal notranslate"><span class="pre">OPTIMPV_PATH</span></code> (only scikit-learn and pandas are needed for what is used here), plus <code class="docutils literal notranslate"><span class="pre">numpyro</span></code>, for example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>scikit-learn<span class="w"> </span>pandas<span class="w"> </span>numpyro
+<span class="nv">OPTIMPV_PATH</span><span class="o">=</span>/path/to/optimPV<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>jupyter<span class="w"> </span>lab
+</pre></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+
+<span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"OPTIMPV_PATH"</span><span class="p">):</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OPTIMPV_PATH"</span><span class="p">])</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">optimpv</span><span class="w"> </span><span class="kn">import</span> <span class="n">FitParam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">optimpv.optimizers.scipyOpti.scipyOptimizer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScipyOptimizer</span>
+<span class="k">try</span><span class="p">:</span>                                   <span class="c1"># once the agents are part of optimPV</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">optimpv.models.NKFinder.NKFinderAgent</span><span class="w"> </span><span class="kn">import</span> <span class="n">NKFinderAgent</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">optimpv.models.TransferMatrix.TransferMatrixAgent</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransferMatrixAgent</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>                    <span class="c1"># staged in this repository</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"../integrations/optimpv"</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">models.NKFinder.NKFinderAgent</span><span class="w"> </span><span class="kn">import</span> <span class="n">NKFinderAgent</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">models.TransferMatrix.TransferMatrixAgent</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransferMatrixAgent</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpyro</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpyro.infer</span><span class="w"> </span><span class="kn">import</span> <span class="n">MCMC</span><span class="p">,</span> <span class="n">NUTS</span><span class="p">,</span> <span class="n">init_to_value</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">optitmm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">optitmm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DispersionModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">optitmm.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_arrays</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">optitmm.inversion</span><span class="w"> </span><span class="kn">import</span> <span class="n">InversionProblem</span><span class="p">,</span> <span class="n">Measurement</span><span class="p">,</span> <span class="n">Sample</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span> <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+<span class="n">nm</span> <span class="o">=</span> <span class="mf">1e9</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/root/.cache/uv/archive-v0/LRmDRNiWRpH3OG-s/lib/python3.11/site-packages/tqdm/auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+</pre></div></div>
+</div>
+<section id="Data">
+<h2>Data<a class="headerlink" href="#Data" title="Link to this heading"></a></h2>
+<p>Two films (352 nm and 176 nm) on 1.1 mm glass, with T at 0° and R at 8°. The noise is 0.3%, but we pretend not to know that: each <code class="docutils literal notranslate"><span class="pre">Measurement</span></code> carries a rough guess of 1%, and the agent fits the noise levels. A 10 nm grid keeps the sampling quick.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">WL</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">400e-9</span><span class="p">,</span> <span class="mf">1500.1e-9</span><span class="p">,</span> <span class="mf">10e-9</span><span class="p">)</span>
+<span class="n">TRUE</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"term"</span><span class="p">:</span> <span class="s2">"eps_inf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mf">2.9</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"term"</span><span class="p">:</span> <span class="s2">"tauc_lorentz"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">:</span> <span class="mf">70.0</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">:</span> <span class="mf">2.2</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">:</span> <span class="mf">1.6</span><span class="p">,</span> <span class="s2">"Eg"</span><span class="p">:</span> <span class="mf">1.57</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"term"</span><span class="p">:</span> <span class="s2">"gaussian"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">:</span> <span class="mf">1.63</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">}]</span>
+<span class="n">nk_true</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">DispersionModel</span><span class="o">.</span><span class="n">from_spec</span><span class="p">(</span><span class="n">TRUE</span><span class="p">)</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">WL</span><span class="p">))</span>
+<span class="n">D_THICK</span><span class="p">,</span> <span class="n">D_THIN</span><span class="p">,</span> <span class="n">NOISE</span> <span class="o">=</span> <span class="mf">352e-9</span><span class="p">,</span> <span class="mf">176e-9</span><span class="p">,</span> <span class="mf">0.003</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">nk_true</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">WL</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mf">1.52</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span><span class="p">)])</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">solve_arrays</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">d</span><span class="p">,</span> <span class="mf">1.1e-3</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">WL</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">WL</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="n">WL</span><span class="p">,</span>
+                     <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="s2">"unpolarized"</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">T</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"T"</span> <span class="k">else</span> <span class="n">r</span><span class="o">.</span><span class="n">R</span><span class="p">)</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">NOISE</span><span class="p">,</span> <span class="n">WL</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Measurement</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">WL</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">angle_deg</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>       <span class="c1"># noise: a rough guess</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">stack</span><span class="p">(</span><span class="n">d_guess</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">ot</span><span class="o">.</span><span class="n">Stack</span><span class="p">([</span><span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"unknown"</span><span class="p">,</span> <span class="n">d_guess</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">({</span><span class="s2">"n"</span><span class="p">:</span> <span class="mf">1.52</span><span class="p">},</span> <span class="mf">1.1e-3</span><span class="p">,</span> <span class="n">coherent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"glass"</span><span class="p">)])</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="p">[</span><span class="n">Sample</span><span class="p">(</span><span class="s2">"thick"</span><span class="p">,</span> <span class="n">stack</span><span class="p">(</span><span class="mf">320e-9</span><span class="p">),</span> <span class="p">[</span><span class="n">simulate</span><span class="p">(</span><span class="n">D_THICK</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">),</span> <span class="n">simulate</span><span class="p">(</span><span class="n">D_THICK</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">,</span> <span class="mi">8</span><span class="p">)],</span> <span class="n">thickness_bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">200e-9</span><span class="p">,</span> <span class="mf">500e-9</span><span class="p">)),</span>
+           <span class="n">Sample</span><span class="p">(</span><span class="s2">"thin"</span><span class="p">,</span>  <span class="n">stack</span><span class="p">(</span><span class="mf">200e-9</span><span class="p">),</span> <span class="p">[</span><span class="n">simulate</span><span class="p">(</span><span class="n">D_THIN</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">),</span>  <span class="n">simulate</span><span class="p">(</span><span class="n">D_THIN</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">,</span> <span class="mi">8</span><span class="p">)],</span>  <span class="n">thickness_bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">100e-9</span><span class="p">,</span> <span class="mf">300e-9</span><span class="p">))]</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="The-agent">
+<h2>The agent<a class="headerlink" href="#The-agent" title="Link to this heading"></a></h2>
+<p>The dispersion model now has the right form (ε∞ + Tauc–Lorentz + a Gaussian for the exciton), so the posterior can be compared with the truth. The starting values are deliberately off. <code class="docutils literal notranslate"><span class="pre">free_noise=True</span></code> adds a <code class="docutils literal notranslate"><span class="pre">sigma_&lt;measurement&gt;</span></code> FitParam (log-scaled) per spectrum. With free noise levels the default metric, <code class="docutils literal notranslate"><span class="pre">chi2</span></code> = −2 log L, includes the Σ log 2πσ² term, which keeps the noise levels from growing without bound.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">start</span> <span class="o">=</span> <span class="n">DispersionModel</span><span class="o">.</span><span class="n">from_spec</span><span class="p">([{</span><span class="s2">"term"</span><span class="p">:</span> <span class="s2">"eps_inf"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">},</span>
+                                   <span class="p">{</span><span class="s2">"term"</span><span class="p">:</span> <span class="s2">"tauc_lorentz"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">:</span> <span class="mf">50.0</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span> <span class="s2">"Eg"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">},</span>
+                                   <span class="p">{</span><span class="s2">"term"</span><span class="p">:</span> <span class="s2">"gaussian"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">:</span> <span class="mf">1.65</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="mf">0.08</span><span class="p">}])</span>
+<span class="n">bounds</span> <span class="o">=</span> <span class="p">{(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">):</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">):</span> <span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">300.0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">):</span> <span class="p">(</span><span class="mf">1.6</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">):</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">),</span>
+          <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"Eg"</span><span class="p">):</span> <span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">):</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"E0"</span><span class="p">):</span> <span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">):</span> <span class="p">(</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)}</span>
+<span class="n">problem</span> <span class="o">=</span> <span class="n">InversionProblem</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">samples</span><span class="p">,</span> <span class="n">WL</span><span class="p">,</span> <span class="n">model_bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">)</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="n">NKFinderAgent</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">free_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">noise_bounds</span><span class="o">=</span><span class="p">(</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">params</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">16s</span><span class="si">}</span><span class="s2"> start </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">value</span><span class="si">:</span><span class="s2">&lt;10.4g</span><span class="si">}</span><span class="s2"> bounds </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">bounds</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">metrics:"</span><span class="p">,</span> <span class="n">agent</span><span class="o">.</span><span class="n">all_agent_metrics</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+model__0__value  start 2.5        bounds [1.0, 6.0]
+model__1__A      start 50         bounds [5.0, 300.0]
+model__1__E0     start 2.5        bounds [1.6, 4.0]
+model__1__C      start 2          bounds [0.3, 5.0]
+model__1__Eg     start 1.5        bounds [1.2, 1.8]
+model__2__A      start 0.1        bounds [0.0, 2.0]
+model__2__E0     start 1.65       bounds [1.5, 1.8]
+model__2__B      start 0.08       bounds [0.02, 0.3]
+d_thick          start 3.2e-07    bounds [2e-07, 5e-07]
+d_thin           start 2e-07      bounds [1e-07, 3e-07]
+sigma_thick_T    start 0.01       bounds [0.001, 0.05]
+sigma_thick_R    start 0.01       bounds [0.001, 0.05]
+sigma_thin_T     start 0.01       bounds [0.001, 0.05]
+sigma_thin_R     start 0.01       bounds [0.001, 0.05]
+
+metrics: [&#39;NK_thick_T_chi2_linear&#39;, &#39;NK_thick_R_chi2_linear&#39;, &#39;NK_thin_T_chi2_linear&#39;, &#39;NK_thin_R_chi2_linear&#39;]
+</pre></div></div>
+</div>
+</section>
+<section id="Stage-0:-thicknesses-with-an-optimPV-optimizer">
+<h2>Stage 0: thicknesses with an optimPV optimizer<a class="headerlink" href="#Stage-0:-thicknesses-with-an-optimPV-optimizer" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cauchy_agent</span></code> builds an agent for the transparent range only, with a Cauchy n(λ) and k = 0. Any optimPV optimizer can search it; here it is <code class="docutils literal notranslate"><span class="pre">ScipyOptimizer</span></code> (L-BFGS-B). Its best thicknesses become the starting point of the main agent (<code class="docutils literal notranslate"><span class="pre">set_values</span></code>). <code class="docutils literal notranslate"><span class="pre">agent.thickness_search(...)</span></code> would do the same with optiTMM’s built-in grid search.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">transparent</span> <span class="o">=</span> <span class="p">(</span><span class="mf">850e-9</span><span class="p">,</span> <span class="mf">1500e-9</span><span class="p">)</span>
+<span class="n">cauchy</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">cauchy_agent</span><span class="p">(</span><span class="n">transparent</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="n">ScipyOptimizer</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="n">cauchy</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="n">agents</span><span class="o">=</span><span class="n">cauchy</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"L-BFGS-B"</span><span class="p">,</span> <span class="n">verbose_logging</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">optimize</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">cauchy</span><span class="o">.</span><span class="n">params</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">12s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">value</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">nm</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'d_'</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">agent</span><span class="o">.</span><span class="n">set_values</span><span class="p">({</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">cauchy</span><span class="o">.</span><span class="n">params</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+1.6 s
+model__0__A  2.246
+model__0__B  0.1547
+d_thick      352.3
+d_thin       175.9
+</pre></div></div>
+</div>
+</section>
+<section id="Stage-1:-the-full-model-with-an-optimPV-optimizer">
+<h2>Stage 1: the full model with an optimPV optimizer<a class="headerlink" href="#Stage-1:-the-full-model-with-an-optimPV-optimizer" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ScipyOptimizer</span></code> sums the four losses (one per spectrum) and minimises them with finite-difference gradients. That works with any agent, but with 14 correlated parameters it is slow to converge. For a fully converged fit, optiTMM’s own <code class="docutils literal notranslate"><span class="pre">problem.fit_model()</span></code> uses exact JAX gradients. The sampler in the next step starts from this point.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="n">opt</span> <span class="o">=</span> <span class="n">ScipyOptimizer</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="n">agent</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="n">agents</span><span class="o">=</span><span class="n">agent</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"L-BFGS-B"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"maxiter"</span><span class="p">:</span> <span class="mi">500</span><span class="p">},</span>
+                     <span class="n">verbose_logging</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">opt</span><span class="o">.</span><span class="n">optimize</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">opt</span><span class="o">.</span><span class="n">all_evaluations</span><span class="p">)</span><span class="si">}</span><span class="s2"> evaluations: </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">best</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">params</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">best</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">16s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">nm</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'d_'</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+7.9 s, 7920 evaluations: STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+model__0__value  3.08
+model__1__A      55.22
+model__1__E0     2.275
+model__1__C      1.352
+model__1__Eg     1.54
+model__2__A      0.2258
+model__2__E0     1.629
+model__2__B      0.04414
+d_thick          353
+d_thin           176.2
+sigma_thick_T    0.003791
+sigma_thick_R    0.003859
+sigma_thin_T     0.003917
+sigma_thin_R     0.003909
+</pre></div></div>
+</div>
+</section>
+<section id="Bayesian-posterior-with-NUTS">
+<h2>Bayesian posterior with NUTS<a class="headerlink" href="#Bayesian-posterior-with-NUTS" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">agent.numpyro_model()</span></code> turns the FitParams into priors: uniform within the bounds, and log-uniform for the log-scaled noise levels. It adds the agent’s Gaussian log-likelihood, which is pure JAX, so NUTS gets exact gradients. Starting the chains at the optimiser’s best point saves most of the warm-up.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">init</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">params</span><span class="p">:</span>
+    <span class="n">init</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">"_log10"</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">log_scale</span> <span class="k">else</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">best</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">])</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">log_scale</span> <span class="k">else</span> <span class="n">best</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="n">mcmc</span> <span class="o">=</span> <span class="n">MCMC</span><span class="p">(</span><span class="n">NUTS</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">numpyro_model</span><span class="p">(),</span> <span class="n">init_strategy</span><span class="o">=</span><span class="n">init_to_value</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="n">init</span><span class="p">)),</span>
+            <span class="n">num_warmup</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">num_samples</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">progress_bar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">mcmc</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">PRNGKey</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s, divergences: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">mcmc</span><span class="o">.</span><span class="n">get_extra_fields</span><span class="p">()[</span><span class="s1">'diverging'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">post</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">mcmc</span><span class="o">.</span><span class="n">get_samples</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">post</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"_log10"</span><span class="p">)]:</span>
+    <span class="n">post</span><span class="p">[</span><span class="n">k</span><span class="p">[:</span><span class="o">-</span><span class="mi">6</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">**</span> <span class="n">post</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+
+<span class="n">truth</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"model__0__value"</span><span class="p">:</span> <span class="mf">2.9</span><span class="p">,</span> <span class="s2">"model__1__A"</span><span class="p">:</span> <span class="mf">70.0</span><span class="p">,</span> <span class="s2">"model__1__E0"</span><span class="p">:</span> <span class="mf">2.2</span><span class="p">,</span> <span class="s2">"model__1__C"</span><span class="p">:</span> <span class="mf">1.6</span><span class="p">,</span> <span class="s2">"model__1__Eg"</span><span class="p">:</span> <span class="mf">1.57</span><span class="p">,</span>
+         <span class="s2">"model__2__A"</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">,</span> <span class="s2">"model__2__E0"</span><span class="p">:</span> <span class="mf">1.63</span><span class="p">,</span> <span class="s2">"model__2__B"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span> <span class="s2">"d_thick"</span><span class="p">:</span> <span class="n">D_THICK</span><span class="p">,</span> <span class="s2">"d_thin"</span><span class="p">:</span> <span class="n">D_THIN</span><span class="p">}</span>
+<span class="n">truth</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="sa">f</span><span class="s2">"sigma_</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">NOISE</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">exp_format</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="s1">'parameter'</span><span class="si">:</span><span class="s2">16s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'posterior'</span><span class="si">:</span><span class="s2">&gt;20s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'truth'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}</span><span class="s2">  pull"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">params</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">post</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">];</span> <span class="n">f</span> <span class="o">=</span> <span class="n">nm</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"d_"</span><span class="p">)</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="si">:</span><span class="s2">16s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="si">:</span><span class="s2">11.4g</span><span class="si">}</span><span class="s2"> ± </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="si">:</span><span class="s2">&lt;8.2g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">truth</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f</span><span class="si">:</span><span class="s2">9.4g</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">truth</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">])</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2">σ"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+27 s, divergences: 0
+
+parameter                   posterior     truth  pull
+model__0__value        2.896 ± 0.017          2.9  -0.2σ
+model__1__A            70.68 ± 1.3             70  +0.5σ
+model__1__E0           2.194 ± 0.0079         2.2  -0.8σ
+model__1__C              1.6 ± 0.021          1.6  +0.0σ
+model__1__Eg           1.571 ± 0.0021        1.57  +0.6σ
+model__2__A           0.2527 ± 0.0045        0.25  +0.6σ
+model__2__E0            1.63 ± 0.00039       1.63  -0.6σ
+model__2__B          0.04973 ± 0.00095       0.05  -0.3σ
+d_thick                352.1 ± 0.14           352  +0.4σ
+d_thin                   176 ± 0.088          176  -0.5σ
+sigma_thick_T       0.003003 ± 0.00022      0.003  +0.0σ
+sigma_thick_R       0.002958 ± 0.0002       0.003  -0.2σ
+sigma_thin_T        0.003321 ± 0.00023      0.003  +1.4σ
+sigma_thin_R        0.003065 ± 0.0002       0.003  +0.3σ
+</pre></div></div>
+</div>
+<p>Every parameter agrees with the truth within a few posterior standard deviations (the “pull” column), and the noise levels are recovered too. The posterior also shows how the parameters are correlated. For example, the Tauc–Lorentz amplitude, peak energy and width trade off against each other:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"model__1__A"</span><span class="p">,</span> <span class="s2">"model__1__E0"</span><span class="p">,</span> <span class="s2">"model__1__C"</span><span class="p">,</span> <span class="s2">"model__0__value"</span><span class="p">]</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"TL A"</span><span class="p">,</span> <span class="s2">"TL E0 (eV)"</span><span class="p">,</span> <span class="s2">"TL C (eV)"</span><span class="p">,</span> <span class="s2">"ε∞"</span><span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">axs</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">j</span> <span class="o">&gt;</span> <span class="n">i</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">);</span> <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">j</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="mi">30</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">truth</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">post</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">truth</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">truth</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="s2">"k+"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([])</span>
+        <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([])</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_04_inversion_optimpv_agents_13_0.png" src="../_images/examples_04_inversion_optimpv_agents_13_0.png" />
+</div>
+</div>
+<section id="n,k-with-credible-bands">
+<h3>n,k with credible bands<a class="headerlink" href="#n,k-with-credible-bands" title="Link to this heading"></a></h3>
+<p>Each posterior sample is a complete dispersion model, so it gives an n,k curve. The bands are so narrow that they would hide under the curves, so the plot shows the deviation from the truth: the 95% band of (sample − truth). If the truth (zero) lies inside the band, the error bars are honest. The band widens below about 550 nm, where both films are opaque and only R constrains n and k. The data say less there, and the posterior shows it, whereas a single best-fit curve would not.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">post</span><span class="p">[</span><span class="s2">"model__0__value"</span><span class="p">]),</span> <span class="mi">200</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">curves</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">idx</span><span class="p">:</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">post</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"model__"</span><span class="p">)}</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">agent</span><span class="o">.</span><span class="n">key</span><span class="p">(</span><span class="n">k</span><span class="p">):</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+    <span class="n">curves</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">problem</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">p</span><span class="p">)))</span>
+<span class="n">curves</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">curves</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">part</span><span class="p">,</span> <span class="n">lab</span> <span class="ow">in</span> <span class="p">((</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"real"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">),</span> <span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"imag"</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">)):</span>
+    <span class="n">dev</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">curves</span><span class="p">,</span> <span class="n">part</span><span class="p">)</span> <span class="o">-</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">nk_true</span><span class="p">,</span> <span class="n">part</span><span class="p">)</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">WL</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"95% band of the posterior"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">WL</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"C0"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"median"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"truth"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"wavelength (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="s2"> − </span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="s2">$_</span><span class="se">{{</span><span class="s2">true</span><span class="se">}}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span> <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">band</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">curves</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">curves</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"95% width of k at 700 nm: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="mf">700e-9</span><span class="p">,</span><span class="w"> </span><span class="n">WL</span><span class="p">,</span><span class="w"> </span><span class="n">band</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+95% width of k at 700 nm: 0.0015
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_04_inversion_optimpv_agents_15_1.png" src="../_images/examples_04_inversion_optimpv_agents_15_1.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="KK-refinement-from-the-posterior-mean">
+<h2>KK refinement from the posterior mean<a class="headerlink" href="#KK-refinement-from-the-posterior-mean" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">refine()</span></code> moves the agent to a point (here the posterior mean, in physical units) and runs optiTMM’s KK refinement. With the right model form there is little left to correct, and the reduced χ² should stay close to 1. This is a useful check: a large Δk would mean the model is missing something.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mean</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">post</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">refine</span><span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="n">scaled</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">smoothness</span><span class="o">=</span><span class="mf">2e-3</span><span class="p">,</span> <span class="n">transparent_range</span><span class="o">=</span><span class="n">transparent</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">st</span> <span class="ow">in</span> <span class="n">res</span><span class="o">.</span><span class="n">stages</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">14s</span><span class="si">}</span><span class="s2"> reduced chi2 = </span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">chi2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">st</span><span class="o">.</span><span class="n">n_points</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max |dk| = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">dk</span><span class="p">))</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+model_fit      reduced chi2 = 0.97
+kk_refinement  reduced chi2 = 0.94
+max |dk| = 0.0027
+</pre></div></div>
+</div>
+</section>
+<section id="From-n,k-uncertainty-to-Jsc-uncertainty">
+<h2>From n,k uncertainty to Jsc uncertainty<a class="headerlink" href="#From-n,k-uncertainty-to-Jsc-uncertainty" title="Link to this heading"></a></h2>
+<p>A p-i-n cell (glass | ITO | PTAA | perovskite | C60 | BCP | Ag) whose perovskite layer is the dispersion model. The <code class="docutils literal notranslate"><span class="pre">TransferMatrixAgent</span></code> takes the model’s parameters as <code class="docutils literal notranslate"><span class="pre">model__perovskite__&lt;term&gt;__&lt;parameter&gt;</span></code> FitParams, so every posterior sample is one evaluation. A thickness FitParam lets us repeat this at several thicknesses.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">device</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Stack</span><span class="p">([</span><span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"glass"</span><span class="p">,</span> <span class="mf">1.1e-3</span><span class="p">,</span> <span class="n">coherent</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"ITO"</span><span class="p">,</span> <span class="mf">110e-9</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"PTAA"</span><span class="p">,</span> <span class="mf">20e-9</span><span class="p">),</span>
+                   <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">({</span><span class="s2">"model"</span><span class="p">:</span> <span class="n">TRUE</span><span class="p">},</span> <span class="mf">400e-9</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"perovskite"</span><span class="p">),</span>
+                   <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"C60_1"</span><span class="p">,</span> <span class="mf">30e-9</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"BCP"</span><span class="p">,</span> <span class="mf">8e-9</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"Ag"</span><span class="p">,</span> <span class="mf">100e-9</span><span class="p">)])</span>
+<span class="n">model_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">params</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"model__"</span><span class="p">)]</span>
+<span class="n">nk_params</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">agent</span><span class="o">.</span><span class="n">params</span><span class="p">}</span>
+<span class="n">tm_params</span> <span class="o">=</span> <span class="p">[</span><span class="n">FitParam</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"model__perovskite__</span><span class="si">{</span><span class="n">n</span><span class="p">[</span><span class="mi">7</span><span class="p">:]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">truth</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">bounds</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">nk_params</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">bounds</span><span class="p">))</span>
+             <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">model_names</span><span class="p">]</span>
+<span class="n">tm_params</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">FitParam</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"d_perovskite"</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="mf">400e-9</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="p">[</span><span class="mf">100e-9</span><span class="p">,</span> <span class="mf">900e-9</span><span class="p">],</span> <span class="n">rescale</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fscale</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span><span class="p">))</span>
+<span class="n">tm</span> <span class="o">=</span> <span class="n">TransferMatrixAgent</span><span class="p">(</span><span class="n">tm_params</span><span class="p">,</span> <span class="n">stack</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">materials_dir</span><span class="o">=</span><span class="s2">"../data/simsalabim"</span><span class="p">,</span>
+                         <span class="n">wavelengths</span><span class="o">=</span><span class="n">ot</span><span class="o">.</span><span class="n">wavelength_range</span><span class="p">(</span><span class="mf">350e-9</span><span class="p">,</span> <span class="mf">800e-9</span><span class="p">,</span> <span class="mf">2e-9</span><span class="p">),</span>
+                         <span class="n">subcells</span><span class="o">=</span><span class="p">{</span><span class="s2">"perovskite"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"perovskite"</span><span class="p">]},</span> <span class="n">exp_format</span><span class="o">=</span><span class="s2">"Jsc"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"TM"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">jsc</span><span class="p">(</span><span class="n">model_values</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="n">pars</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"model__perovskite__</span><span class="si">{</span><span class="n">n</span><span class="p">[</span><span class="mi">7</span><span class="p">:]</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">model_values</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">pars</span><span class="p">[</span><span class="s2">"d_perovskite"</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">nm</span>
+    <span class="k">return</span> <span class="n">tm</span><span class="o">.</span><span class="n">run_Ax</span><span class="p">(</span><span class="n">pars</span><span class="p">)[</span><span class="s2">"TM_Jsc"</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.1</span>                     <span class="c1"># mA/cm^2</span>
+
+<span class="n">thicknesses</span> <span class="o">=</span> <span class="p">(</span><span class="mf">250e-9</span><span class="p">,</span> <span class="mf">400e-9</span><span class="p">,</span> <span class="mf">600e-9</span><span class="p">)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="n">samples_jsc</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">jsc</span><span class="p">({</span><span class="n">n</span><span class="p">:</span> <span class="n">post</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">model_names</span><span class="p">},</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">idx</span><span class="p">[:</span><span class="mi">100</span><span class="p">]])</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">thicknesses</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s for </span><span class="si">{</span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">}</span><span class="s2"> device simulations"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">thicknesses</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">samples_jsc</span><span class="p">[</span><span class="n">d</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm: Jsc_max = </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> ± </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> mA/cm2   (truth </span><span class="si">{</span><span class="n">jsc</span><span class="p">(</span><span class="nb">dict</span><span class="p">((</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">truth</span><span class="p">[</span><span class="n">n</span><span class="p">])</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">model_names</span><span class="p">),</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+6 s for 300 device simulations
+250 nm: Jsc_max = 17.479 ± 0.009 mA/cm2   (truth 17.473)
+400 nm: Jsc_max = 18.527 ± 0.011 mA/cm2   (truth 18.526)
+600 nm: Jsc_max = 19.516 ± 0.015 mA/cm2   (truth 19.518)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">thicknesses</span><span class="p">,</span> <span class="p">(</span><span class="s2">"C0"</span><span class="p">,</span> <span class="s2">"C1"</span><span class="p">,</span> <span class="s2">"C2"</span><span class="p">)):</span>
+    <span class="n">ref</span> <span class="o">=</span> <span class="n">jsc</span><span class="p">(</span><span class="nb">dict</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">truth</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">model_names</span><span class="p">),</span> <span class="n">d</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">samples_jsc</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">-</span> <span class="n">ref</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"truth"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$J_{sc,max}$ − $J_{sc,max}$(true n,k)  (mA cm$^{-2}$)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"posterior samples"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"perovskite"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_04_inversion_optimpv_agents_20_0.png" src="../_images/examples_04_inversion_optimpv_agents_20_0.png" />
+</div>
+</div>
+<p>With R and T of two films, the n,k uncertainty propagates into a Jsc_max spread of about 0.01 mA/cm² (under 0.1%). That is far smaller than the effects of the device model itself (parasitic absorption, collection, …). Run the same cells with fewer or noisier spectra, and the spread tells you whether the optical data are good enough for the device question you are asking.</p>
+</section>
+<section id="Notes">
+<h2>Notes<a class="headerlink" href="#Notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Other optimPV optimizers.</strong> The agent works with any of them. Bayesian optimisation (<code class="docutils literal notranslate"><span class="pre">axBOtorchOptimizer</span></code>) treats the four spectra as four objectives and uses <code class="docutils literal notranslate"><span class="pre">agent.threshold</span></code> (by default a reduced χ² of 4). optimPV’s <code class="docutils literal notranslate"><span class="pre">EmceeOptimizer</span></code> reads the losses as −2 log L, which is exactly what <code class="docutils literal notranslate"><span class="pre">chi2</span></code> is. It starts its walkers spread over the full bounds, though, so narrow the bounds around the optimum first.</p></li>
+<li><p><strong>Why NUTS here.</strong> The likelihood is pure JAX, so NUTS gets exact gradients and mixes well even with correlated parameters, such as the Tauc–Lorentz triplet above. 700 iterations take well under a minute on a CPU.</p></li>
+<li><p><strong>Real data.</strong> Replace <code class="docutils literal notranslate"><span class="pre">simulate(...)</span></code> with <code class="docutils literal notranslate"><span class="pre">Measurement.from_file(...)</span></code>, as notebook 02 does with NKFinder’s data. If the model form is not known, fit and sample a flexible model (several Gaussians), then check with <code class="docutils literal notranslate"><span class="pre">refine()</span></code> whether a Δk is still needed.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="03_inversion_tutorial.html" class="btn btn-neutral float-left" title="n,k inversion from R and T: a guided tour on synthetic data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Notebook_Gallery.html" class="btn btn-neutral float-right" title="Notebook gallery" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

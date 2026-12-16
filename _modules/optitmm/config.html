@@ -1,0 +1,430 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>optitmm.config &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../optitmm.html">optitmm</a></li>
+      <li class="breadcrumb-item active">optitmm.config</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for optitmm.config</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""YAML run files: build the same Python objects as the API.</span>
+
+<span class="sd">A run file is parsed into a :class:`~optitmm.Run` (with its :class:`~optitmm.Stack`,</span>
+<span class="sd">layers, wavelengths and optional sweep); see ``docs/source/yaml_and_cli.md`` for the</span>
+<span class="sd">keys and their defaults.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Mapping</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">Run</span><span class="p">,</span> <span class="n">SweepSpec</span><span class="p">,</span> <span class="n">wavelength_range</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layer</span><span class="p">,</span> <span class="n">Stack</span>
+
+
+<div class="viewcode-block" id="ConfigError">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.config.ConfigError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConfigError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A run file is malformed (unknown key, missing section or invalid value)."""</span></div>
+
+
+
+<span class="n">RUN_KEYS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"materials_dir"</span><span class="p">,</span> <span class="s2">"stack"</span><span class="p">,</span> <span class="s2">"wavelengths"</span><span class="p">,</span> <span class="s2">"illumination"</span><span class="p">,</span> <span class="s2">"illumination_side"</span><span class="p">,</span> <span class="s2">"angle_deg"</span><span class="p">,</span>
+    <span class="s2">"polarization"</span><span class="p">,</span> <span class="s2">"photopic"</span><span class="p">,</span> <span class="s2">"subcells"</span><span class="p">,</span> <span class="s2">"sweep"</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_num</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert ``value`` to float (YAML may read ``1e-9`` as a string).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ConfigError</span>
+<span class="sd">        If ``value`` is not a number; the message names it as ``what``.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> must be a number, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_keys</span><span class="p">(</span><span class="n">mapping</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">allowed</span><span class="p">:</span> <span class="nb">set</span><span class="p">,</span> <span class="n">where</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Raise :class:`ConfigError` if ``mapping`` has keys outside ``allowed``."""</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">mapping</span><span class="p">)</span> <span class="o">-</span> <span class="n">allowed</span>
+    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown key(s) </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">; allowed: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">allowed</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="parse_layer">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.config.parse_layer">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_layer</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Layer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a :class:`~optitmm.Layer` from one entry of ``stack.layers``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : mapping</span>
+<span class="sd">        Layer entry with keys ``material`` and ``thickness`` (in m, required),</span>
+<span class="sd">        ``coherent`` (default ``True``) and ``name`` (default: the material name).</span>
+<span class="sd">    i : int</span>
+<span class="sd">        Index of the entry in ``stack.layers``, used in error messages.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    layer : Layer</span>
+<span class="sd">        The layer.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ConfigError</span>
+<span class="sd">        If ``spec`` is not a mapping, has unknown keys, lacks ``material`` or</span>
+<span class="sd">        ``thickness``, or the thickness is not a number.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stack.layers[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] must be a mapping, got </span><span class="si">{</span><span class="n">spec</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">_check_keys</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="p">{</span><span class="s2">"material"</span><span class="p">,</span> <span class="s2">"thickness"</span><span class="p">,</span> <span class="s2">"coherent"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">},</span> <span class="sa">f</span><span class="s2">"stack.layers[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"material"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">spec</span> <span class="ow">or</span> <span class="s2">"thickness"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stack.layers[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] needs 'material' and 'thickness'"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Layer</span><span class="p">(</span>
+        <span class="n">material</span><span class="o">=</span><span class="n">spec</span><span class="p">[</span><span class="s2">"material"</span><span class="p">],</span>
+        <span class="n">thickness</span><span class="o">=</span><span class="n">_num</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"thickness"</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"stack.layers[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">].thickness"</span><span class="p">),</span>
+        <span class="n">coherent</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"coherent"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)),</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="parse_stack">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.config.parse_stack">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_stack</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Stack</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a :class:`~optitmm.Stack` from the ``stack`` section.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : mapping</span>
+<span class="sd">        Section with keys ``layers`` (required, non-empty list, front to back),</span>
+<span class="sd">        ``incident`` (incident medium, default ``"Air"``) and ``exit`` (exit</span>
+<span class="sd">        medium, default ``"Air"``).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    stack : Stack</span>
+<span class="sd">        The stack.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ConfigError</span>
+<span class="sd">        If ``spec`` is not a mapping, has unknown keys or has no layers, or a</span>
+<span class="sd">        layer entry is invalid.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="s2">"'stack' must be a mapping with 'layers'"</span><span class="p">)</span>
+    <span class="n">_check_keys</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="p">{</span><span class="s2">"incident"</span><span class="p">,</span> <span class="s2">"layers"</span><span class="p">,</span> <span class="s2">"exit"</span><span class="p">},</span> <span class="s2">"stack"</span><span class="p">)</span>
+    <span class="n">layers</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"layers"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">layers</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="s2">"stack.layers must be a non-empty list"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Stack</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">parse_layer</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">layers</span><span class="p">)],</span>
+        <span class="n">incident</span><span class="o">=</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"incident"</span><span class="p">,</span> <span class="s2">"Air"</span><span class="p">),</span>
+        <span class="n">exit</span><span class="o">=</span><span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"exit"</span><span class="p">,</span> <span class="s2">"Air"</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="parse_wavelengths">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.config.parse_wavelengths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_wavelengths</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the wavelength grid from the ``wavelengths`` entry.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : mapping or list</span>
+<span class="sd">        ``{start, stop, step}`` (inclusive, evenly spaced) or an explicit list of</span>
+<span class="sd">        wavelengths, all in m.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    wavelengths : numpy.ndarray</span>
+<span class="sd">        Wavelengths in m.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ConfigError</span>
+<span class="sd">        If ``spec`` is neither form, has unknown or missing keys, or contains a</span>
+<span class="sd">        value that is not a number.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="n">_check_keys</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="p">{</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"stop"</span><span class="p">,</span> <span class="s2">"step"</span><span class="p">},</span> <span class="s2">"wavelengths"</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">wavelength_range</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">_num</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"wavelengths.</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"stop"</span><span class="p">,</span> <span class="s2">"step"</span><span class="p">)))</span>
+        <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"wavelengths needs start, stop and step (</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2"> missing)"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_num</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="s2">"wavelengths entry"</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">])</span>
+    <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="s2">"wavelengths must be {start, stop, step} or a list (in m)"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="parse_sweep">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.config.parse_sweep">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_sweep</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SweepSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a sweep from the ``sweep`` entry.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : mapping</span>
+<span class="sd">        ``{layer, start, stop, num}`` (evenly spaced values, inclusive) or</span>
+<span class="sd">        ``{layer, values: [...]}``; ``values`` takes precedence if both are given.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sweep : SweepSpec</span>
+<span class="sd">        Layer name and the values to sweep (thicknesses in m).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ConfigError</span>
+<span class="sd">        If ``spec`` is not a mapping with ``layer``, has unknown keys, lacks</span>
+<span class="sd">        ``start``, ``stop`` or ``num`` without ``values``, or contains a value</span>
+<span class="sd">        that is not a number.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"layer"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="s2">"sweep needs 'layer' and either start/stop/num or values"</span><span class="p">)</span>
+    <span class="n">_check_keys</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="p">{</span><span class="s2">"layer"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"stop"</span><span class="p">,</span> <span class="s2">"num"</span><span class="p">,</span> <span class="s2">"values"</span><span class="p">},</span> <span class="s2">"sweep"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"values"</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">:</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_num</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="s2">"sweep value"</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">[</span><span class="s2">"values"</span><span class="p">]])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">_num</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="s2">"sweep.start"</span><span class="p">),</span> <span class="n">_num</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">],</span> <span class="s2">"sweep.stop"</span><span class="p">),</span>
+                                 <span class="nb">int</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"num"</span><span class="p">]))</span>
+        <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sweep needs start, stop and num (</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2"> missing)"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">return</span> <span class="n">SweepSpec</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s2">"layer"</span><span class="p">]),</span> <span class="n">values</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="run_from_dict">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.config.run_from_dict">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_from_dict</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">base_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Run</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a :class:`~optitmm.Run` from a parsed run file.</span>
+
+<span class="sd">    Only ``stack`` is required. Defaults: ``materials_dir`` ``"."`` (relative to</span>
+<span class="sd">    ``base_dir``), ``illumination`` ``"AM15G"``, ``illumination_side`` ``"front"``,</span>
+<span class="sd">    ``angle_deg`` ``0``, ``polarization`` ``"unpolarized"``, no ``photopic``,</span>
+<span class="sd">    ``subcells`` or ``sweep``, ``output.points_per_layer`` ``100``; ``wavelengths``</span>
+<span class="sd">    defaults to the :class:`~optitmm.Run` default (300-1000 nm, 1 nm step).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cfg : mapping</span>
+<span class="sd">        Top-level run-file mapping (keys in :data:`RUN_KEYS`).</span>
+<span class="sd">    base_dir : str or os.PathLike, optional</span>
+<span class="sd">        Directory against which ``materials_dir`` is resolved. Default is ``"."``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    run : Run</span>
+<span class="sd">        The run, ready for :meth:`~optitmm.Run.solve`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ConfigError</span>
+<span class="sd">        If ``cfg`` is not a mapping, has unknown keys, lacks ``stack``, contains</span>
+<span class="sd">        an invalid entry, or :class:`~optitmm.Run` rejects the values</span>
+<span class="sd">        (``ValueError`` or ``KeyError``).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="s2">"A run file must be a mapping at the top level"</span><span class="p">)</span>
+    <span class="n">_check_keys</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">RUN_KEYS</span><span class="p">,</span> <span class="s2">"run file"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"stack"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cfg</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="s2">"A run file needs a 'stack' section"</span><span class="p">)</span>
+    <span class="n">base_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">base_dir</span><span class="p">)</span>
+    <span class="n">materials_dir</span> <span class="o">=</span> <span class="n">base_dir</span> <span class="o">/</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"materials_dir"</span><span class="p">,</span> <span class="s2">"."</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"output"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">_check_keys</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="p">{</span><span class="s2">"points_per_layer"</span><span class="p">,</span> <span class="s2">"step"</span><span class="p">},</span> <span class="s2">"output"</span><span class="p">)</span>
+    <span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="n">stack</span><span class="o">=</span><span class="n">parse_stack</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"stack"</span><span class="p">]),</span>
+        <span class="n">materials_dir</span><span class="o">=</span><span class="n">materials_dir</span><span class="p">,</span>
+        <span class="n">illumination</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"illumination"</span><span class="p">,</span> <span class="s2">"AM15G"</span><span class="p">),</span>
+        <span class="n">illumination_side</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"illumination_side"</span><span class="p">,</span> <span class="s2">"front"</span><span class="p">),</span>
+        <span class="n">angle_deg</span><span class="o">=</span><span class="n">_num</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"angle_deg"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="s2">"angle_deg"</span><span class="p">),</span>
+        <span class="n">polarization</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"polarization"</span><span class="p">,</span> <span class="s2">"unpolarized"</span><span class="p">),</span>
+        <span class="n">photopic</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"photopic"</span><span class="p">),</span>
+        <span class="n">subcells</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"subcells"</span><span class="p">),</span>
+        <span class="n">points_per_layer</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"points_per_layer"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)),</span>
+        <span class="n">profile_step</span><span class="o">=</span><span class="n">_num</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="s2">"step"</span><span class="p">],</span> <span class="s2">"output.step"</span><span class="p">)</span> <span class="k">if</span> <span class="s2">"step"</span> <span class="ow">in</span> <span class="n">output</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"wavelengths"</span> <span class="ow">in</span> <span class="n">cfg</span><span class="p">:</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s2">"wavelengths"</span><span class="p">]</span> <span class="o">=</span> <span class="n">parse_wavelengths</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"wavelengths"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="s2">"sweep"</span> <span class="ow">in</span> <span class="n">cfg</span><span class="p">:</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s2">"sweep"</span><span class="p">]</span> <span class="o">=</span> <span class="n">parse_sweep</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"sweep"</span><span class="p">])</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Run</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></div>
+
+
+
+<div class="viewcode-block" id="load_run">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.config.load_run">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_run</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Run</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Load a YAML run file.</span>
+
+<span class="sd">    Relative paths are resolved from the file's directory.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : str or os.PathLike</span>
+<span class="sd">        The YAML run file.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    run : Run</span>
+<span class="sd">        The run described by the file.</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">()</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+        <span class="n">cfg</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">run_from_dict</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,594 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stanford-style transfer-matrix calculation with optiTMM &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="n,k from refractiveindex.info → SIMsalabim nk files" href="05_refractiveindex_info.html" />
+    <link rel="prev" title="optimPV agents" href="../optimpv_agents.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Stanford-style transfer-matrix calculation with optiTMM</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#User-configuration">User configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#1.-|E|²-profile-in-the-device">1. |E|² profile in the device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#2.-Fraction-of-light-absorbed-in-each-layer,-and-reflection">2. Fraction of light absorbed in each layer, and reflection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#3.-Generation-rate-and-Jsc">3. Generation rate and Jsc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#4.-Parasitic-absorption">4. Parasitic absorption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#5.-Varying-the-active-layer-thickness-(TransferMatrix_VaryThickness)">5. Varying the active-layer thickness (<code class="docutils literal notranslate"><span class="pre">TransferMatrix_VaryThickness</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#6.-What-JAX-adds">6. What JAX adds</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#6a.-A-2D-thickness-map-in-one-call">6a. A 2D thickness map in one call</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#6b.-Gradients-and-thickness-optimisation">6b. Gradients and thickness optimisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#6c.-Angle-of-incidence">6c. Angle of incidence</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#7.-Hand-off-to-SIMsalabim,-and-the-YAML-equivalent">7. Hand-off to SIMsalabim, and the YAML equivalent</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Stanford-style transfer-matrix calculation with optiTMM</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/examples/01_stanford_style_forward.ipynb" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Stanford-style-transfer-matrix-calculation-with-optiTMM">
+<h1>Stanford-style transfer-matrix calculation with optiTMM<a class="headerlink" href="#Stanford-style-transfer-matrix-calculation-with-optiTMM" title="Link to this heading"></a></h1>
+<p>This notebook repeats the calculations of the classic Stanford transfer-matrix script by Burkhard, Hoke and McGehee (<a class="reference external" href="https://github.com/erichoke/Stanford">erichoke/Stanford</a>, <code class="docutils literal notranslate"><span class="pre">TransferMatrix.py</span></code> and <code class="docutils literal notranslate"><span class="pre">TransferMatrix_VaryThickness.py</span></code>) using optiTMM. It covers:</p>
+<ol class="arabic simple">
+<li><p>|E|² inside the device at a few wavelengths</p></li>
+<li><p>the fraction of light absorbed in each layer, and the reflection</p></li>
+<li><p>the generation rate G(x) in the active layer, and Jsc at 100 % internal quantum efficiency</p></li>
+<li><p>parasitic absorption</p></li>
+<li><p>Jsc vs active-layer thickness (the <em>VaryThickness</em> script)</p></li>
+</ol>
+<p>It then shows what JAX adds: a 2D thickness map in one compiled call, gradients, a thickness optimisation, and angle dependence. It ends by writing a generation profile that <a class="reference external" href="https://github.com/kostergroup/SIMsalabim">SIMsalabim</a> can read.</p>
+<p><strong>Differences from the Stanford script</strong></p>
+<ul class="simple">
+<li><p>Everything is in SI units (m, m⁻³ s⁻¹, A m⁻²). Plots are converted to nm and mA cm⁻² for readability.</p></li>
+<li><p>The glass substrate is a proper <em>incoherent</em> layer: multiple reflections inside the glass are included, not just the first air/glass interface.</p></li>
+<li><p>Absorption and G(x) are analytic in each layer, so no grid is needed. A grid is used only to draw the plots.</p></li>
+</ul>
+<p>n,k data come from SIMsalabim’s <code class="docutils literal notranslate"><span class="pre">Data</span></code> folder, copied to <code class="docutils literal notranslate"><span class="pre">data/simsalabim</span></code>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span><span class="o">,</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">optitmm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ot</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="nn">sys</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">".."</span><span class="p">))</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">optitmm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ot</span>
+
+<span class="n">DATA</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"../data/simsalabim"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span> <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<section id="User-configuration">
+<h2>User configuration<a class="headerlink" href="#User-configuration" title="Link to this heading"></a></h2>
+<p>This mirrors the “USER CONFIGURATION” block of <code class="docutils literal notranslate"><span class="pre">TransferMatrix.py</span></code>. Light enters from the left. Material names refer to <code class="docutils literal notranslate"><span class="pre">nk_&lt;name&gt;.txt</span></code> files in <code class="docutils literal notranslate"><span class="pre">DATA</span></code>. Thicknesses are in m.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">layers</span>      <span class="o">=</span> <span class="p">[</span><span class="s2">"SiO2"</span><span class="p">,</span> <span class="s2">"ITO"</span><span class="p">,</span> <span class="s2">"PEDOT"</span><span class="p">,</span> <span class="s2">"P3HTPCBM_BHJ"</span><span class="p">,</span> <span class="s2">"Ca"</span><span class="p">,</span> <span class="s2">"Al"</span><span class="p">]</span>
+<span class="n">thicknesses</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1e-3</span><span class="p">,</span>    <span class="mf">110e-9</span><span class="p">,</span> <span class="mf">35e-9</span><span class="p">,</span>  <span class="mf">220e-9</span><span class="p">,</span>         <span class="mf">7e-9</span><span class="p">,</span> <span class="mf">200e-9</span><span class="p">]</span>   <span class="c1"># 1 mm glass substrate</span>
+<span class="n">coherent</span>    <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">,</span>   <span class="kc">True</span><span class="p">,</span>   <span class="kc">True</span><span class="p">,</span>   <span class="kc">True</span><span class="p">,</span>           <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span>
+<span class="n">active_layer</span> <span class="o">=</span> <span class="s2">"P3HTPCBM_BHJ"</span>
+
+<span class="n">wavelengths</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">wavelength_range</span><span class="p">(</span><span class="mf">350e-9</span><span class="p">,</span> <span class="mf">800e-9</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">)</span>
+<span class="n">plot_wavelengths</span> <span class="o">=</span> <span class="p">[</span><span class="mf">400e-9</span><span class="p">,</span> <span class="mf">500e-9</span><span class="p">,</span> <span class="mf">600e-9</span><span class="p">]</span>   <span class="c1"># wavelengths for the |E|^2 plot</span>
+
+<span class="n">stack</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Stack</span><span class="p">([</span><span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">coherent</span><span class="o">=</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">layers</span><span class="p">,</span> <span class="n">thicknesses</span><span class="p">,</span> <span class="n">coherent</span><span class="p">)],</span>
+                 <span class="n">incident</span><span class="o">=</span><span class="s2">"Air"</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="s2">"Air"</span><span class="p">)</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Run</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">,</span> <span class="n">illumination</span><span class="o">=</span><span class="s2">"AM15G"</span><span class="p">,</span> <span class="n">materials_dir</span><span class="o">=</span><span class="n">DATA</span><span class="p">,</span>
+             <span class="n">subcells</span><span class="o">=</span><span class="p">{</span><span class="s2">"active"</span><span class="p">:</span> <span class="p">[</span><span class="n">active_layer</span><span class="p">]},</span> <span class="n">profile_step</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">)</span>   <span class="c1"># 1 nm grid for plots</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Air | SiO2 (1e+06 nm, incoherent) | ITO (110 nm) | PEDOT (35 nm) | P3HTPCBM_BHJ (220 nm) | Ca (7 nm) | Al (200 nm) | Air
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"energy conservation: max |R + T + sum(A) - 1| = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">R</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">res</span><span class="o">.</span><span class="n">T</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">res</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+energy conservation: max |R + T + sum(A) - 1| = 5.6e-16
+</pre></div></div>
+</div>
+</section>
+<section id="1.-|E|²-profile-in-the-device">
+<h2>1. |E|² profile in the device<a class="headerlink" href="#1.-|E|²-profile-in-the-device" title="Link to this heading"></a></h2>
+<p>|E|² is normalised to the incident field in air. Like the Stanford figure, it is plotted through the thin layers (the 1 mm glass is left out).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">thin</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="n">stack</span><span class="o">.</span><span class="n">layers</span><span class="p">)</span> <span class="k">if</span> <span class="n">layer</span><span class="o">.</span><span class="n">coherent</span><span class="p">]</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">E2</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">field_profile</span><span class="p">(</span><span class="n">thin</span><span class="p">)</span>
+<span class="n">bounds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">stack</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span><span class="o">.</span><span class="n">thickness</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">thin</span><span class="p">])</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">wl</span> <span class="ow">in</span> <span class="n">plot_wavelengths</span><span class="p">:</span>
+    <span class="n">iw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">wavelengths</span> <span class="o">-</span> <span class="n">wl</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">E2</span><span class="p">[:,</span> <span class="n">iw</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"0.5"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">thin</span><span class="p">,</span> <span class="n">bounds</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">((</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Position in device (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Normalised $|E|^2$"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"E-field intensity in device"</span><span class="p">,</span>
+       <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="n">bounds</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="mf">50e-9</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_01_stanford_style_forward_6_0.png" src="../_images/examples_01_stanford_style_forward_6_0.png" />
+</div>
+</div>
+</section>
+<section id="2.-Fraction-of-light-absorbed-in-each-layer,-and-reflection">
+<h2>2. Fraction of light absorbed in each layer, and reflection<a class="headerlink" href="#2.-Fraction-of-light-absorbed-in-each-layer,-and-reflection" title="Link to this heading"></a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">A</span> <span class="ow">in</span> <span class="n">res</span><span class="o">.</span><span class="n">absorptance</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"SiO2"</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wavelengths</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wavelengths</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">R</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Reflection"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Wavelength (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Light intensity fraction"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Fraction of light absorbed or reflected"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_01_stanford_style_forward_8_0.png" src="../_images/examples_01_stanford_style_forward_8_0.png" />
+</div>
+</div>
+</section>
+<section id="3.-Generation-rate-and-Jsc">
+<h2>3. Generation rate and Jsc<a class="headerlink" href="#3.-Generation-rate-and-Jsc" title="Link to this heading"></a></h2>
+<p>G(x) assumes one electron–hole pair per absorbed photon and AM1.5G illumination. Jsc is the current at 100 % internal quantum efficiency (we call it Jsc_max). It equals q·∫G dx over the layer, and the cell below checks this.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xa</span><span class="p">,</span> <span class="n">G</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">generation_profile</span><span class="p">(</span><span class="s2">"active"</span><span class="p">)</span>              <span class="c1"># x from the front of the active layer</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xa</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">G</span> <span class="o">*</span> <span class="mf">1e-6</span><span class="p">)</span>                           <span class="c1"># m^-3 s^-1 -&gt; cm^-3 s^-1</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Position in active layer (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"G (cm$^{-3}$ s$^{-1}$)"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Generation rate in active layer"</span><span class="p">)</span>
+
+<span class="n">jsc</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="p">[</span><span class="s2">"active"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Jsc_max = </span><span class="si">{</span><span class="n">jsc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> mA/cm^2"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"q * integral of G dx = </span><span class="si">{</span><span class="n">ot</span><span class="o">.</span><span class="n">constants</span><span class="o">.</span><span class="n">Q</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">G</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e-9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> mA/cm^2  (1 nm grid)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Jsc_max = 13.940 mA/cm^2
+q * integral of G dx = 13.940 mA/cm^2  (1 nm grid)
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_01_stanford_style_forward_10_1.png" src="../_images/examples_01_stanford_style_forward_10_1.png" />
+</div>
+</div>
+</section>
+<section id="4.-Parasitic-absorption">
+<h2>4. Parasitic absorption<a class="headerlink" href="#4.-Parasitic-absorption" title="Link to this heading"></a></h2>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wavelengths</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">parasitic_absorptance</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"parasitic (all non-active layers)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wavelengths</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">absorptance</span><span class="p">[</span><span class="n">active_layer</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"active layer"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Wavelength (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Absorptance"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">res</span><span class="o">.</span><span class="n">jsc_layers</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&gt;14s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">j</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}</span><span class="s2"> mA/cm^2"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+          SiO2:  -0.000 mA/cm^2
+           ITO:   0.750 mA/cm^2
+         PEDOT:   1.082 mA/cm^2
+  P3HTPCBM_BHJ:  13.940 mA/cm^2
+            Ca:   1.453 mA/cm^2
+            Al:   1.715 mA/cm^2
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_01_stanford_style_forward_12_1.png" src="../_images/examples_01_stanford_style_forward_12_1.png" />
+</div>
+</div>
+</section>
+<section id="5.-Varying-the-active-layer-thickness-(TransferMatrix_VaryThickness)">
+<h2>5. Varying the active-layer thickness (<code class="docutils literal notranslate"><span class="pre">TransferMatrix_VaryThickness</span></code>)<a class="headerlink" href="#5.-Varying-the-active-layer-thickness-(TransferMatrix_VaryThickness)" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">run_sweep</span></code> solves all thicknesses in one compiled, vectorised call.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d_act</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">20e-9</span><span class="p">,</span> <span class="mf">400e-9</span><span class="p">,</span> <span class="mi">381</span><span class="p">)</span>
+<span class="n">sweep</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">run_sweep</span><span class="p">(</span><span class="n">active_layer</span><span class="p">,</span> <span class="n">d_act</span><span class="p">)</span>
+<span class="n">j_act</span> <span class="o">=</span> <span class="n">sweep</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="p">[</span><span class="s2">"active"</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">d_act</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">j_act</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Active layer thickness (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$J_{sc,max}$ (mA cm$^{-2}$)"</span><span class="p">)</span>
+<span class="n">peaks</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">d_act</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">j_act</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">j_act</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">j_act</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">peaks</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"interference maximum at </span><span class="si">{</span><span class="n">d_act</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm: </span><span class="si">{</span><span class="n">j_act</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> mA/cm^2"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+interference maximum at 79 nm: 11.87 mA/cm^2
+interference maximum at 221 nm: 13.94 mA/cm^2
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_01_stanford_style_forward_14_1.png" src="../_images/examples_01_stanford_style_forward_14_1.png" />
+</div>
+</div>
+</section>
+<section id="6.-What-JAX-adds">
+<h2>6. What JAX adds<a class="headerlink" href="#6.-What-JAX-adds" title="Link to this heading"></a></h2>
+<section id="6a.-A-2D-thickness-map-in-one-call">
+<h3>6a. A 2D thickness map in one call<a class="headerlink" href="#6a.-A-2D-thickness-map-in-one-call" title="Link to this heading"></a></h3>
+<p>The pure-array core (<code class="docutils literal notranslate"><span class="pre">ot.solve_arrays</span></code>) can be <code class="docutils literal notranslate"><span class="pre">vmap</span></code>-ped over any input. Here we map Jsc_max against both the active-layer and ITO thicknesses.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">optitmm.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">trapezoid_weights</span>
+
+<span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">arrays</span><span class="p">()</span>
+<span class="n">weights</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">photon_flux</span> <span class="o">*</span> <span class="n">trapezoid_weights</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>   <span class="c1"># photons m^-2 s^-1 per wavelength bin</span>
+<span class="n">i_act</span><span class="p">,</span> <span class="n">i_ito</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">active_layer</span><span class="p">),</span> <span class="n">stack</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"ITO"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">jsc_of</span><span class="p">(</span><span class="n">d_active</span><span class="p">,</span> <span class="n">d_ito</span><span class="p">):</span>
+    <span class="n">dd</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">i_act</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">d_active</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">i_ito</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">d_ito</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">solve_arrays</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dd</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">stack</span><span class="o">.</span><span class="n">incoherent</span><span class="p">,</span> <span class="s2">"unpolarized"</span><span class="p">)</span><span class="o">.</span><span class="n">A</span><span class="p">[</span><span class="n">i_act</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">ot</span><span class="o">.</span><span class="n">constants</span><span class="o">.</span><span class="n">Q</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">A</span> <span class="o">*</span> <span class="n">weights</span><span class="p">)</span>
+
+<span class="n">act_grid</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">50e-9</span><span class="p">,</span> <span class="mf">300e-9</span><span class="p">,</span> <span class="mi">126</span><span class="p">)</span>
+<span class="n">ito_grid</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">50e-9</span><span class="p">,</span> <span class="mf">250e-9</span><span class="p">,</span> <span class="mi">101</span><span class="p">)</span>
+<span class="n">jmap</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">jsc_of</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)),</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))(</span><span class="n">act_grid</span><span class="p">,</span> <span class="n">ito_grid</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">cs</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span><span class="n">act_grid</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">ito_grid</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">jmap</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">cs</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$J_{sc,max}$ (mA cm$^{-2}$)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Active layer thickness (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"ITO thickness (nm)"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_01_stanford_style_forward_16_0.png" src="../_images/examples_01_stanford_style_forward_16_0.png" />
+</div>
+</div>
+</section>
+<section id="6b.-Gradients-and-thickness-optimisation">
+<h3>6b. Gradients and thickness optimisation<a class="headerlink" href="#6b.-Gradients-and-thickness-optimisation" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">jax.grad</span></code> gives exact derivatives of Jsc_max with respect to the thicknesses. Here they drive SciPy’s bounded L-BFGS optimiser, starting from the Stanford thicknesses.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimize</span>
+
+<span class="n">g</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">jsc_of</span><span class="p">,</span> <span class="n">argnums</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))(</span><span class="mf">220e-9</span><span class="p">,</span> <span class="mf">110e-9</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dJsc/dd_active = </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e-9</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2"> mA/cm^2 per nm,  dJsc/dd_ITO = </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e-9</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2"> mA/cm^2 per nm"</span><span class="p">)</span>
+
+<span class="n">scale</span> <span class="o">=</span> <span class="mf">1e-7</span>   <span class="c1"># optimise in units of 100 nm</span>
+<span class="n">neg</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">value_and_grad</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">jsc_of</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">scale</span><span class="p">)))</span>
+<span class="n">fun</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">neg</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="n">opt</span> <span class="o">=</span> <span class="n">minimize</span><span class="p">(</span><span class="n">fun</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.2</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">],</span> <span class="n">jac</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"L-BFGS-B"</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="p">[(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"optimum near the start: active </span><span class="si">{</span><span class="n">opt</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> nm, ITO </span><span class="si">{</span><span class="n">opt</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> nm -&gt; </span><span class="si">{</span><span class="o">-</span><span class="n">opt</span><span class="o">.</span><span class="n">fun</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> mA/cm^2"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+dJsc/dd_active = +0.0012 mA/cm^2 per nm,  dJsc/dd_ITO = +0.0029 mA/cm^2 per nm
+optimum near the start: active 225.5 nm, ITO 158.0 nm -&gt; 14.079 mA/cm^2
+</pre></div></div>
+</div>
+</section>
+<section id="6c.-Angle-of-incidence">
+<h3>6c. Angle of incidence<a class="headerlink" href="#6c.-Angle-of-incidence" title="Link to this heading"></a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">angles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">j_angle</span> <span class="o">=</span> <span class="p">[</span><span class="n">ot</span><span class="o">.</span><span class="n">Run</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">,</span> <span class="n">materials_dir</span><span class="o">=</span><span class="n">DATA</span><span class="p">,</span> <span class="n">subcells</span><span class="o">=</span><span class="p">{</span><span class="s2">"active"</span><span class="p">:</span> <span class="p">[</span><span class="n">active_layer</span><span class="p">]},</span> <span class="n">angle_deg</span><span class="o">=</span><span class="n">a</span><span class="p">)</span>
+           <span class="o">.</span><span class="n">solve</span><span class="p">()</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="p">[</span><span class="s2">"active"</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">angles</span><span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">angles</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">j_angle</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Angle of incidence (deg)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$J_{sc,max}$ (mA cm$^{-2}$)"</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_01_stanford_style_forward_20_0.png" src="../_images/examples_01_stanford_style_forward_20_0.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="7.-Hand-off-to-SIMsalabim,-and-the-YAML-equivalent">
+<h2>7. Hand-off to SIMsalabim, and the YAML equivalent<a class="headerlink" href="#7.-Hand-off-to-SIMsalabim,-and-the-YAML-equivalent" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">write_outputs</span></code> writes SIMsalabim-style files: <code class="docutils literal notranslate"><span class="pre">gen_profile_active.txt</span></code> (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">G_ehp</span></code>) can be used directly as SIMsalabim’s <code class="docutils literal notranslate"><span class="pre">genProfile</span></code>. The same calculation can be described in a YAML file and run with <code class="docutils literal notranslate"><span class="pre">optitmm</span> <span class="pre">run</span> <span class="pre">device.yaml</span></code>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">optitmm.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_outputs</span>
+
+<span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"output/stanford"</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">write_outputs</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="n">sweep</span><span class="o">=</span><span class="n">sweep</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"gen_profile_active.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()[:</span><span class="mi">200</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+output/stanford/RTA.txt
+output/stanford/gen_profile_active.txt
+output/stanford/summary.txt
+output/stanford/sweep.txt
+x G_ehp
+5.000000e-10 6.869432e+27
+1.500000e-09 6.885059e+27
+2.500000e-09 6.900775e+27
+3.500000e-09 6.916445e+27
+4.500000e-09 6.931937e+27
+5.500000e-09 6.947117e+27
+6.500000e-09 6.961852e+27
+7.500000e-
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">yaml_text</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'''</span>
+<span class="s1">materials_dir: </span><span class="si">{</span><span class="n">DATA</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="si">}</span>
+<span class="s1">stack:</span>
+<span class="s1">  incident: Air</span>
+<span class="s1">  layers:</span>
+<span class="s1">    - </span><span class="se">{{</span><span class="s1">material: SiO2, thickness: 1.0e-3, coherent: false</span><span class="se">}}</span>
+<span class="s1">    - </span><span class="se">{{</span><span class="s1">material: ITO, thickness: 110e-9</span><span class="se">}}</span>
+<span class="s1">    - </span><span class="se">{{</span><span class="s1">material: PEDOT, thickness: 35e-9</span><span class="se">}}</span>
+<span class="s1">    - </span><span class="se">{{</span><span class="s1">material: P3HTPCBM_BHJ, thickness: 220e-9</span><span class="se">}}</span>
+<span class="s1">    - </span><span class="se">{{</span><span class="s1">material: Ca, thickness: 7e-9</span><span class="se">}}</span>
+<span class="s1">    - </span><span class="se">{{</span><span class="s1">material: Al, thickness: 200e-9</span><span class="se">}}</span>
+<span class="s1">  exit: Air</span>
+<span class="s1">wavelengths: </span><span class="se">{{</span><span class="s1">start: 350e-9, stop: 800e-9, step: 1e-9</span><span class="se">}}</span>
+<span class="s1">illumination: AM15G</span>
+<span class="s1">subcells: </span><span class="se">{{</span><span class="s1">active: [P3HTPCBM_BHJ]</span><span class="se">}}</span>
+<span class="s1">'''</span>
+<span class="n">Path</span><span class="p">(</span><span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">Path</span><span class="p">(</span><span class="s2">"output/device.yaml"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">yaml_text</span><span class="p">)</span>
+<span class="n">res_yaml</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">load_run</span><span class="p">(</span><span class="s2">"output/device.yaml"</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"YAML run: Jsc_max = </span><span class="si">{</span><span class="n">res_yaml</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="p">[</span><span class="s1">'active'</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> mA/cm^2 (same as above)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+YAML run: Jsc_max = 13.940 mA/cm^2 (same as above)
+</pre></div></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../optimpv_agents.html" class="btn btn-neutral float-left" title="optimPV agents" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="05_refractiveindex_info.html" class="btn btn-neutral float-right" title="n,k from refractiveindex.info → SIMsalabim nk files" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

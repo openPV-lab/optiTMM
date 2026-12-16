@@ -1,0 +1,994 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Index</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/genindex" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#J"><strong>J</strong></a>
+ | <a href="#K"><strong>K</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.A">A (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.absorptance">absorptance (optitmm.run.RunResult property)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.absorption_profile">absorption_profile() (optitmm.run.RunResult method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.alpha">alpha (optitmm.core.OpticalResult attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement.angle_deg">angle_deg (optitmm.inversion.Measurement attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.run.Run.angle_deg">(optitmm.run.Run attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.run.Run.arrays">arrays() (optitmm.run.Run method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Spectrum.at">at() (optitmm.run.Spectrum method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.avt">avt (optitmm.run.RunResult property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.CatalogEntry.book">book (optitmm.refractiveindex.CatalogEntry attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.CatalogEntry.book_name">book_name (optitmm.refractiveindex.CatalogEntry attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Param.bounds">bounds (optitmm.inversion.Param attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.c_b">c_b (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.c_f">c_f (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.c_x">c_x (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.catalog">catalog (optitmm.refractiveindex.Entry attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.CatalogEntry">CatalogEntry (class in optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.check_passive">check_passive() (in module optitmm.run)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial.check_range">check_range() (optitmm.materials.TabulatedMaterial method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.FitStage.chi2">chi2 (optitmm.inversion.FitStage attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.citation">citation() (optitmm.refractiveindex.Entry method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Layer.coherent">coherent (optitmm.stack.Layer attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.coherent_group">coherent_group() (in module optitmm.core)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.comments">comments (optitmm.refractiveindex.Entry attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.conditions">conditions (optitmm.refractiveindex.Entry attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.config.ConfigError">ConfigError</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.ConstantMaterial">ConstantMaterial (class in optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.current">current() (optitmm.inversion.InversionProblem method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.current_mismatch">current_mismatch (optitmm.run.RunResult property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.d">d (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.CatalogEntry.data">data (optitmm.refractiveindex.CatalogEntry attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.default_cache_dir">default_cache_dir() (in module optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.DispersionModel">DispersionModel (class in optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.TermType.doc">doc (optitmm.materials.TermType attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.e_b">e_b (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.e_f">e_f (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.e_x">e_x (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry">Entry (class in optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.TermType.eps">eps (optitmm.materials.TermType attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.materials.DispersionModel.eps">eps() (optitmm.materials.DispersionModel method)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.materials.Term.eps">(optitmm.materials.Term method)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.materials.TermType.eps2">eps2 (optitmm.materials.TermType attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.Term.eps2">eps2() (optitmm.materials.Term method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Stack.exit">exit (optitmm.stack.Stack attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial.extrapolate">extrapolate (optitmm.materials.TabulatedMaterial attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.fetch">fetch() (in module optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.field_intensity">field_intensity() (optitmm.run.RunResult method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.field_profile">field_profile() (optitmm.run.RunResult method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.find">find() (in module optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.fit_model">fit_model() (optitmm.inversion.InversionProblem method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.FitStage">FitStage (class in optitmm.inversion)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.fitted">fitted (optitmm.inversion.InversionResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.formula_n">formula_n() (in module optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Param.free">free (optitmm.inversion.Param property)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.fresnel">fresnel() (in module optitmm.core)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement.from_file">from_file() (optitmm.inversion.Measurement class method)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.run.Spectrum.from_file">(optitmm.run.Spectrum class method)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.materials.DispersionModel.from_spec">from_spec() (optitmm.materials.DispersionModel class method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.run.RunResult.generation">generation() (optitmm.run.RunResult method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.run.RunResult.generation_profile">generation_profile() (optitmm.run.RunResult method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.grid">grid() (optitmm.refractiveindex.Entry method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.run.RunResult.has_illumination">has_illumination (optitmm.run.RunResult property)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.has_k">has_k (optitmm.refractiveindex.Entry property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.CatalogEntry.id">id (optitmm.refractiveindex.CatalogEntry property)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.illumination">illumination (optitmm.run.Run attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement.illumination_side">illumination_side (optitmm.inversion.Measurement attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.run.Run.illumination_side">(optitmm.run.Run attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.run.Run.illumination_spectrum">illumination_spectrum() (optitmm.run.Run method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Stack.incident">incident (optitmm.stack.Stack attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Stack.incoherent">incoherent (optitmm.stack.Stack property)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.stack.incoherent_flags">incoherent_flags() (in module optitmm.stack)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Stack.incoherent_for">incoherent_for() (optitmm.stack.Stack method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.IncoherentApproximationWarning">IncoherentApproximationWarning</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Stack.index">index() (optitmm.stack.Stack method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem">InversionProblem (class in optitmm.inversion)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult">InversionResult (class in optitmm.inversion)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.is_formula">is_formula (optitmm.refractiveindex.Entry property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.run.RunResult.jsc_layers">jsc_layers (optitmm.run.RunResult property)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.run.SweepResult.jsc_layers">(optitmm.run.SweepResult property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.run.RunResult.jsc_parasitic">jsc_parasitic (optitmm.run.RunResult property)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.jsc_subcells">jsc_subcells (optitmm.run.RunResult property)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.run.SweepResult.jsc_subcells">(optitmm.run.SweepResult property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.materials.ConstantMaterial.k">k (optitmm.materials.ConstantMaterial attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial.k">(optitmm.materials.TabulatedMaterial attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement.kind">kind (optitmm.inversion.Measurement attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.materials.Term.kind">(optitmm.materials.Term attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.materials.TermType.kk_consistent">kk_consistent (optitmm.materials.TermType attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.kk.kk_matrix">kk_matrix() (in module optitmm.kk)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.Term.kk_numerical">kk_numerical (optitmm.materials.Term property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.stack.Layer.label">label (optitmm.stack.Layer property)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Layer">Layer (class in optitmm.stack)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.SweepSpec.layer">layer (optitmm.run.SweepSpec attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.layer_absorptance">layer_absorptance() (in module optitmm.core)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Stack.layers">layers (optitmm.stack.Stack attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.load_catalog">load_catalog() (in module optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.load_nk_file">load_nk_file() (in module optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.config.load_run">load_run() (in module optitmm.config)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.log_likelihood">log_likelihood() (optitmm.inversion.InversionProblem method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.lue">lue (optitmm.run.RunResult property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.cli.main">main() (in module optitmm.cli)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.Material">Material (class in optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Layer.material">material (optitmm.stack.Layer attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.material_label">material_label() (in module optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.MaterialError">MaterialError</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.MaterialLibrary">MaterialLibrary (class in optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.materials_dir">materials_dir (optitmm.run.Run attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.measured">measured (optitmm.inversion.InversionResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement">Measurement (class in optitmm.inversion)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.measurement_names">measurement_names (optitmm.inversion.InversionProblem property)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Sample.measurements">measurements (optitmm.inversion.Sample attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.MIN_INCOHERENT_THICKNESS">MIN_INCOHERENT_THICKNESS (in module optitmm.stack)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.model">model (optitmm.inversion.InversionResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.kk.model_kk_matrix">model_kk_matrix() (in module optitmm.kk)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.model_params">model_params() (optitmm.inversion.InversionProblem method)</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm">optitmm</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.cli">optitmm.cli</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.config">optitmm.config</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.constants">optitmm.constants</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.core">optitmm.core</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.inversion">optitmm.inversion</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.io">optitmm.io</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.kk">optitmm.kk</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.materials">optitmm.materials</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.plotting">optitmm.plotting</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.refractiveindex">optitmm.refractiveindex</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.run">optitmm.run</a>
+</li>
+        <li><a href="optitmm.html#module-optitmm.stack">optitmm.stack</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.materials.ConstantMaterial.n">n (optitmm.materials.ConstantMaterial attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial.n">(optitmm.materials.TabulatedMaterial attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.core.n_cos">n_cos() (in module optitmm.core)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.FitStage.n_points">n_points (optitmm.inversion.FitStage attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement.name">name (optitmm.inversion.Measurement attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.inversion.Sample.name">(optitmm.inversion.Sample attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.materials.ConstantMaterial.name">(optitmm.materials.ConstantMaterial attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.materials.DispersionModel.name">(optitmm.materials.DispersionModel attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial.name">(optitmm.materials.TabulatedMaterial attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.materials.TermType.name">(optitmm.materials.TermType attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.refractiveindex.CatalogEntry.name">(optitmm.refractiveindex.CatalogEntry attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.stack.Layer.name">(optitmm.stack.Layer attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.stack.Stack.names">names (optitmm.stack.Stack attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.native_wavelengths">native_wavelengths() (optitmm.refractiveindex.Entry method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.nk">nk (optitmm.inversion.InversionResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.nk">nk() (optitmm.inversion.InversionProblem method)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.materials.ConstantMaterial.nk">(optitmm.materials.ConstantMaterial method)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.materials.DispersionModel.nk">(optitmm.materials.DispersionModel method)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.materials.Material.nk">(optitmm.materials.Material method)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial.nk">(optitmm.materials.TabulatedMaterial method)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.refractiveindex.Entry.nk">(optitmm.refractiveindex.Entry method)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.nk_model">nk_model (optitmm.inversion.InversionResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement.noise">noise (optitmm.inversion.Measurement attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement.on">on() (optitmm.inversion.Measurement method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult">OpticalResult (class in optitmm.core)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.TermType.optional">optional (optitmm.materials.TermType attribute)</a>
+</li>
+      <li>
+    optitmm
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.cli
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.cli">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.config
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.constants
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.constants">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.core
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.core">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.inversion
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.inversion">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    optitmm.io
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.io">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.kk
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.kk">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.materials
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.materials">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.plotting
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.plotting">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.refractiveindex
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.refractiveindex">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.run
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.run">module</a>
+</li>
+      </ul></li>
+      <li>
+    optitmm.stack
+
+      <ul>
+        <li><a href="optitmm.html#module-optitmm.stack">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.CatalogEntry.page">page (optitmm.refractiveindex.CatalogEntry attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Param">Param (class in optitmm.inversion)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.TermType.parameters">parameters (optitmm.materials.TermType attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.FitStage.params">params (optitmm.inversion.FitStage attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.inversion.InversionProblem.params">(optitmm.inversion.InversionProblem attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.materials.Term.params">(optitmm.materials.Term attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.materials.DispersionModel.params">params() (optitmm.materials.DispersionModel method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.parasitic_absorptance">parasitic_absorptance (optitmm.run.RunResult property)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.parse_catalog">parse_catalog() (in module optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.parse_entry">parse_entry() (in module optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.config.parse_layer">parse_layer() (in module optitmm.config)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.config.parse_stack">parse_stack() (in module optitmm.config)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.config.parse_sweep">parse_sweep() (in module optitmm.config)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.config.parse_wavelengths">parse_wavelengths() (in module optitmm.config)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.parts">parts (optitmm.refractiveindex.Entry attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.path">path (optitmm.refractiveindex.Entry attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.photon_flux">photon_flux (optitmm.run.RunResult property)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.photopic">photopic (optitmm.run.Run attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.photopic_spectrum">photopic_spectrum() (optitmm.run.Run method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.plotting.plot_result">plot_result() (in module optitmm.plotting)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.points_per_layer">points_per_layer (optitmm.run.Run attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement.polarization">polarization (optitmm.inversion.Measurement attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.run.Run.polarization">(optitmm.run.Run attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.predict">predict() (optitmm.inversion.InversionProblem method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.profile">profile() (in module optitmm.core)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.profile_grid">profile_grid() (optitmm.run.RunResult method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.profile_step">profile_step (optitmm.run.Run attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.q">q (optitmm.core.OpticalResult attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.R">R (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.read_table">read_table() (in module optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.references">references (optitmm.refractiveindex.Entry attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.refine_kk">refine_kk() (optitmm.inversion.InversionProblem method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.residuals">residuals() (optitmm.inversion.InversionProblem method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.MaterialLibrary.resolve">resolve() (optitmm.materials.MaterialLibrary method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.result">result() (optitmm.inversion.InversionProblem method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.core.reverse_result">reverse_result() (in module optitmm.core)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Stack.reversed">reversed() (optitmm.stack.Stack method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run">Run (class in optitmm.run)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.run">run() (optitmm.inversion.InversionProblem method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.config.run_from_dict">run_from_dict() (in module optitmm.config)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.run_sweep">run_sweep() (optitmm.run.Run method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult">RunResult (class in optitmm.run)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.inversion.Sample">Sample (class in optitmm.inversion)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.save">save() (optitmm.refractiveindex.Entry method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.search">search() (in module optitmm.refractiveindex)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.CatalogEntry.shelf">shelf (optitmm.refractiveindex.CatalogEntry attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.solve">solve() (optitmm.run.Run method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.solve_arrays">solve_arrays() (in module optitmm.core)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.core.solve_arrays_jit">solve_arrays_jit() (in module optitmm.core)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial.source">source (optitmm.materials.TabulatedMaterial attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.run.Spectrum.source">(optitmm.run.Spectrum attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.run.Spectrum">Spectrum (class in optitmm.run)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Stack">Stack (class in optitmm.stack)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.inversion.Sample.stack">stack (optitmm.inversion.Sample attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.run.Run.stack">(optitmm.run.Run attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.stages">stages (optitmm.inversion.InversionResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.FitStage.std">std (optitmm.inversion.FitStage attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.RunResult.subcell_absorptance">subcell_absorptance() (optitmm.run.RunResult method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.subcells">subcells (optitmm.run.Run attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.FitStage.success">success (optitmm.inversion.FitStage attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.summary">summary() (optitmm.inversion.InversionResult method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.io.summary_lines">summary_lines() (in module optitmm.io)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.Run.sweep">sweep (optitmm.run.Run attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.SweepResult">SweepResult (class in optitmm.run)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.SweepSpec">SweepSpec (class in optitmm.run)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.core.OpticalResult.T">T (optitmm.core.OpticalResult attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial">TabulatedMaterial (class in optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.Term">Term (class in optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.DispersionModel.terms">terms (optitmm.materials.DispersionModel attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.TermType">TermType (class in optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Layer.thickness">thickness (optitmm.stack.Layer attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.inversion.Sample.thickness_bounds">thickness_bounds (optitmm.inversion.Sample attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionProblem.thickness_search">thickness_search() (optitmm.inversion.InversionProblem method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Sample.thickness_spread">thickness_spread (optitmm.inversion.Sample attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.thicknesses">thicknesses (optitmm.inversion.InversionResult attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.stack.Stack.thicknesses">(optitmm.stack.Stack property)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.refractiveindex.Entry.to_material">to_material() (optitmm.refractiveindex.Entry method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.run.trapezoid_weights">trapezoid_weights() (in module optitmm.run)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.use_float32">use_float32() (in module optitmm)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.use_float64">use_float64() (in module optitmm)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.inversion.Param.value">value (optitmm.inversion.Param attribute)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.Measurement.values">values (optitmm.inversion.Measurement attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.run.Spectrum.values">(optitmm.run.Spectrum attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.run.SweepSpec.values">(optitmm.run.SweepSpec attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.materials.Material.wavelength_range">wavelength_range (optitmm.materials.Material property)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial.wavelength_range">(optitmm.materials.TabulatedMaterial property)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.refractiveindex.Entry.wavelength_range">(optitmm.refractiveindex.Entry property)</a>
+</li>
+      </ul></li>
+      <li><a href="optitmm.html#optitmm.run.wavelength_range">wavelength_range() (in module optitmm.run)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.wavelengths">wavelengths (optitmm.inversion.InversionResult attribute)</a>
+
+      <ul>
+        <li><a href="optitmm.html#optitmm.inversion.Measurement.wavelengths">(optitmm.inversion.Measurement attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.materials.TabulatedMaterial.wavelengths">(optitmm.materials.TabulatedMaterial attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.run.Run.wavelengths">(optitmm.run.Run attribute)</a>
+</li>
+        <li><a href="optitmm.html#optitmm.run.Spectrum.wavelengths">(optitmm.run.Spectrum attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="optitmm.html#optitmm.refractiveindex.CatalogEntry.web_url">web_url (optitmm.refractiveindex.CatalogEntry property)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.stack.Stack.with_thickness">with_thickness() (optitmm.stack.Stack method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.io.write_generation_profiles">write_generation_profiles() (in module optitmm.io)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.inversion.InversionResult.write_nk">write_nk() (optitmm.inversion.InversionResult method)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.materials.write_nk_file">write_nk_file() (in module optitmm.materials)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.io.write_outputs">write_outputs() (in module optitmm.io)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.io.write_rta">write_rta() (in module optitmm.io)</a>
+</li>
+      <li><a href="optitmm.html#optitmm.io.write_sweep">write_sweep() (in module optitmm.io)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

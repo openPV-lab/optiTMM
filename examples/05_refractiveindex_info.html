@@ -1,0 +1,580 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n,k from refractiveindex.info → SIMsalabim nk files &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="NKFinder-style n,k extraction with optiTMM" href="02_nkfinder_style_inversion.html" />
+    <link rel="prev" title="Stanford-style transfer-matrix calculation with optiTMM" href="01_stanford_style_forward.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">n,k from refractiveindex.info → SIMsalabim nk files</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#1.-The-catalog">1. The catalog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#2.-One-entry,-up-close">2. One entry, up close</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Same-material,-different-sources">Same material, different sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#3.-A-solar-cell-starter-set">3. A solar-cell starter set</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Plot-everything-before-saving">Plot everything before saving</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#4.-Save-as-SIMsalabim-nk-files,-with-their-sources">4. Save as SIMsalabim nk files, with their sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#5.-Use-them:-a-c-Si-cell-with-a-SiNx-anti-reflection-coating">5. Use them: a c-Si cell with a SiNx anti-reflection coating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Adding-your-own">Adding your own</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">n,k from refractiveindex.info → SIMsalabim nk files</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/examples/05_refractiveindex_info.ipynb" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="n,k-from-refractiveindex.info-→-SIMsalabim-nk-files">
+<h1>n,k from refractiveindex.info → SIMsalabim nk files<a class="headerlink" href="#n,k-from-refractiveindex.info-→-SIMsalabim-nk-files" title="Link to this heading"></a></h1>
+<p><a class="reference external" href="https://refractiveindex.info">refractiveindex.info</a> (M. N. Polyanskiy) collects n,k of several thousand materials from the literature. Its database is a set of YAML files <a class="reference external" href="https://github.com/polyanskiy/refractiveindex.info-database">on GitHub</a>, released into the public domain (CC0). Each entry holds tabulated n,k and/or one of nine dispersion formulas, with wavelengths in µm.</p>
+<p>This notebook uses <code class="docutils literal notranslate"><span class="pre">optitmm.refractiveindex</span></code> to:</p>
+<ol class="arabic simple">
+<li><p><strong>fetch</strong> the catalog and search it,</p></li>
+<li><p><strong>plot</strong> an entry and compare sources for the same material,</p></li>
+<li><p><strong>reformat</strong> a solar-cell starter set onto a uniform wavelength grid in SI units,</p></li>
+<li><p><strong>save</strong> the set as <code class="docutils literal notranslate"><span class="pre">data/refractiveindex/nk_&lt;name&gt;.txt</span></code> (header <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">n</span> <span class="pre">k</span></code>, wavelength in m, as SIMsalabim and optiTMM expect), with a <code class="docutils literal notranslate"><span class="pre">SOURCES.md</span></code> listing each file’s original reference,</p></li>
+<li><p><strong>use</strong> the files in a forward simulation.</p></li>
+</ol>
+<p>Downloads are cached in <code class="docutils literal notranslate"><span class="pre">~/.cache/optitmm/refractiveindex</span></code>, so after the first run the notebook also works offline. The database is public domain, but the data come from published work. Cite the original references listed in <code class="docutils literal notranslate"><span class="pre">SOURCES.md</span></code>, and refractiveindex.info itself: M. N. Polyanskiy, <em>Sci. Data</em> <strong>11</strong>, 94 (2024).</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">optitmm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">optitmm</span><span class="w"> </span><span class="kn">import</span> <span class="n">refractiveindex</span> <span class="k">as</span> <span class="n">rii</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span> <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+<span class="n">nm</span> <span class="o">=</span> <span class="mf">1e9</span>
+<span class="n">OUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"../data/refractiveindex"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<section id="1.-The-catalog">
+<h2>1. The catalog<a class="headerlink" href="#1.-The-catalog" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">load_catalog()</span></code> returns one <code class="docutils literal notranslate"><span class="pre">CatalogEntry</span></code> per data set. Each entry has an id of the form <code class="docutils literal notranslate"><span class="pre">shelf/book/page</span></code>: the shelf is <code class="docutils literal notranslate"><span class="pre">main</span></code> (inorganic), <code class="docutils literal notranslate"><span class="pre">organic</span></code>, <code class="docutils literal notranslate"><span class="pre">glass</span></code> or <code class="docutils literal notranslate"><span class="pre">other</span></code>; the book is the material; the page is the source. <code class="docutils literal notranslate"><span class="pre">search()</span></code> matches text in the material name and the source description.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">catalog</span> <span class="o">=</span> <span class="n">rii</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="p">),</span> <span class="s2">"data sets in"</span><span class="p">,</span> <span class="nb">len</span><span class="p">({</span><span class="n">c</span><span class="o">.</span><span class="n">book</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">catalog</span><span class="p">}),</span> <span class="s2">"materials</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rii</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="s2">"perovskite"</span><span class="p">)</span> <span class="o">+</span> <span class="n">rii</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="s2">"CH3NH3PbI3"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+3576 data sets in 498 materials
+
+other/2D_HOIP/Song-RP1                   Song et al. 2021: PR1; n,k 0.371–1.69 µm
+other/2D_HOIP/Song-RP2                   Song et al. 2021: PR2; n,k 0.371–1.69 µm
+other/2D_HOIP/Song-RP3                   Song et al. 2021: PR3; n,k 0.371–1.69 µm
+other/2D_HOIP/Song-RP4                   Song et al. 2021: PR4; n,k 0.371–1.69 µm
+other/2D_HOIP/Song-RP5                   Song et al. 2021: PR5; n,k 0.371–1.69 µm
+other/2D_HOIP/Song-DJ1                   Song et al. 2021: DJ1; n,k 0.371–1.69 µm
+other/2D_HOIP/Song-DJ2                   Song et al. 2021: DJ2; n,k 0.371–1.69 µm
+other/2D_HOIP/Song-DJ3                   Song et al. 2021: DJ3; n,k 0.371–1.69 µm
+other/2D_HOIP/Song-DJ4                   Song et al. 2021: DJ4; n,k 0.371–1.69 µm
+other/CH3NH3PbI3/Leguy                   Leguy et al. 2015: n,k 0.249–0.789 µm
+other/CH3NH3PbI3/Leguy-hydrated          Leguy et al. 2015: Hydrated; n,k 0.249–0.427 µm
+other/CH3NH3PbI3/Ball                    Ball et al. 2015: n,k 0.3–0.9 µm
+other/CH3NH3PbI3/Phillips                Phillips et al. 2015: n,k 0.3–1.5 µm
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rii</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">book</span><span class="o">=</span><span class="s2">"In2O3-SnO2"</span><span class="p">)</span> <span class="o">+</span> <span class="n">rii</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="s2">"Stelling"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+other/In2O3-SnO2/Konig                   König et al. 2014: n,k 0.25–1.0 µm
+other/In2O3-SnO2/Konig-EMA               König et al. 2014: with EMA layer; n,k 0.25–1.0 µm
+other/In2O3-SnO2/Minenkov-glass          Minenkov et al. 2024: on glass; n,k 0.191–1.69 µm
+other/In2O3-SnO2/Minenkov-wafer-top      Minenkov et al. 2024: on Si wafer, top; n,k 0.191–1.69 µm
+other/In2O3-SnO2/Minenkov-wafer-bottom   Minenkov et al. 2024: on Si wafer, bottom; n,k 0.191–1.69 µm
+other/In2O3-SnO2/Moerland                Moerland and Hoogenboom 2016: n,k 0.4–1.0 µm
+main/MoO3/Stelling                       Stelling et al. 2017: Thin film; n,k 0.301–0.899 µm
+main/ZnO/Stelling                        Stelling et al. 2017: n,k 0.302–1.685 µm
+other/PTB7-PC71BM/Stelling               Stelling et al. 2017: n,k 0.302–1.685 µm
+other/P3HT-PC61BM/Stelling               Stelling et al. 2017: n,k 0.247–1.685 µm
+</pre></div></div>
+</div>
+</section>
+<section id="2.-One-entry,-up-close">
+<h2>2. One entry, up close<a class="headerlink" href="#2.-One-entry,-up-close" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fetch()</span></code> downloads and parses an entry. The <code class="docutils literal notranslate"><span class="pre">Entry</span></code> object gives n + ik at any wavelength (in m) inside its range. It also holds the references, comments and measurement conditions, and the data’s native wavelength points.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">si</span> <span class="o">=</span> <span class="n">rii</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">rii</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="s2">"main/Si/Schinke"</span><span class="p">))</span>
+<span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">si</span><span class="o">.</span><span class="n">wavelength_range</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"range </span><span class="si">{</span><span class="n">lo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">hi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm, </span><span class="si">{</span><span class="n">si</span><span class="o">.</span><span class="n">native_wavelengths</span><span class="p">()</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> tabulated points, k given: </span><span class="si">{</span><span class="n">si</span><span class="o">.</span><span class="n">has_k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"conditions:"</span><span class="p">,</span> <span class="n">si</span><span class="o">.</span><span class="n">conditions</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">REFERENCES</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">si</span><span class="o">.</span><span class="n">references</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">COMMENTS</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">si</span><span class="o">.</span><span class="n">comments</span><span class="p">)</span>
+
+<span class="n">wl_nat</span> <span class="o">=</span> <span class="n">si</span><span class="o">.</span><span class="n">native_wavelengths</span><span class="p">()</span>
+<span class="n">wl</span> <span class="o">=</span> <span class="n">si</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">step</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wl</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">si</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"n"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wl_nat</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">si</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl_nat</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="s2">"C0."</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">ax2</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">twinx</span><span class="p">()</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">wl</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">si</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"k"</span><span class="p">);</span> <span class="n">ax2</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">wl_nat</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">si</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl_nat</span><span class="p">)</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="s2">"C3."</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"wavelength (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"c-Si (Schinke et al. 2015): lines = 1 nm grid, dots = data"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C3"</span><span class="p">);</span> <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+range 250-1450 nm, 121 tabulated points, k given: True
+conditions: {&#39;temperature&#39;: 295}
+
+REFERENCES
+1) C. Schinke, P. C. Peest, J. Schmidt, R. Brendel,  K. Bothe, M. R. Vogt, I. Kröger, S. Winter, A. Schirmacher, S. Lim, H. T. Nguyen, D. MacDonald.
+Uncertainty analysis for the coefficient of band-to-band absorption of crystalline silicon.
+AIP Advances 5, 67168 (2015) (https://doi.org/10.1063%2F1.4923379)
+
+2) M. R. Vogt.
+Development of physical models for the simulation of optical properties of solar cell modules.
+PhD. Thesis (2015) (https://www.tib.eu/en/search/id/TIBKAT%3A852464657)
+
+COMMENTS
+Relative uncertainties of the absorption coefficient: 0.4% at 0.250 µm, 11% at 0.6 µm, 1.4% at 1 µm, 12% at 1.2 µm and 180% at 1.45 µm. Temperature: 295 K.
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_05_refractiveindex_info_6_1.png" src="../_images/examples_05_refractiveindex_info_6_1.png" />
+</div>
+</div>
+</section>
+<section id="Same-material,-different-sources">
+<h2>Same material, different sources<a class="headerlink" href="#Same-material,-different-sources" title="Link to this heading"></a></h2>
+<p>Published n,k differ between groups and preparation methods, often by more than the precision any simulation needs. Before choosing one, compare them. Silver (bulk vs. thin film) and MAPbI3 (different films and fits) are good examples:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="p">(</span><span class="mf">300e-9</span><span class="p">,</span> <span class="mf">1000e-9</span><span class="p">)):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="n">rii</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">rii</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">step</span><span class="o">=</span><span class="mf">2e-9</span><span class="p">,</span> <span class="n">lo</span><span class="o">=</span><span class="n">window</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">hi</span><span class="o">=</span><span class="n">window</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">nk</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+        <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wl</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">nk</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">i</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]);</span> <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wl</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">nk</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span>
+    <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"wavelength (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">);</span> <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"wavelength (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span>
+    <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span> <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+
+<span class="n">compare</span><span class="p">([</span><span class="s2">"main/Ag/Johnson"</span><span class="p">,</span> <span class="s2">"main/Ag/McPeak"</span><span class="p">,</span> <span class="s2">"main/Ag/Yang"</span><span class="p">,</span> <span class="s2">"main/Ag/Babar"</span><span class="p">],</span> <span class="s2">"Ag"</span><span class="p">)</span>
+<span class="n">compare</span><span class="p">([</span><span class="s2">"other/CH3NH3PbI3/Phillips"</span><span class="p">,</span> <span class="s2">"other/CH3NH3PbI3/Ball"</span><span class="p">,</span> <span class="s2">"other/CH3NH3PbI3/Leguy"</span><span class="p">],</span> <span class="s2">"MAPbI3"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_05_refractiveindex_info_8_0.png" src="../_images/examples_05_refractiveindex_info_8_0.png" />
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_05_refractiveindex_info_8_1.png" src="../_images/examples_05_refractiveindex_info_8_1.png" />
+</div>
+</div>
+<p>The three MAPbI3 data sets differ by up to about 0.7 in n and a factor of 2 in k in the visible. Part of this is real (film morphology, composition, measurement method) and part comes from the analysis. For a device you are fitting, measure your own film (notebooks 02–04) or at least check how sensitive your conclusions are to the choice.</p>
+</section>
+<section id="3.-A-solar-cell-starter-set">
+<h2>3. A solar-cell starter set<a class="headerlink" href="#3.-A-solar-cell-starter-set" title="Link to this heading"></a></h2>
+<p>Pick the entries to save and choose a file name for each. The name becomes the material name in optiTMM and SIMsalabim (<code class="docutils literal notranslate"><span class="pre">nk_&lt;name&gt;.txt</span></code>). Swap in other ids from the searches above as needed.</p>
+<p><strong>Reformatting</strong> means: values on a uniform 1 nm grid from 250 to 2000 nm, clipped to each entry’s own range so that nothing is extrapolated; wavelengths in m; k = 0 where the source gives n only (e.g. a Sellmeier formula for a transparent material). Pass <code class="docutils literal notranslate"><span class="pre">step=None</span></code> to keep the source’s native points instead.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">STARTER</span> <span class="o">=</span> <span class="p">{</span>   <span class="c1"># file name          refractiveindex.info id</span>
+    <span class="s2">"Si_Schinke"</span><span class="p">:</span>          <span class="s2">"main/Si/Schinke"</span><span class="p">,</span>                    <span class="c1"># crystalline Si</span>
+    <span class="s2">"SiNx_Vogt"</span><span class="p">:</span>           <span class="s2">"main/Si3N4/Vogt-2.09"</span><span class="p">,</span>               <span class="c1"># PECVD SiNx anti-reflection coating (n ~ 2.09)</span>
+    <span class="s2">"SiO2_Malitson"</span><span class="p">:</span>       <span class="s2">"main/SiO2/Malitson"</span><span class="p">,</span>                 <span class="c1"># fused silica (Sellmeier formula, k = 0)</span>
+    <span class="s2">"SodaLime_Rubin"</span><span class="p">:</span>      <span class="s2">"glass/soda-lime/Rubin-lowiron"</span><span class="p">,</span>      <span class="c1"># low-iron soda-lime glass</span>
+    <span class="s2">"ITO_Minenkov"</span><span class="p">:</span>        <span class="s2">"other/In2O3-SnO2/Minenkov-glass"</span><span class="p">,</span>    <span class="c1"># ITO on glass</span>
+    <span class="s2">"ZnO_Stelling"</span><span class="p">:</span>        <span class="s2">"main/ZnO/Stelling"</span><span class="p">,</span>
+    <span class="s2">"TiO2_Sarkar"</span><span class="p">:</span>         <span class="s2">"main/TiO2/Sarkar"</span><span class="p">,</span>
+    <span class="s2">"MoO3_Stelling"</span><span class="p">:</span>       <span class="s2">"main/MoO3/Stelling"</span><span class="p">,</span>
+    <span class="s2">"MAPbI3_Phillips"</span><span class="p">:</span>     <span class="s2">"other/CH3NH3PbI3/Phillips"</span><span class="p">,</span>
+    <span class="s2">"CsPbI3_Aftenieva"</span><span class="p">:</span>    <span class="s2">"other/CsPbI3/Aftenieva"</span><span class="p">,</span>
+    <span class="s2">"PEDOTPSS_Chen"</span><span class="p">:</span>       <span class="s2">"other/PEDOT-PSS/Chen"</span><span class="p">,</span>
+    <span class="s2">"P3HTPCBM_Stelling"</span><span class="p">:</span>   <span class="s2">"other/P3HT-PC61BM/Stelling"</span><span class="p">,</span>
+    <span class="s2">"CdTe_Treharne"</span><span class="p">:</span>       <span class="s2">"main/CdTe/Treharne"</span><span class="p">,</span>
+    <span class="s2">"GaAs_Papatryfonos"</span><span class="p">:</span>   <span class="s2">"main/GaAs/Papatryfonos"</span><span class="p">,</span>
+    <span class="s2">"Ag_Johnson"</span><span class="p">:</span>          <span class="s2">"main/Ag/Johnson"</span><span class="p">,</span>
+    <span class="s2">"Au_Johnson"</span><span class="p">:</span>          <span class="s2">"main/Au/Johnson"</span><span class="p">,</span>
+    <span class="s2">"Al_McPeak"</span><span class="p">:</span>           <span class="s2">"main/Al/McPeak"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">GRID</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">step</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">lo</span><span class="o">=</span><span class="mf">250e-9</span><span class="p">,</span> <span class="n">hi</span><span class="o">=</span><span class="mf">2000e-9</span><span class="p">)</span>
+
+<span class="n">entries</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">rii</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">rii</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">STARTER</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="o">**</span><span class="n">GRID</span><span class="p">)[[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">18s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">name</span><span class="p">[:</span><span class="mi">60</span><span class="p">]</span><span class="si">:</span><span class="s2">60s</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">lo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">5.0f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">hi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">5.0f</span><span class="si">}</span><span class="s2"> nm"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Si_Schinke         Schinke et al. 2015: n,k 0.25–1.45 µm                        -&gt;   250- 1450 nm
+SiNx_Vogt          Vogt 2015: Non-stoichiometric SiN #2; n,k 0.25-1.7 µm        -&gt;   250- 1700 nm
+SiO2_Malitson      Malitson 1965: n 0.21–6.7 µm                                 -&gt;   250- 2000 nm
+SodaLime_Rubin     Rubin 1985: Low-iron; n,k 0.31–4.6 µm                        -&gt;   310- 2000 nm
+ITO_Minenkov       Minenkov et al. 2024: on glass; n,k 0.191–1.69 µm            -&gt;   250- 1688 nm
+ZnO_Stelling       Stelling et al. 2017: n,k 0.302–1.685 µm                     -&gt;   302- 1684 nm
+TiO2_Sarkar        Sarkar et al. 2019: Thin film; n,k 0.30–1.69 µm              -&gt;   300- 1690 nm
+MoO3_Stelling      Stelling et al. 2017: Thin film; n,k 0.301–0.899 µm          -&gt;   301-  899 nm
+MAPbI3_Phillips    Phillips et al. 2015: n,k 0.3–1.5 µm                         -&gt;   301- 1501 nm
+CsPbI3_Aftenieva   Aftenieva et al. 2023: n,k 0.300–1.20 µm                     -&gt;   300- 1200 nm
+PEDOTPSS_Chen      Chen et al. 2015: n,k 0.3–1.1 µm                             -&gt;   306- 1096 nm
+P3HTPCBM_Stelling  Stelling et al. 2017: n,k 0.247–1.685 µm                     -&gt;   250- 1684 nm
+CdTe_Treharne      Treharne et al. 2011: n,k 0.3–1.5 µm                         -&gt;   302- 1497 nm
+GaAs_Papatryfonos  Papatryfonos et al. 2021: n,k 0.260–1.88 µm                  -&gt;   261- 1878 nm
+Ag_Johnson         Johnson and Christy 1972: n,k 0.188–1.94 µm                  -&gt;   250- 1937 nm
+Au_Johnson         Johnson and Christy 1972: n,k 0.188–1.937 µm                 -&gt;   250- 1937 nm
+Al_McPeak          McPeak et al. 2015: n,k 0.15–1.7 µm                          -&gt;   250- 1700 nm
+</pre></div></div>
+</div>
+<section id="Plot-everything-before-saving">
+<h3>Plot everything before saving<a class="headerlink" href="#Plot-everything-before-saving" title="Link to this heading"></a></h3>
+<p>Check every curve before saving. Look for kinks where different data sets were joined, noise in k, and negative k. The dashed lines mark the default optiTMM wavelength window (300–1000 nm).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cols</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span> <span class="o">/</span> <span class="n">cols</span><span class="p">))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">3.2</span> <span class="o">*</span> <span class="n">cols</span><span class="p">,</span> <span class="mf">2.3</span> <span class="o">*</span> <span class="n">rows</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="n">entries</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">wl</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="o">**</span><span class="n">GRID</span><span class="p">)</span>
+    <span class="n">nk</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wl</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">nk</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+    <span class="n">ax2</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">twinx</span><span class="p">();</span> <span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">wl</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">nk</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mi">0</span><span class="p">);</span> <span class="n">ax2</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">colors</span><span class="o">=</span><span class="s2">"C3"</span><span class="p">,</span> <span class="n">labelsize</span><span class="o">=</span><span class="mi">7</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s2">"right"</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">1000</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.7"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">nk</span><span class="o">.</span><span class="n">imag</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">),</span> <span class="n">name</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">axs</span><span class="o">.</span><span class="n">flat</span><span class="p">)[</span><span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">):]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">supxlabel</span><span class="p">(</span><span class="s2">"wavelength (nm)"</span><span class="p">);</span> <span class="n">fig</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.005</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C0"</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"C3"</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">);</span> <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="n">rect</span><span class="o">=</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_05_refractiveindex_info_13_0.png" src="../_images/examples_05_refractiveindex_info_13_0.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="4.-Save-as-SIMsalabim-nk-files,-with-their-sources">
+<h2>4. Save as SIMsalabim nk files, with their sources<a class="headerlink" href="#4.-Save-as-SIMsalabim-nk-files,-with-their-sources" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Entry.save</span></code> writes <code class="docutils literal notranslate"><span class="pre">lambda</span> <span class="pre">n</span> <span class="pre">k</span></code> with wavelengths in m. <code class="docutils literal notranslate"><span class="pre">SOURCES.md</span></code> records, for each file, the database entry, the wavelength range and the original references. Keep it next to the files.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">OUT</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"# n,k from refractiveindex.info"</span><span class="p">,</span>
+    <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"Generated by `notebooks/05_refractiveindex_info.ipynb` with `optitmm.refractiveindex`."</span><span class="p">,</span>
+    <span class="s2">"Source: the [refractiveindex.info database](https://github.com/polyanskiy/refractiveindex.info-database),"</span><span class="p">,</span>
+    <span class="s2">"public domain (CC0 1.0). Cite the original references below, and M. N. Polyanskiy,"</span><span class="p">,</span>
+    <span class="s2">"</span><span class="se">\"</span><span class="s2">Refractiveindex.info database of optical constants</span><span class="se">\"</span><span class="s2">, *Sci. Data* **11**, 94 (2024)."</span><span class="p">,</span>
+    <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"Format: SIMsalabim nk files, header `lambda n k`, wavelength in m, uniform 1 nm grid"</span><span class="p">,</span>
+    <span class="s2">"inside each source's range (no extrapolation). k = 0 where the source gives n only."</span><span class="p">,</span>
+    <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"| file | material | database entry | range (nm) | reference |"</span><span class="p">,</span>
+    <span class="s2">"|---|---|---|---|---|"</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"nk_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.txt"</span><span class="p">,</span> <span class="o">**</span><span class="n">GRID</span><span class="p">)</span>
+    <span class="n">wl</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="o">**</span><span class="n">GRID</span><span class="p">)</span>
+    <span class="n">ref</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">references</span><span class="o">.</span><span class="n">split</span><span class="p">())</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"|"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">|"</span><span class="p">)</span>
+    <span class="n">k_note</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">has_k</span> <span class="k">else</span> <span class="s2">" (n only, k = 0)"</span>
+    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">` | </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">book_name</span><span class="si">}{</span><span class="n">k_note</span><span class="si">}</span><span class="s2"> | [</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">](</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">web_url</span><span class="si">}</span><span class="s2">) | "</span>
+                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wl</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">wl</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">ref</span><span class="si">}</span><span class="s2"> |"</span><span class="p">)</span>
+<span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"SOURCES.md"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">OUT</span><span class="o">.</span><span class="n">iterdir</span><span class="p">())))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+SOURCES.md
+nk_Ag_Johnson.txt
+nk_Al_McPeak.txt
+nk_Au_Johnson.txt
+nk_CdTe_Treharne.txt
+nk_CsPbI3_Aftenieva.txt
+nk_GaAs_Papatryfonos.txt
+nk_ITO_Minenkov.txt
+nk_MAPbI3_Phillips.txt
+nk_MoO3_Stelling.txt
+nk_P3HTPCBM_Stelling.txt
+nk_PEDOTPSS_Chen.txt
+nk_SiNx_Vogt.txt
+nk_SiO2_Malitson.txt
+nk_Si_Schinke.txt
+nk_SodaLime_Rubin.txt
+nk_TiO2_Sarkar.txt
+nk_ZnO_Stelling.txt
+</pre></div></div>
+</div>
+<p>Reading the files back confirms that they load like any other nk file, and that the values match the database to the precision written (7 significant figures):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lib</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">MaterialLibrary</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span>
+<span class="n">worst</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">mat</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">wl</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="o">**</span><span class="n">GRID</span><span class="p">)[::</span><span class="mi">37</span><span class="p">]</span>
+    <span class="n">worst</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">worst</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">))</span> <span class="o">-</span> <span class="n">e</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">))</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"largest relative difference after the round trip: </span><span class="si">{</span><span class="n">worst</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+largest relative difference after the round trip: 4.8e-07
+</pre></div></div>
+</div>
+</section>
+<section id="5.-Use-them:-a-c-Si-cell-with-a-SiNx-anti-reflection-coating">
+<h2>5. Use them: a c-Si cell with a SiNx anti-reflection coating<a class="headerlink" href="#5.-Use-them:-a-c-Si-cell-with-a-SiNx-anti-reflection-coating" title="Link to this heading"></a></h2>
+<p>The new files work with optiTMM directly: point <code class="docutils literal notranslate"><span class="pre">materials_dir</span></code> at the folder. Here: Air | SiNx | 180 µm c-Si (incoherent) | Ag. Jsc_max of the wafer depends on the coating thickness. The optimum puts the quarter-wave reflection minimum (4·n·d) near 600 nm, where the solar photon flux peaks.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stack</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Stack</span><span class="p">([</span><span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"SiNx_Vogt"</span><span class="p">,</span> <span class="mf">75e-9</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"ARC"</span><span class="p">),</span> <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"Si_Schinke"</span><span class="p">,</span> <span class="mf">180e-6</span><span class="p">,</span> <span class="n">coherent</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Si"</span><span class="p">),</span>
+                  <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"Ag_Johnson"</span><span class="p">,</span> <span class="mf">200e-9</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Ag"</span><span class="p">)])</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Run</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">ot</span><span class="o">.</span><span class="n">wavelength_range</span><span class="p">(</span><span class="mf">300e-9</span><span class="p">,</span> <span class="mf">1200e-9</span><span class="p">,</span> <span class="mf">2e-9</span><span class="p">),</span> <span class="n">materials_dir</span><span class="o">=</span><span class="n">OUT</span><span class="p">,</span>
+             <span class="n">illumination</span><span class="o">=</span><span class="s2">"../data/simsalabim/AM15G.txt"</span><span class="p">,</span> <span class="n">subcells</span><span class="o">=</span><span class="p">{</span><span class="s2">"wafer"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Si"</span><span class="p">]})</span>
+<span class="n">d_arc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">160e-9</span><span class="p">,</span> <span class="mi">81</span><span class="p">)</span>
+<span class="n">sweep</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">run_sweep</span><span class="p">(</span><span class="s2">"ARC"</span><span class="p">,</span> <span class="n">d_arc</span><span class="p">)</span>
+<span class="n">jsc</span> <span class="o">=</span> <span class="n">sweep</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="p">[</span><span class="s2">"wafer"</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.1</span>
+<span class="n">best</span> <span class="o">=</span> <span class="n">d_arc</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">jsc</span><span class="p">)]</span>
+
+<span class="n">bare</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">180e-6</span><span class="p">,</span> <span class="mf">200e-9</span><span class="p">]))</span>
+<span class="n">coated</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">best</span><span class="p">,</span> <span class="mf">180e-6</span><span class="p">,</span> <span class="mf">200e-9</span><span class="p">]))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">))</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">d_arc</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">jsc</span><span class="p">);</span> <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">best</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.6"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"SiNx thickness (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$J_{sc,max}$ (mA cm$^{-2}$)"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">res</span><span class="p">,</span> <span class="n">lab</span> <span class="ow">in</span> <span class="p">((</span><span class="n">bare</span><span class="p">,</span> <span class="s2">"bare Si"</span><span class="p">),</span> <span class="p">(</span><span class="n">coated</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">best</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm SiNx"</span><span class="p">)):</span>
+    <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">*</span> <span class="n">nm</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">R</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">lab</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"wavelength (nm)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"R"</span><span class="p">);</span> <span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bare: </span><span class="si">{</span><span class="n">jsc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> mA/cm2, best SiNx </span><span class="si">{</span><span class="n">best</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nm</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm: </span><span class="si">{</span><span class="n">jsc</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> mA/cm2"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+bare: 26.51 mA/cm2, best SiNx 72 nm: 36.89 mA/cm2
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/examples_05_refractiveindex_info_19_1.png" src="../_images/examples_05_refractiveindex_info_19_1.png" />
+</div>
+</div>
+</section>
+<section id="Adding-your-own">
+<h2>Adding your own<a class="headerlink" href="#Adding-your-own" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="o">=</span> <span class="n">rii</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">rii</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="s2">"main/MgF2/Li-o"</span><span class="p">))</span>   <span class="c1"># any id from search()</span>
+<span class="n">e</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"../data/refractiveindex/nk_MgF2.txt"</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">,</span> <span class="n">lo</span><span class="o">=</span><span class="mf">250e-9</span><span class="p">,</span> <span class="n">hi</span><span class="o">=</span><span class="mf">2000e-9</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Add a row to <code class="docutils literal notranslate"><span class="pre">SOURCES.md</span></code>, or re-run section 4 with the new entry in <code class="docutils literal notranslate"><span class="pre">STARTER</span></code>. For a material in a single run, <code class="docutils literal notranslate"><span class="pre">e.to_material(&quot;MgF2&quot;)</span></code> gives an optiTMM material without writing a file.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="01_stanford_style_forward.html" class="btn btn-neutral float-left" title="Stanford-style transfer-matrix calculation with optiTMM" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="02_nkfinder_style_inversion.html" class="btn btn-neutral float-right" title="NKFinder-style n,k extraction with optiTMM" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

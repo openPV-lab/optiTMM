@@ -1,0 +1,484 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API reference &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="optitmm package" href="optitmm.html" />
+    <link rel="prev" title="Glossary" href="glossary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html">optitmm package</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API reference</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/modules.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api-reference">
+<h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="optitmm.html">optitmm package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#optitmm.use_float32"><code class="docutils literal notranslate"><span class="pre">use_float32()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#optitmm.use_float64"><code class="docutils literal notranslate"><span class="pre">use_float64()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.stack">optitmm.stack module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.stack.MIN_INCOHERENT_THICKNESS"><code class="docutils literal notranslate"><span class="pre">MIN_INCOHERENT_THICKNESS</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.stack.incoherent_flags"><code class="docutils literal notranslate"><span class="pre">incoherent_flags()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.stack.Layer"><code class="docutils literal notranslate"><span class="pre">Layer</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Layer.material"><code class="docutils literal notranslate"><span class="pre">Layer.material</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Layer.thickness"><code class="docutils literal notranslate"><span class="pre">Layer.thickness</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Layer.coherent"><code class="docutils literal notranslate"><span class="pre">Layer.coherent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Layer.name"><code class="docutils literal notranslate"><span class="pre">Layer.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Layer.label"><code class="docutils literal notranslate"><span class="pre">Layer.label</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack"><code class="docutils literal notranslate"><span class="pre">Stack</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.layers"><code class="docutils literal notranslate"><span class="pre">Stack.layers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.incident"><code class="docutils literal notranslate"><span class="pre">Stack.incident</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.exit"><code class="docutils literal notranslate"><span class="pre">Stack.exit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.names"><code class="docutils literal notranslate"><span class="pre">Stack.names</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.thicknesses"><code class="docutils literal notranslate"><span class="pre">Stack.thicknesses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.incoherent"><code class="docutils literal notranslate"><span class="pre">Stack.incoherent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.incoherent_for"><code class="docutils literal notranslate"><span class="pre">Stack.incoherent_for()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.index"><code class="docutils literal notranslate"><span class="pre">Stack.index()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.with_thickness"><code class="docutils literal notranslate"><span class="pre">Stack.with_thickness()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.stack.Stack.reversed"><code class="docutils literal notranslate"><span class="pre">Stack.reversed()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.run">optitmm.run module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.run.IncoherentApproximationWarning"><code class="docutils literal notranslate"><span class="pre">IncoherentApproximationWarning</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.run.check_passive"><code class="docutils literal notranslate"><span class="pre">check_passive()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.run.wavelength_range"><code class="docutils literal notranslate"><span class="pre">wavelength_range()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.run.trapezoid_weights"><code class="docutils literal notranslate"><span class="pre">trapezoid_weights()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.run.Spectrum"><code class="docutils literal notranslate"><span class="pre">Spectrum</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Spectrum.wavelengths"><code class="docutils literal notranslate"><span class="pre">Spectrum.wavelengths</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Spectrum.values"><code class="docutils literal notranslate"><span class="pre">Spectrum.values</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Spectrum.source"><code class="docutils literal notranslate"><span class="pre">Spectrum.source</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Spectrum.from_file"><code class="docutils literal notranslate"><span class="pre">Spectrum.from_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Spectrum.at"><code class="docutils literal notranslate"><span class="pre">Spectrum.at()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.run.SweepSpec"><code class="docutils literal notranslate"><span class="pre">SweepSpec</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.SweepSpec.layer"><code class="docutils literal notranslate"><span class="pre">SweepSpec.layer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.SweepSpec.values"><code class="docutils literal notranslate"><span class="pre">SweepSpec.values</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.run.Run"><code class="docutils literal notranslate"><span class="pre">Run</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.stack"><code class="docutils literal notranslate"><span class="pre">Run.stack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.wavelengths"><code class="docutils literal notranslate"><span class="pre">Run.wavelengths</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.illumination"><code class="docutils literal notranslate"><span class="pre">Run.illumination</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.materials_dir"><code class="docutils literal notranslate"><span class="pre">Run.materials_dir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.angle_deg"><code class="docutils literal notranslate"><span class="pre">Run.angle_deg</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.polarization"><code class="docutils literal notranslate"><span class="pre">Run.polarization</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.illumination_side"><code class="docutils literal notranslate"><span class="pre">Run.illumination_side</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.subcells"><code class="docutils literal notranslate"><span class="pre">Run.subcells</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.photopic"><code class="docutils literal notranslate"><span class="pre">Run.photopic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.points_per_layer"><code class="docutils literal notranslate"><span class="pre">Run.points_per_layer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.profile_step"><code class="docutils literal notranslate"><span class="pre">Run.profile_step</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.sweep"><code class="docutils literal notranslate"><span class="pre">Run.sweep</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.illumination_spectrum"><code class="docutils literal notranslate"><span class="pre">Run.illumination_spectrum()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.photopic_spectrum"><code class="docutils literal notranslate"><span class="pre">Run.photopic_spectrum()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.arrays"><code class="docutils literal notranslate"><span class="pre">Run.arrays()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.solve"><code class="docutils literal notranslate"><span class="pre">Run.solve()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.Run.run_sweep"><code class="docutils literal notranslate"><span class="pre">Run.run_sweep()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult"><code class="docutils literal notranslate"><span class="pre">RunResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.absorptance"><code class="docutils literal notranslate"><span class="pre">RunResult.absorptance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.photon_flux"><code class="docutils literal notranslate"><span class="pre">RunResult.photon_flux</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.subcell_absorptance"><code class="docutils literal notranslate"><span class="pre">RunResult.subcell_absorptance()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.parasitic_absorptance"><code class="docutils literal notranslate"><span class="pre">RunResult.parasitic_absorptance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.has_illumination"><code class="docutils literal notranslate"><span class="pre">RunResult.has_illumination</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.jsc_layers"><code class="docutils literal notranslate"><span class="pre">RunResult.jsc_layers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.jsc_subcells"><code class="docutils literal notranslate"><span class="pre">RunResult.jsc_subcells</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.jsc_parasitic"><code class="docutils literal notranslate"><span class="pre">RunResult.jsc_parasitic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.current_mismatch"><code class="docutils literal notranslate"><span class="pre">RunResult.current_mismatch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.avt"><code class="docutils literal notranslate"><span class="pre">RunResult.avt</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.lue"><code class="docutils literal notranslate"><span class="pre">RunResult.lue</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.absorption_profile"><code class="docutils literal notranslate"><span class="pre">RunResult.absorption_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.field_intensity"><code class="docutils literal notranslate"><span class="pre">RunResult.field_intensity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.field_profile"><code class="docutils literal notranslate"><span class="pre">RunResult.field_profile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.generation"><code class="docutils literal notranslate"><span class="pre">RunResult.generation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.profile_grid"><code class="docutils literal notranslate"><span class="pre">RunResult.profile_grid()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.RunResult.generation_profile"><code class="docutils literal notranslate"><span class="pre">RunResult.generation_profile()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.run.SweepResult"><code class="docutils literal notranslate"><span class="pre">SweepResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.SweepResult.jsc_layers"><code class="docutils literal notranslate"><span class="pre">SweepResult.jsc_layers</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.run.SweepResult.jsc_subcells"><code class="docutils literal notranslate"><span class="pre">SweepResult.jsc_subcells</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.materials">optitmm.materials module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.MaterialError"><code class="docutils literal notranslate"><span class="pre">MaterialError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.Material"><code class="docutils literal notranslate"><span class="pre">Material</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.Material.nk"><code class="docutils literal notranslate"><span class="pre">Material.nk()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.Material.wavelength_range"><code class="docutils literal notranslate"><span class="pre">Material.wavelength_range</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial.name"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial.wavelengths"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial.wavelengths</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial.n"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial.n</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial.k"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial.k</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial.extrapolate"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial.extrapolate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial.source"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial.source</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial.wavelength_range"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial.wavelength_range</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial.check_range"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial.check_range()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TabulatedMaterial.nk"><code class="docutils literal notranslate"><span class="pre">TabulatedMaterial.nk()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.read_table"><code class="docutils literal notranslate"><span class="pre">read_table()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.load_nk_file"><code class="docutils literal notranslate"><span class="pre">load_nk_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.write_nk_file"><code class="docutils literal notranslate"><span class="pre">write_nk_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.ConstantMaterial"><code class="docutils literal notranslate"><span class="pre">ConstantMaterial</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.ConstantMaterial.n"><code class="docutils literal notranslate"><span class="pre">ConstantMaterial.n</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.ConstantMaterial.k"><code class="docutils literal notranslate"><span class="pre">ConstantMaterial.k</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.ConstantMaterial.name"><code class="docutils literal notranslate"><span class="pre">ConstantMaterial.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.ConstantMaterial.nk"><code class="docutils literal notranslate"><span class="pre">ConstantMaterial.nk()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.TermType"><code class="docutils literal notranslate"><span class="pre">TermType</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TermType.name"><code class="docutils literal notranslate"><span class="pre">TermType.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TermType.parameters"><code class="docutils literal notranslate"><span class="pre">TermType.parameters</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TermType.eps"><code class="docutils literal notranslate"><span class="pre">TermType.eps</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TermType.optional"><code class="docutils literal notranslate"><span class="pre">TermType.optional</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TermType.eps2"><code class="docutils literal notranslate"><span class="pre">TermType.eps2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TermType.kk_consistent"><code class="docutils literal notranslate"><span class="pre">TermType.kk_consistent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.TermType.doc"><code class="docutils literal notranslate"><span class="pre">TermType.doc</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.Term"><code class="docutils literal notranslate"><span class="pre">Term</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.Term.kind"><code class="docutils literal notranslate"><span class="pre">Term.kind</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.Term.params"><code class="docutils literal notranslate"><span class="pre">Term.params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.Term.kk_numerical"><code class="docutils literal notranslate"><span class="pre">Term.kk_numerical</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.Term.eps"><code class="docutils literal notranslate"><span class="pre">Term.eps()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.Term.eps2"><code class="docutils literal notranslate"><span class="pre">Term.eps2()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.DispersionModel"><code class="docutils literal notranslate"><span class="pre">DispersionModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.DispersionModel.terms"><code class="docutils literal notranslate"><span class="pre">DispersionModel.terms</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.DispersionModel.name"><code class="docutils literal notranslate"><span class="pre">DispersionModel.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.DispersionModel.params"><code class="docutils literal notranslate"><span class="pre">DispersionModel.params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.DispersionModel.eps"><code class="docutils literal notranslate"><span class="pre">DispersionModel.eps()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.DispersionModel.nk"><code class="docutils literal notranslate"><span class="pre">DispersionModel.nk()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.DispersionModel.from_spec"><code class="docutils literal notranslate"><span class="pre">DispersionModel.from_spec()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.MaterialLibrary"><code class="docutils literal notranslate"><span class="pre">MaterialLibrary</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.materials.MaterialLibrary.resolve"><code class="docutils literal notranslate"><span class="pre">MaterialLibrary.resolve()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.materials.material_label"><code class="docutils literal notranslate"><span class="pre">material_label()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.config">optitmm.config module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.config.ConfigError"><code class="docutils literal notranslate"><span class="pre">ConfigError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.config.parse_layer"><code class="docutils literal notranslate"><span class="pre">parse_layer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.config.parse_stack"><code class="docutils literal notranslate"><span class="pre">parse_stack()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.config.parse_wavelengths"><code class="docutils literal notranslate"><span class="pre">parse_wavelengths()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.config.parse_sweep"><code class="docutils literal notranslate"><span class="pre">parse_sweep()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.config.run_from_dict"><code class="docutils literal notranslate"><span class="pre">run_from_dict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.config.load_run"><code class="docutils literal notranslate"><span class="pre">load_run()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.io">optitmm.io module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.io.write_rta"><code class="docutils literal notranslate"><span class="pre">write_rta()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.io.write_generation_profiles"><code class="docutils literal notranslate"><span class="pre">write_generation_profiles()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.io.summary_lines"><code class="docutils literal notranslate"><span class="pre">summary_lines()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.io.write_sweep"><code class="docutils literal notranslate"><span class="pre">write_sweep()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.io.write_outputs"><code class="docutils literal notranslate"><span class="pre">write_outputs()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.core">optitmm.core module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult"><code class="docutils literal notranslate"><span class="pre">OpticalResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.R"><code class="docutils literal notranslate"><span class="pre">OpticalResult.R</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.T"><code class="docutils literal notranslate"><span class="pre">OpticalResult.T</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.A"><code class="docutils literal notranslate"><span class="pre">OpticalResult.A</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.c_f"><code class="docutils literal notranslate"><span class="pre">OpticalResult.c_f</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.c_b"><code class="docutils literal notranslate"><span class="pre">OpticalResult.c_b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.c_x"><code class="docutils literal notranslate"><span class="pre">OpticalResult.c_x</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.alpha"><code class="docutils literal notranslate"><span class="pre">OpticalResult.alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.q"><code class="docutils literal notranslate"><span class="pre">OpticalResult.q</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.d"><code class="docutils literal notranslate"><span class="pre">OpticalResult.d</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.e_f"><code class="docutils literal notranslate"><span class="pre">OpticalResult.e_f</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.e_b"><code class="docutils literal notranslate"><span class="pre">OpticalResult.e_b</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.core.OpticalResult.e_x"><code class="docutils literal notranslate"><span class="pre">OpticalResult.e_x</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.core.n_cos"><code class="docutils literal notranslate"><span class="pre">n_cos()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.core.fresnel"><code class="docutils literal notranslate"><span class="pre">fresnel()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.core.layer_absorptance"><code class="docutils literal notranslate"><span class="pre">layer_absorptance()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.core.profile"><code class="docutils literal notranslate"><span class="pre">profile()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.core.coherent_group"><code class="docutils literal notranslate"><span class="pre">coherent_group()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.core.solve_arrays"><code class="docutils literal notranslate"><span class="pre">solve_arrays()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.core.solve_arrays_jit"><code class="docutils literal notranslate"><span class="pre">solve_arrays_jit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.core.reverse_result"><code class="docutils literal notranslate"><span class="pre">reverse_result()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.inversion">optitmm.inversion module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement"><code class="docutils literal notranslate"><span class="pre">Measurement</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.kind"><code class="docutils literal notranslate"><span class="pre">Measurement.kind</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.wavelengths"><code class="docutils literal notranslate"><span class="pre">Measurement.wavelengths</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.values"><code class="docutils literal notranslate"><span class="pre">Measurement.values</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.angle_deg"><code class="docutils literal notranslate"><span class="pre">Measurement.angle_deg</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.polarization"><code class="docutils literal notranslate"><span class="pre">Measurement.polarization</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.illumination_side"><code class="docutils literal notranslate"><span class="pre">Measurement.illumination_side</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.noise"><code class="docutils literal notranslate"><span class="pre">Measurement.noise</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.name"><code class="docutils literal notranslate"><span class="pre">Measurement.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.from_file"><code class="docutils literal notranslate"><span class="pre">Measurement.from_file()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Measurement.on"><code class="docutils literal notranslate"><span class="pre">Measurement.on()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.inversion.Sample"><code class="docutils literal notranslate"><span class="pre">Sample</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Sample.name"><code class="docutils literal notranslate"><span class="pre">Sample.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Sample.stack"><code class="docutils literal notranslate"><span class="pre">Sample.stack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Sample.measurements"><code class="docutils literal notranslate"><span class="pre">Sample.measurements</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Sample.thickness_bounds"><code class="docutils literal notranslate"><span class="pre">Sample.thickness_bounds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Sample.thickness_spread"><code class="docutils literal notranslate"><span class="pre">Sample.thickness_spread</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.inversion.Param"><code class="docutils literal notranslate"><span class="pre">Param</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Param.value"><code class="docutils literal notranslate"><span class="pre">Param.value</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Param.bounds"><code class="docutils literal notranslate"><span class="pre">Param.bounds</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.Param.free"><code class="docutils literal notranslate"><span class="pre">Param.free</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.inversion.FitStage"><code class="docutils literal notranslate"><span class="pre">FitStage</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.FitStage.params"><code class="docutils literal notranslate"><span class="pre">FitStage.params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.FitStage.std"><code class="docutils literal notranslate"><span class="pre">FitStage.std</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.FitStage.chi2"><code class="docutils literal notranslate"><span class="pre">FitStage.chi2</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.FitStage.n_points"><code class="docutils literal notranslate"><span class="pre">FitStage.n_points</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.FitStage.success"><code class="docutils literal notranslate"><span class="pre">FitStage.success</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult"><code class="docutils literal notranslate"><span class="pre">InversionResult</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.wavelengths"><code class="docutils literal notranslate"><span class="pre">InversionResult.wavelengths</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.nk_model"><code class="docutils literal notranslate"><span class="pre">InversionResult.nk_model</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.nk"><code class="docutils literal notranslate"><span class="pre">InversionResult.nk</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.thicknesses"><code class="docutils literal notranslate"><span class="pre">InversionResult.thicknesses</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.stages"><code class="docutils literal notranslate"><span class="pre">InversionResult.stages</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.fitted"><code class="docutils literal notranslate"><span class="pre">InversionResult.fitted</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.measured"><code class="docutils literal notranslate"><span class="pre">InversionResult.measured</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.model"><code class="docutils literal notranslate"><span class="pre">InversionResult.model</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.write_nk"><code class="docutils literal notranslate"><span class="pre">InversionResult.write_nk()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionResult.summary"><code class="docutils literal notranslate"><span class="pre">InversionResult.summary()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem"><code class="docutils literal notranslate"><span class="pre">InversionProblem</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.params"><code class="docutils literal notranslate"><span class="pre">InversionProblem.params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.model_params"><code class="docutils literal notranslate"><span class="pre">InversionProblem.model_params()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.nk"><code class="docutils literal notranslate"><span class="pre">InversionProblem.nk()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.predict"><code class="docutils literal notranslate"><span class="pre">InversionProblem.predict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.residuals"><code class="docutils literal notranslate"><span class="pre">InversionProblem.residuals()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.log_likelihood"><code class="docutils literal notranslate"><span class="pre">InversionProblem.log_likelihood()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.current"><code class="docutils literal notranslate"><span class="pre">InversionProblem.current()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.thickness_search"><code class="docutils literal notranslate"><span class="pre">InversionProblem.thickness_search()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.fit_model"><code class="docutils literal notranslate"><span class="pre">InversionProblem.fit_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.refine_kk"><code class="docutils literal notranslate"><span class="pre">InversionProblem.refine_kk()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.result"><code class="docutils literal notranslate"><span class="pre">InversionProblem.result()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.measurement_names"><code class="docutils literal notranslate"><span class="pre">InversionProblem.measurement_names</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.inversion.InversionProblem.run"><code class="docutils literal notranslate"><span class="pre">InversionProblem.run()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.kk">optitmm.kk module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.kk.kk_matrix"><code class="docutils literal notranslate"><span class="pre">kk_matrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.kk.model_kk_matrix"><code class="docutils literal notranslate"><span class="pre">model_kk_matrix()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.refractiveindex">optitmm.refractiveindex module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.default_cache_dir"><code class="docutils literal notranslate"><span class="pre">default_cache_dir()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.CatalogEntry"><code class="docutils literal notranslate"><span class="pre">CatalogEntry</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.CatalogEntry.shelf"><code class="docutils literal notranslate"><span class="pre">CatalogEntry.shelf</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.CatalogEntry.book"><code class="docutils literal notranslate"><span class="pre">CatalogEntry.book</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.CatalogEntry.page"><code class="docutils literal notranslate"><span class="pre">CatalogEntry.page</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.CatalogEntry.book_name"><code class="docutils literal notranslate"><span class="pre">CatalogEntry.book_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.CatalogEntry.name"><code class="docutils literal notranslate"><span class="pre">CatalogEntry.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.CatalogEntry.data"><code class="docutils literal notranslate"><span class="pre">CatalogEntry.data</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.CatalogEntry.id"><code class="docutils literal notranslate"><span class="pre">CatalogEntry.id</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.CatalogEntry.web_url"><code class="docutils literal notranslate"><span class="pre">CatalogEntry.web_url</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.parse_catalog"><code class="docutils literal notranslate"><span class="pre">parse_catalog()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.load_catalog"><code class="docutils literal notranslate"><span class="pre">load_catalog()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.search"><code class="docutils literal notranslate"><span class="pre">search()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.find"><code class="docutils literal notranslate"><span class="pre">find()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.formula_n"><code class="docutils literal notranslate"><span class="pre">formula_n()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry"><code class="docutils literal notranslate"><span class="pre">Entry</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.path"><code class="docutils literal notranslate"><span class="pre">Entry.path</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.parts"><code class="docutils literal notranslate"><span class="pre">Entry.parts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.references"><code class="docutils literal notranslate"><span class="pre">Entry.references</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.comments"><code class="docutils literal notranslate"><span class="pre">Entry.comments</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.conditions"><code class="docutils literal notranslate"><span class="pre">Entry.conditions</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.catalog"><code class="docutils literal notranslate"><span class="pre">Entry.catalog</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.has_k"><code class="docutils literal notranslate"><span class="pre">Entry.has_k</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.is_formula"><code class="docutils literal notranslate"><span class="pre">Entry.is_formula</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.wavelength_range"><code class="docutils literal notranslate"><span class="pre">Entry.wavelength_range</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.native_wavelengths"><code class="docutils literal notranslate"><span class="pre">Entry.native_wavelengths()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.nk"><code class="docutils literal notranslate"><span class="pre">Entry.nk()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.grid"><code class="docutils literal notranslate"><span class="pre">Entry.grid()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.to_material"><code class="docutils literal notranslate"><span class="pre">Entry.to_material()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.save"><code class="docutils literal notranslate"><span class="pre">Entry.save()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.Entry.citation"><code class="docutils literal notranslate"><span class="pre">Entry.citation()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.parse_entry"><code class="docutils literal notranslate"><span class="pre">parse_entry()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.refractiveindex.fetch"><code class="docutils literal notranslate"><span class="pre">fetch()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.plotting">optitmm.plotting module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.plotting.plot_result"><code class="docutils literal notranslate"><span class="pre">plot_result()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.constants">optitmm.constants module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optitmm.html#module-optitmm.cli">optitmm.cli module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="optitmm.html#optitmm.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="glossary.html" class="btn btn-neutral float-left" title="Glossary" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="optitmm.html" class="btn btn-neutral float-right" title="optitmm package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

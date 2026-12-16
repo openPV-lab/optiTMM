@@ -1,0 +1,904 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>optitmm.refractiveindex &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../optitmm.html">optitmm</a></li>
+      <li class="breadcrumb-item active">optitmm.refractiveindex</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for optitmm.refractiveindex</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Fetch n,k from the refractiveindex.info database and save them as SIMsalabim nk files.</span>
+
+<span class="sd">The database (https://refractiveindex.info, Mikhail Polyanskiy) is public domain</span>
+<span class="sd">(CC0 1.0). Its YAML files are read from the GitHub repository</span>
+<span class="sd">``polyanskiy/refractiveindex.info-database``. An entry holds tabulated data</span>
+<span class="sd">(``tabulated nk``, ``tabulated n``, ``tabulated k``) and/or one of nine</span>
+<span class="sd">dispersion formulas, all with wavelengths in µm; this module converts to SI.</span>
+
+<span class="sd">Entries can be searched in the catalog (:func:`load_catalog`, :func:`search`,</span>
+<span class="sd">:func:`find`), fetched by catalog entry, by ``shelf/book/page`` id or by YAML</span>
+<span class="sd">data path (:func:`fetch`), and turned into a tabulated material</span>
+<span class="sd">(:meth:`Entry.to_material`) or a SIMsalabim nk file (:meth:`Entry.save`).</span>
+
+<span class="sd">Downloads are cached (default ``~/.cache/optitmm/refractiveindex``) so a</span>
+<span class="sd">notebook can be re-run offline.</span>
+
+<span class="sd">Notes</span>
+<span class="sd">-----</span>
+<span class="sd">Typical use (needs network access on the first run)::</span>
+
+<span class="sd">    from optitmm import refractiveindex as rii</span>
+<span class="sd">    catalog = rii.load_catalog()</span>
+<span class="sd">    entry = rii.fetch(rii.find(catalog, "main/Si/Schinke"))</span>
+<span class="sd">    entry.save("data/refractiveindex/nk_Si_Schinke.txt", step=1e-9)</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">html</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.error</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.parse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaterialError</span><span class="p">,</span> <span class="n">TabulatedMaterial</span><span class="p">,</span> <span class="n">write_nk_file</span>
+
+<span class="n">BASE_URL</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database"</span>
+<span class="n">CATALOG</span> <span class="o">=</span> <span class="s2">"catalog-nk.yml"</span>
+<span class="n">WEB_URL</span> <span class="o">=</span> <span class="s2">"https://refractiveindex.info/?shelf=</span><span class="si">{shelf}</span><span class="s2">&amp;book=</span><span class="si">{book}</span><span class="s2">&amp;page=</span><span class="si">{page}</span><span class="s2">"</span>
+<span class="n">UM</span> <span class="o">=</span> <span class="mf">1e-6</span>
+
+
+<div class="viewcode-block" id="default_cache_dir">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.default_cache_dir">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">default_cache_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Default directory for downloaded database files.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    path : pathlib.Path</span>
+<span class="sd">        ``$OPTITMM_CACHE/refractiveindex`` if the ``OPTITMM_CACHE`` environment</span>
+<span class="sd">        variable is set, else ``~/.cache/optitmm/refractiveindex``.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"OPTITMM_CACHE"</span><span class="p">,</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".cache"</span> <span class="o">/</span> <span class="s2">"optitmm"</span><span class="p">))</span> <span class="o">/</span> <span class="s2">"refractiveindex"</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_download</span><span class="p">(</span><span class="n">relpath</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">refresh</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return a database file as text, from the cache or downloaded (and then cached).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    relpath : str</span>
+<span class="sd">        Path of the file below ``database/`` in the GitHub repository, e.g.</span>
+<span class="sd">        ``"catalog-nk.yml"`` or ``"data/main/Si/nk/Schinke.yml"``; also its path</span>
+<span class="sd">        inside the cache directory.</span>
+<span class="sd">    cache_dir : str, os.PathLike or None</span>
+<span class="sd">        Cache directory; None uses :func:`default_cache_dir`.</span>
+<span class="sd">    refresh : bool</span>
+<span class="sd">        Download again even if the file is already cached.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    text : str</span>
+<span class="sd">        The file contents (UTF-8).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If the download fails (URL error or timeout after 60 s).</span>
+<span class="sd">    """</span>
+    <span class="n">cache</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">cache_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">default_cache_dir</span><span class="p">()</span>
+    <span class="n">local</span> <span class="o">=</span> <span class="n">cache</span> <span class="o">/</span> <span class="n">relpath</span>
+    <span class="k">if</span> <span class="n">local</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">refresh</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">local</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE_URL</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="n">relpath</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">urllib</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">URLError</span><span class="p">,</span> <span class="ne">TimeoutError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Could not download </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="n">local</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">local</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">text</span>
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># Catalog</span>
+<span class="c1"># ----------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="CatalogEntry">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.CatalogEntry">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CatalogEntry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One page of the database: a data set for one material from one source.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shelf : str</span>
+<span class="sd">        Shelf id, e.g. ``"main"``.</span>
+<span class="sd">    book : str</span>
+<span class="sd">        Book id (usually the material), e.g. ``"Si"``.</span>
+<span class="sd">    page : str</span>
+<span class="sd">        Page id (usually the source), e.g. ``"Schinke"``.</span>
+<span class="sd">    book_name : str</span>
+<span class="sd">        Book name as plain text.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Page description as plain text, e.g.</span>
+<span class="sd">        ``"Johnson and Christy 1972: n,k 0.188–1.94 µm"``.</span>
+<span class="sd">    data : str</span>
+<span class="sd">        Path of the YAML file below ``database/data``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">shelf</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">book</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">page</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">book_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># page description, e.g. "Johnson and Christy 1972: n,k 0.188–1.94 µm"</span>
+    <span class="n">data</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># path of the YAML file below database/data</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Entry id ``shelf/book/page``, e.g. ``main/Si/Schinke``."""</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shelf</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">book</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">page</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">web_url</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""URL of the entry's page on the refractiveindex.info website."""</span>
+        <span class="k">return</span> <span class="n">WEB_URL</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">shelf</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">shelf</span><span class="p">,</span> <span class="n">book</span><span class="o">=</span><span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">book</span><span class="p">),</span> <span class="n">page</span><span class="o">=</span><span class="n">urllib</span><span class="o">.</span><span class="n">parse</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">page</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">:</span><span class="s2">40s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="parse_catalog">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.parse_catalog">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_catalog</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">CatalogEntry</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Flatten ``catalog-nk.yml`` (shelves &gt; books &gt; pages) into a list of entries.</span>
+
+<span class="sd">    Shelves, books and pages without the expected keys (e.g. dividers) and pages</span>
+<span class="sd">    without a data file are skipped.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    text : str</span>
+<span class="sd">        YAML text of the catalog.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    entries : list of CatalogEntry</span>
+<span class="sd">        One entry per page, in catalog order.</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">shelf</span> <span class="ow">in</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]:</span>
+        <span class="k">if</span> <span class="s2">"SHELF"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">shelf</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">for</span> <span class="n">book</span> <span class="ow">in</span> <span class="n">shelf</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]:</span>
+            <span class="k">if</span> <span class="s2">"BOOK"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">book</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">for</span> <span class="n">page</span> <span class="ow">in</span> <span class="n">book</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]:</span>
+                <span class="k">if</span> <span class="s2">"PAGE"</span> <span class="ow">in</span> <span class="n">page</span> <span class="ow">and</span> <span class="s2">"data"</span> <span class="ow">in</span> <span class="n">page</span><span class="p">:</span>
+                    <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">CatalogEntry</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">shelf</span><span class="p">[</span><span class="s2">"SHELF"</span><span class="p">]),</span> <span class="nb">str</span><span class="p">(</span><span class="n">book</span><span class="p">[</span><span class="s2">"BOOK"</span><span class="p">]),</span> <span class="nb">str</span><span class="p">(</span><span class="n">page</span><span class="p">[</span><span class="s2">"PAGE"</span><span class="p">]),</span>
+                                            <span class="n">_clean</span><span class="p">(</span><span class="n">book</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">book</span><span class="p">[</span><span class="s2">"BOOK"</span><span class="p">])),</span> <span class="n">_clean</span><span class="p">(</span><span class="n">page</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+                                            <span class="nb">str</span><span class="p">(</span><span class="n">page</span><span class="p">[</span><span class="s2">"data"</span><span class="p">])))</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="load_catalog">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.load_catalog">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_catalog</span><span class="p">(</span><span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">refresh</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">CatalogEntry</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""All pages of the n,k catalog (downloaded once, then cached).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cache_dir : str or os.PathLike, optional</span>
+<span class="sd">        Cache directory. Default is :func:`default_cache_dir`.</span>
+<span class="sd">    refresh : bool, optional</span>
+<span class="sd">        Download the catalog again even if it is cached. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    entries : list of CatalogEntry</span>
+<span class="sd">        Every page of ``catalog-nk.yml``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If the catalog is not cached and cannot be downloaded.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">parse_catalog</span><span class="p">(</span><span class="n">_download</span><span class="p">(</span><span class="n">CATALOG</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">,</span> <span class="n">refresh</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="search">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.search">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="n">catalog</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">CatalogEntry</span><span class="p">],</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">book</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+           <span class="n">shelf</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">CatalogEntry</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Entries whose book, page or description contain ``text`` (case-insensitive).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    catalog : sequence of CatalogEntry</span>
+<span class="sd">        Entries to search, e.g. from :func:`load_catalog`.</span>
+<span class="sd">    text : str, optional</span>
+<span class="sd">        Substring looked for in the book id, book name, page id and page</span>
+<span class="sd">        description (case-insensitive). Default ``""`` matches every entry.</span>
+<span class="sd">    book : str, optional</span>
+<span class="sd">        Keep only this book; matches exactly (case-insensitive) when given.</span>
+<span class="sd">    shelf : str, optional</span>
+<span class="sd">        Keep only this shelf; matches exactly (case-insensitive) when given.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    entries : list of CatalogEntry</span>
+<span class="sd">        Matching entries, in catalog order.</span>
+<span class="sd">    """</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">catalog</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">book</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">e</span><span class="o">.</span><span class="n">book</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="n">book</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">shelf</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">e</span><span class="o">.</span><span class="n">shelf</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="n">shelf</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">t</span> <span class="ow">and</span> <span class="n">t</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">e</span><span class="o">.</span><span class="n">book</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">book_name</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">page</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">name</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+            <span class="k">continue</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="find">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.find">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="n">catalog</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">CatalogEntry</span><span class="p">],</span> <span class="n">entry_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CatalogEntry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The entry with id ``shelf/book/page``, e.g. ``main/Si/Schinke``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    catalog : sequence of CatalogEntry</span>
+<span class="sd">        Entries to look in, e.g. from :func:`load_catalog`.</span>
+<span class="sd">    entry_id : str</span>
+<span class="sd">        Entry id ``shelf/book/page`` (case-sensitive).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    entry : CatalogEntry</span>
+<span class="sd">        The first entry with that id.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If no entry has that id.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">catalog</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="n">entry_id</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">e</span>
+    <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No entry </span><span class="si">{</span><span class="n">entry_id</span><span class="si">!r}</span><span class="s2"> in the refractiveindex.info catalog"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># Dispersion formulas (wavelength in µm), as defined by refractiveindex.info</span>
+<span class="c1"># ----------------------------------------------------------------------------</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Coefficients ``c`` as a float array, zero-padded to at least ``n`` elements."""</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">c</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">c</span><span class="o">.</span><span class="n">size</span><span class="p">))])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pairs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">start</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Coefficient pairs ``(C[i], C[i+1])`` for ``i = start, start+2, ...``.</span>
+
+<span class="sd">    Pairs whose first element is zero are skipped.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="formula_n">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.formula_n">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">formula_n</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">lam_um</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Refractive index n(λ) for refractiveindex.info formula ``kind`` (1-9).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    kind : int</span>
+<span class="sd">        Formula number as defined by refractiveindex.info: 1 Sellmeier,</span>
+<span class="sd">        2 Sellmeier-2, 3 polynomial, 4 RefractiveIndex.INFO, 5 Cauchy, 6 gases,</span>
+<span class="sd">        7 Herzberger, 8 retro, 9 exotic.</span>
+<span class="sd">    c : array_like</span>
+<span class="sd">        Formula coefficients C1, C2, ...; missing trailing coefficients are</span>
+<span class="sd">        taken as zero.</span>
+<span class="sd">    lam_um : array_like</span>
+<span class="sd">        Wavelengths in µm (not SI).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    n : numpy.ndarray</span>
+<span class="sd">        Real refractive index at ``lam_um``, same shape.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If ``kind`` is not 1-9.</span>
+<span class="sd">    """</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lam_um</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">l2</span> <span class="o">=</span> <span class="n">lam</span><span class="o">**</span><span class="mi">2</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># Sellmeier: n^2 - 1 = C1 + sum C_i l^2 / (l^2 - C_{i+1}^2)</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">l2</span> <span class="o">/</span> <span class="p">(</span><span class="n">l2</span> <span class="o">-</span> <span class="n">b</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">_pairs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>  <span class="c1"># Sellmeier-2: n^2 - 1 = C1 + sum C_i l^2 / (l^2 - C_{i+1})</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">l2</span> <span class="o">/</span> <span class="p">(</span><span class="n">l2</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">_pairs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>  <span class="c1"># polynomial: n^2 = C1 + sum C_i l^C_{i+1}</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">lam</span><span class="o">**</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">_pairs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>  <span class="c1"># RefractiveIndex.INFO</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">17</span><span class="p">)</span>
+        <span class="n">eps</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">lam</span> <span class="o">**</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">l2</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span> <span class="o">**</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">3</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">eps</span> <span class="o">=</span> <span class="n">eps</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">lam</span><span class="o">**</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">_pairs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>  <span class="c1"># Cauchy: n = C1 + sum C_i l^C_{i+1}</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">lam</span><span class="o">**</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">_pairs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">6</span><span class="p">:</span>  <span class="c1"># gases: n - 1 = C1 + sum C_i / (C_{i+1} - l^-2)</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">lam</span><span class="o">**-</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">_pairs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">7</span><span class="p">:</span>  <span class="c1"># Herzberger</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+        <span class="n">L</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">l2</span> <span class="o">-</span> <span class="mf">0.028</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">L</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">L</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="n">l2</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">*</span> <span class="n">l2</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">*</span> <span class="n">l2</span><span class="o">**</span><span class="mi">3</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">8</span><span class="p">:</span>  <span class="c1"># retro: (n^2 - 1)/(n^2 + 2) = C1 + C2 l^2/(l^2 - C3) + C4 l^2</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">l2</span> <span class="o">/</span> <span class="p">(</span><span class="n">l2</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="n">l2</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="mi">9</span><span class="p">:</span>  <span class="c1"># exotic</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">_coeffs</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">l2</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">lam</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span> <span class="o">/</span> <span class="p">((</span><span class="n">lam</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">c</span><span class="p">[</span><span class="mi">5</span><span class="p">]))</span>
+    <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown refractiveindex.info formula </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># Entries</span>
+<span class="c1"># ----------------------------------------------------------------------------</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_clean</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert HTML references/comments to plain text.</span>
+
+<span class="sd">    Links are kept as ``text (url)``, ``&lt;br&gt;`` becomes a newline, other tags are</span>
+<span class="sd">    removed and HTML entities are unescaped.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    text : Any</span>
+<span class="sd">        HTML text (converted with ``str``); a falsy value gives ``""``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    plain : str</span>
+<span class="sd">        Plain text, stripped of surrounding whitespace.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">""</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">'&lt;a\s+href="([^"]+)"[^&gt;]*&gt;(.*?)&lt;/a&gt;'</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\2 (\1)"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">S</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;br\s*/?&gt;"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;[^&gt;]+&gt;"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">html</span><span class="o">.</span><span class="n">unescape</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Part</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One DATA block, giving n, k or both on [lo, hi] (m).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    gives : str</span>
+<span class="sd">        ``"nk"``, ``"n"`` or ``"k"``; formula blocks give ``"n"``.</span>
+<span class="sd">    lo, hi : float</span>
+<span class="sd">        Wavelength range of the block in m.</span>
+<span class="sd">    wavelengths : numpy.ndarray, optional</span>
+<span class="sd">        Tabulated wavelengths in m, ascending; None for a formula.</span>
+<span class="sd">    values : numpy.ndarray, optional</span>
+<span class="sd">        Tabulated values, shape ``(N, 1)`` (n or k) or ``(N, 2)`` (n and k).</span>
+<span class="sd">    formula : int, optional</span>
+<span class="sd">        refractiveindex.info formula number (see :func:`formula_n`).</span>
+<span class="sd">    coefficients : numpy.ndarray, optional</span>
+<span class="sd">        Formula coefficients.</span>
+<span class="sd">    """</span>
+
+    <span class="n">gives</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># "nk", "n" or "k"</span>
+    <span class="n">lo</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">hi</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">wavelengths</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># m, tabulated</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># (N, 1 or 2)</span>
+    <span class="n">formula</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">coefficients</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wl</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Evaluate the block at ``wl`` (m).</span>
+
+<span class="sd">        Tabulated values are interpolated linearly; a formula gives n.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wl : array_like</span>
+<span class="sd">            Wavelengths in m, shape ``(W,)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        values : numpy.ndarray</span>
+<span class="sd">            Shape ``(W, 1)`` for a formula or one tabulated column, ``(W, 2)``</span>
+<span class="sd">            (n, k) for ``tabulated nk``.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">formula</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">formula_n</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">formula</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span> <span class="o">/</span> <span class="n">UM</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">T</span><span class="p">])</span>
+
+
+<div class="viewcode-block" id="Entry">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.Entry">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Entry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A parsed database entry: n(λ) and k(λ) on a wavelength range (SI units).</span>
+
+<span class="sd">    Usually made by :func:`fetch` or :func:`parse_entry`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    path : str</span>
+<span class="sd">        Data path of the YAML file below ``database/data``, e.g.</span>
+<span class="sd">        ``main/Si/nk/Schinke.yml``.</span>
+<span class="sd">    parts : list of _Part</span>
+<span class="sd">        The DATA blocks.</span>
+<span class="sd">    references : str, optional</span>
+<span class="sd">        Reference(s) as plain text. Default ``""``.</span>
+<span class="sd">    comments : str, optional</span>
+<span class="sd">        Comments as plain text. Default ``""``.</span>
+<span class="sd">    conditions : dict, optional</span>
+<span class="sd">        Measurement conditions given by the entry (e.g. temperature).</span>
+<span class="sd">    catalog : CatalogEntry, optional</span>
+<span class="sd">        The catalog page the entry was fetched from, if any.</span>
+<span class="sd">    """</span>
+
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">_Part</span><span class="p">]</span>
+    <span class="n">references</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">comments</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">conditions</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">catalog</span><span class="p">:</span> <span class="n">CatalogEntry</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_k</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""True if any DATA block gives k; otherwise k is taken as zero."""</span>
+        <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">gives</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"nk"</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_formula</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""True if any DATA block is a dispersion formula."""</span>
+        <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">formula</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_n_part</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""First DATA block that gives n; raises ``MaterialError`` if there is none."""</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">gives</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"nk"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">p</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2"> has no refractive-index data"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_k_part</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""First DATA block that gives k, or None."""</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">gives</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"nk"</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">p</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wavelength_range</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""``(min, max)`` wavelengths in m where both n and k (if any) are defined."""</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_n_part</span><span class="p">()]</span> <span class="o">+</span> <span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">_k_part</span><span class="p">()]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_k_part</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[])</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">lo</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">hi</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Entry.native_wavelengths">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.Entry.native_wavelengths">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">native_wavelengths</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Tabulated wavelengths inside :attr:`wavelength_range`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        wavelengths : numpy.ndarray or None</span>
+<span class="sd">            Sorted, unique tabulated wavelengths in m of all DATA blocks that lie</span>
+<span class="sd">            inside the range, or None for formula-only entries.</span>
+<span class="sd">        """</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_range</span>
+        <span class="n">grids</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">wavelengths</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">wavelengths</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">grids</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">grids</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">wl</span><span class="p">[(</span><span class="n">wl</span> <span class="o">&gt;=</span> <span class="n">lo</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">wl</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">)]</span></div>
+
+
+<div class="viewcode-block" id="Entry.nk">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.Entry.nk">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Complex n + ik at ``wavelengths`` (m).</span>
+
+<span class="sd">        Tabulated data are interpolated linearly. k = 0 where the entry gives n</span>
+<span class="sd">        only.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Wavelengths in m (a scalar is treated as one wavelength).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        nk : numpy.ndarray</span>
+<span class="sd">            Complex refractive index n + ik, shape ``(W,)``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If a wavelength is outside :attr:`wavelength_range`.</span>
+<span class="sd">        """</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_range</span>
+        <span class="k">if</span> <span class="n">wl</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">lo</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="ow">or</span> <span class="n">wl</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">hi</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2"> covers </span><span class="si">{</span><span class="n">lo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">hi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> nm, "</span>
+                                <span class="sa">f</span><span class="s2">"requested </span><span class="si">{</span><span class="n">wl</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">wl</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> nm"</span><span class="p">)</span>
+        <span class="n">n_part</span><span class="p">,</span> <span class="n">k_part</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n_part</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_k_part</span><span class="p">()</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">n_part</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">wl</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">k_part</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">k_part</span> <span class="ow">is</span> <span class="n">n_part</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">k_part</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">wl</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">k_part</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">wl</span><span class="p">)[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">k</span></div>
+
+
+<div class="viewcode-block" id="Entry.grid">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.Entry.grid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">grid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">lo</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+             <span class="n">hi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Output wavelengths (m): explicit, a uniform ``step`` grid or native points.</span>
+
+<span class="sd">        ``lo``/``hi`` clip to a window; the result always stays inside the data range.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like, optional</span>
+<span class="sd">            Explicit wavelengths in m, returned as given (not clipped).</span>
+<span class="sd">        step : float, optional</span>
+<span class="sd">            Spacing in m of a uniform grid from ``lo`` to ``hi``, starting at the</span>
+<span class="sd">            first multiple of ``step`` at or above ``lo``. Default: the native</span>
+<span class="sd">            (tabulated) wavelengths, or a 1 nm grid for formula-only entries.</span>
+<span class="sd">        lo, hi : float, optional</span>
+<span class="sd">            Window limits in m, clipped to :attr:`wavelength_range`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        wavelengths : numpy.ndarray</span>
+<span class="sd">            Wavelengths in m.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If the window holds no data (``lo &gt;= hi`` after clipping).</span>
+<span class="sd">        """</span>
+        <span class="n">rlo</span><span class="p">,</span> <span class="n">rhi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_range</span>
+        <span class="n">lo</span> <span class="o">=</span> <span class="n">rlo</span> <span class="k">if</span> <span class="n">lo</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">rlo</span><span class="p">)</span>
+        <span class="n">hi</span> <span class="o">=</span> <span class="n">rhi</span> <span class="k">if</span> <span class="n">hi</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">min</span><span class="p">(</span><span class="n">hi</span><span class="p">,</span> <span class="n">rhi</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">lo</span> <span class="o">&gt;=</span> <span class="n">hi</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">: no data between the requested limits"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">wavelengths</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">native</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">native_wavelengths</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">native</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">native</span><span class="p">[(</span><span class="n">native</span> <span class="o">&gt;=</span> <span class="n">lo</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">native</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">)]</span>
+            <span class="n">step</span> <span class="o">=</span> <span class="mf">1e-9</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">lo</span> <span class="o">/</span> <span class="n">step</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="o">*</span> <span class="n">step</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">hi</span> <span class="o">+</span> <span class="n">step</span> <span class="o">*</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Entry.to_material">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.Entry.to_material">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_material</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">grid_kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TabulatedMaterial</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""An optiTMM tabulated material, tabulated on :meth:`grid`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str, optional</span>
+<span class="sd">            Material name. Default: the catalog id with ``/`` replaced by ``_``</span>
+<span class="sd">            (e.g. ``main_Si_Schinke``), else the stem of the data path.</span>
+<span class="sd">        **grid_kwargs</span>
+<span class="sd">            Passed to :meth:`grid` (``wavelengths``, ``step``, ``lo``, ``hi``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        material : ~optitmm.materials.TabulatedMaterial</span>
+<span class="sd">            Without extrapolation; its source is</span>
+<span class="sd">            ``refractiveindex.info:&lt;data path&gt;``.</span>
+<span class="sd">        """</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="o">**</span><span class="n">grid_kwargs</span><span class="p">)</span>
+        <span class="n">nk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">name</span> <span class="ow">or</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">catalog</span> <span class="k">else</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">TabulatedMaterial</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">nk</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">nk</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"refractiveindex.info:</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Entry.save">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.Entry.save">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="o">**</span><span class="n">grid_kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Write ``lambda n k`` (m) in SIMsalabim format on :meth:`grid`.</span>
+
+<span class="sd">        Parent directories are created as needed.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : str or os.PathLike</span>
+<span class="sd">            Output nk file, e.g. ``nk_&lt;name&gt;.txt``.</span>
+<span class="sd">        **grid_kwargs</span>
+<span class="sd">            Passed to :meth:`grid` (``wavelengths``, ``step``, ``lo``, ``hi``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        path : pathlib.Path</span>
+<span class="sd">            The path written.</span>
+<span class="sd">        """</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="o">**</span><span class="n">grid_kwargs</span><span class="p">)</span>
+        <span class="n">write_nk_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">path</span></div>
+
+
+<div class="viewcode-block" id="Entry.citation">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.Entry.citation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">citation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Reference(s) as plain text.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        references : str</span>
+<span class="sd">            The entry's references (``""`` if none).</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">references</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="parse_entry">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.parse_entry">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_entry</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">catalog</span><span class="p">:</span> <span class="n">CatalogEntry</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Entry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parse the YAML text of a database entry.</span>
+
+<span class="sd">    Tabulated wavelengths are sorted and converted from µm to m.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    text : str</span>
+<span class="sd">        YAML text of the entry.</span>
+<span class="sd">    path : str, optional</span>
+<span class="sd">        Data path of the entry, used in error messages and stored on the</span>
+<span class="sd">        result. Default ``""``.</span>
+<span class="sd">    catalog : CatalogEntry, optional</span>
+<span class="sd">        Catalog page the entry belongs to, stored on the result.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    entry : Entry</span>
+<span class="sd">        The parsed entry, with references and comments as plain text.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If a DATA block has an unknown type or there are no DATA blocks.</span>
+<span class="sd">    """</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DATA"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]:</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">kind</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"tabulated"</span><span class="p">):</span>
+            <span class="n">gives</span> <span class="o">=</span> <span class="n">kind</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">gives</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"nk"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">,</span> <span class="s2">"k"</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: unknown data type </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ln</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span> <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="s2">"data"</span><span class="p">])</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+                             <span class="k">if</span> <span class="n">ln</span><span class="o">.</span><span class="n">strip</span><span class="p">()])</span>
+            <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">rows</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+            <span class="n">wl</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="n">order</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">UM</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_Part</span><span class="p">(</span><span class="n">gives</span><span class="p">,</span> <span class="n">wl</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">wl</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">wl</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="n">order</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]))</span>
+        <span class="k">elif</span> <span class="n">kind</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"formula"</span><span class="p">):</span>
+            <span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">kind</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">*</span> <span class="n">UM</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="s2">"wavelength_range"</span><span class="p">])</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+            <span class="n">coeffs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="s2">"coefficients"</span><span class="p">])</span><span class="o">.</span><span class="n">split</span><span class="p">()])</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_Part</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">,</span> <span class="n">formula</span><span class="o">=</span><span class="n">number</span><span class="p">,</span> <span class="n">coefficients</span><span class="o">=</span><span class="n">coeffs</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: unknown data type </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: no DATA blocks"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Entry</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">parts</span><span class="p">,</span> <span class="n">_clean</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"REFERENCES"</span><span class="p">)),</span> <span class="n">_clean</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"COMMENTS"</span><span class="p">)),</span>
+                 <span class="nb">dict</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"CONDITIONS"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}),</span> <span class="n">catalog</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fetch">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.refractiveindex.fetch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">CatalogEntry</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cache_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">refresh</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Entry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Download (or read from the cache) and parse an entry.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    entry : CatalogEntry or str</span>
+<span class="sd">        A :class:`CatalogEntry`, an id ``shelf/book/page`` such as</span>
+<span class="sd">        ``main/Si/Schinke`` (looked up in the catalog, see :func:`load_catalog`),</span>
+<span class="sd">        or a data path ending in ``.yml`` such as ``main/Si/nk/Schinke.yml``.</span>
+<span class="sd">    cache_dir : str or os.PathLike, optional</span>
+<span class="sd">        Cache directory. Default is :func:`default_cache_dir`.</span>
+<span class="sd">    refresh : bool, optional</span>
+<span class="sd">        Download again (catalog and entry) even if cached. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    entry : Entry</span>
+<span class="sd">        The parsed entry; ``catalog`` is set unless a data path was given.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If the id is not in the catalog, a download fails or the entry cannot</span>
+<span class="sd">        be parsed.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">entry</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".yml"</span><span class="p">):</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="n">find</span><span class="p">(</span><span class="n">load_catalog</span><span class="p">(</span><span class="n">cache_dir</span><span class="p">,</span> <span class="n">refresh</span><span class="p">),</span> <span class="n">entry</span><span class="p">)</span>
+    <span class="n">cat</span> <span class="o">=</span> <span class="n">entry</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">CatalogEntry</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">rel</span> <span class="o">=</span> <span class="n">cat</span><span class="o">.</span><span class="n">data</span> <span class="k">if</span> <span class="n">cat</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">parse_entry</span><span class="p">(</span><span class="n">_download</span><span class="p">(</span><span class="sa">f</span><span class="s2">"data/</span><span class="si">{</span><span class="n">rel</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">cache_dir</span><span class="p">,</span> <span class="n">refresh</span><span class="p">),</span> <span class="n">rel</span><span class="p">,</span> <span class="n">cat</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

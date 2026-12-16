@@ -1,0 +1,1143 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>optitmm.inversion &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../optitmm.html">optitmm</a></li>
+      <li class="breadcrumb-item active">optitmm.inversion</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for optitmm.inversion</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Inversion: recover n, k (and optionally thicknesses) from measured R/T spectra.</span>
+
+<span class="sd">The inversion runs in three stages (docs/design.md section 9, ADR 0003):</span>
+
+<span class="sd">0. Thickness search: a Cauchy n plus the sample thicknesses over the transparent</span>
+<span class="sd">   range, many starting points evaluated at once, then refined by gradients.</span>
+<span class="sd">1. Model fit: a Kramers-Kronig-consistent dispersion model plus thicknesses.</span>
+<span class="sd">2. KK refinement: ``k = k_model + dk``, ``n = n_model + KK[dk]``, smoothness-penalised.</span>
+
+<span class="sd">All fitting functions are pure JAX (:meth:`InversionProblem.residuals`,</span>
+<span class="sd">:meth:`InversionProblem.log_likelihood`), so other samplers (optimPV, numpyro NUTS)</span>
+<span class="sd">can reuse them.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">minimize</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">core</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">HC_EV_M</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.kk</span><span class="w"> </span><span class="kn">import</span> <span class="n">kk_matrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">DispersionModel</span><span class="p">,</span> <span class="n">MaterialError</span><span class="p">,</span> <span class="n">MaterialLibrary</span><span class="p">,</span> <span class="n">write_nk_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stack</span>
+
+<span class="n">UNKNOWN</span> <span class="o">=</span> <span class="s2">"unknown"</span>
+<span class="n">_GH_X</span><span class="p">,</span> <span class="n">_GH_W</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polynomial</span><span class="o">.</span><span class="n">hermite_e</span><span class="o">.</span><span class="n">hermegauss</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>  <span class="c1"># Gauss-Hermite (probabilists') nodes</span>
+<span class="n">_GH_W</span> <span class="o">=</span> <span class="n">_GH_W</span> <span class="o">/</span> <span class="n">_GH_W</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="Measurement">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.Measurement">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Measurement</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One measured spectrum of one sample (values as fractions 0-1).</span>
+
+<span class="sd">    The wavelengths and values are converted to float arrays and sorted by</span>
+<span class="sd">    increasing wavelength on construction.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    kind : str</span>
+<span class="sd">        ``"R"`` (reflectance) or ``"T"`` (transmittance).</span>
+<span class="sd">    wavelengths : numpy.ndarray</span>
+<span class="sd">        Vacuum wavelengths in m, shape ``(N,)``.</span>
+<span class="sd">    values : numpy.ndarray</span>
+<span class="sd">        Measured reflectance or transmittance as fractions 0-1, shape ``(N,)``.</span>
+<span class="sd">    angle_deg : float, optional</span>
+<span class="sd">        Angle of incidence in the incident medium, in deg. Default is ``0.0``.</span>
+<span class="sd">    polarization : str, optional</span>
+<span class="sd">        ``"s"``, ``"p"`` or ``"unpolarized"``. Default is ``"unpolarized"``.</span>
+<span class="sd">    illumination_side : str, optional</span>
+<span class="sd">        ``"front"`` (light from the incident medium) or ``"back"`` (light from the</span>
+<span class="sd">        exit medium). Default is ``"front"``.</span>
+<span class="sd">    noise : float, optional</span>
+<span class="sd">        Noise level: the standard deviation of the spectrum's random error, as a</span>
+<span class="sd">        fraction; it sets the spectrum's weight in the residuals and likelihood.</span>
+<span class="sd">        Default is ``0.005``.</span>
+<span class="sd">    name : str, optional</span>
+<span class="sd">        Label of the spectrum. If empty, :class:`InversionProblem` names it</span>
+<span class="sd">        ``"&lt;sample&gt;_&lt;kind&gt;"``. Default is ``""``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``kind`` is not ``"R"`` or ``"T"``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># "R" or "T"</span>
+    <span class="n">wavelengths</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>  <span class="c1"># m</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">angle_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">polarization</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"unpolarized"</span>
+    <span class="n">illumination_side</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"front"</span>
+    <span class="n">noise</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.005</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"R"</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Measurement kind must be 'R' or 'T'"</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[</span><span class="n">order</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[</span><span class="n">order</span><span class="p">]</span>
+
+<div class="viewcode-block" id="Measurement.from_file">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.Measurement.from_file">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_file</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"fraction"</span><span class="p">,</span> <span class="n">wavelength_unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"m"</span><span class="p">,</span>
+                  <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Measurement"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Read a measured spectrum from a two-column text file.</span>
+
+<span class="sd">        The first line is a header and is skipped; columns are whitespace or comma</span>
+<span class="sd">        separated, and only the first two columns (wavelength, value) are read.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : str or os.PathLike</span>
+<span class="sd">            File to read.</span>
+<span class="sd">        kind : str</span>
+<span class="sd">            ``"R"`` or ``"T"``.</span>
+<span class="sd">        scale : str, optional</span>
+<span class="sd">            ``"fraction"`` (values 0-1) or ``"percent"`` (values are divided by</span>
+<span class="sd">            100). Default is ``"fraction"``.</span>
+<span class="sd">        wavelength_unit : str, optional</span>
+<span class="sd">            ``"m"`` or ``"nm"`` (converted to m, e.g. NKFinder's CSV exports).</span>
+<span class="sd">            Default is ``"m"``.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Further :class:`Measurement` fields (``angle_deg``, ``noise``, ...).</span>
+<span class="sd">            ``name`` defaults to the file name without its suffix.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        measurement : Measurement</span>
+<span class="sd">            The spectrum, sorted by wavelength.</span>
+<span class="sd">        """</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">ln</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="n">ln</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[:</span><span class="mi">2</span><span class="p">]]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">])</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1e-9</span> <span class="k">if</span> <span class="n">wavelength_unit</span> <span class="o">==</span> <span class="s2">"nm"</span> <span class="k">else</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="mf">100.0</span> <span class="k">if</span> <span class="n">scale</span> <span class="o">==</span> <span class="s2">"percent"</span> <span class="k">else</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">wl</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Measurement.on">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.Measurement.on">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wavelengths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Interpolate the measured values linearly onto a wavelength grid.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        wavelengths : array_like</span>
+<span class="sd">            Target wavelengths in m; must lie within the measured range (up to a</span>
+<span class="sd">            relative tolerance of 1e-9).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        values : numpy.ndarray</span>
+<span class="sd">            Measured values on ``wavelengths``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        MaterialError</span>
+<span class="sd">            If ``wavelengths`` extends beyond the measured wavelength range.</span>
+<span class="sd">        """</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">wl</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">lo</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="ow">or</span> <span class="n">wl</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">hi</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">MaterialError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Measurement </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> covers </span><span class="si">{</span><span class="n">lo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">hi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm, fit grid needs "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wl</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">wl</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">wl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Sample">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.Sample">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Sample</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A measured sample: a stack whose unknown layer has ``material="unknown"``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Sample label; also used in the parameter key ``("thickness", name)``.</span>
+<span class="sd">    stack : Stack</span>
+<span class="sd">        The sample's stack. Exactly one layer must have the material</span>
+<span class="sd">        ``"unknown"``; its thickness is the starting (or fixed) thickness.</span>
+<span class="sd">    measurements : sequence of Measurement</span>
+<span class="sd">        Measured spectra of this sample.</span>
+<span class="sd">    thickness_bounds : tuple of float, optional</span>
+<span class="sd">        ``(lo, hi)`` bounds in m for the unknown layer's thickness, which is then</span>
+<span class="sd">        free. ``None`` (default) keeps the thickness fixed at the stack value.</span>
+<span class="sd">    thickness_spread : float, optional</span>
+<span class="sd">        Thickness spread in m: the standard deviation of the unknown layer's</span>
+<span class="sd">        thickness over the measurement spot. Computed spectra are averaged over it</span>
+<span class="sd">        with 7-point Gauss-Hermite quadrature. Default is ``0.0``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    unknown_index : int</span>
+<span class="sd">        Index of the unknown layer in ``stack.layers``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the stack does not contain exactly one layer with material ``"unknown"``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">stack</span><span class="p">:</span> <span class="n">Stack</span>
+    <span class="n">measurements</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Measurement</span><span class="p">]</span>
+    <span class="n">thickness_bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># None: thickness fixed at the stack value</span>
+    <span class="n">thickness_spread</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># m, std of the unknown film's thickness over the spot</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">layers</span><span class="p">)</span> <span class="k">if</span> <span class="n">layer</span><span class="o">.</span><span class="n">material</span> <span class="o">==</span> <span class="n">UNKNOWN</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sample </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: exactly one layer must have material='</span><span class="si">{</span><span class="n">UNKNOWN</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">unknown_index</span> <span class="o">=</span> <span class="n">idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="Param">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.Param">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Param</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A scalar inversion parameter: its current value and optional bounds.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    value : float</span>
+<span class="sd">        Current (physical) value.</span>
+<span class="sd">    bounds : tuple of float, optional</span>
+<span class="sd">        ``(lo, hi)`` bounds; the parameter is free within them. ``None`` (default)</span>
+<span class="sd">        means the parameter is fixed at ``value``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># None: fixed</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">free</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the parameter is free (has bounds) rather than fixed."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_to_unit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Map ``x`` in ``[lo, hi]`` to ``[0, 1]`` (clipped), as a Python float."""</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_to_physical</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Map ``u`` in ``[0, 1]`` back to ``[lo, hi]`` (inverse of :func:`_to_unit`)."""</span>
+    <span class="k">return</span> <span class="n">lo</span> <span class="o">+</span> <span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span> <span class="o">*</span> <span class="n">u</span>
+
+
+<div class="viewcode-block" id="FitStage">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.FitStage">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FitStage</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Outcome of one inversion stage: parameter values, uncertainties and fit quality.</span>
+
+<span class="sd">    Parameter keys are tuples such as ``("model", term_index, name)``,</span>
+<span class="sd">    ``("thickness", sample)``, ``("baseline_a", measurement)``,</span>
+<span class="sd">    ``("baseline_b", measurement)`` or, for the thickness search,</span>
+<span class="sd">    ``("cauchy", "A")`` and ``("cauchy", "B")``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    params : dict</span>
+<span class="sd">        Physical parameter values by key.</span>
+<span class="sd">    std : dict</span>
+<span class="sd">        Standard deviations of the free parameters by key, from the linearised</span>
+<span class="sd">        (Jacobian) covariance scaled by the reduced chi-square; empty if not</span>
+<span class="sd">        computed.</span>
+<span class="sd">    chi2 : float</span>
+<span class="sd">        Sum of squared noise-weighted residuals.</span>
+<span class="sd">    n_points : int</span>
+<span class="sd">        Number of residuals in ``chi2``.</span>
+<span class="sd">    success : bool</span>
+<span class="sd">        Whether the optimiser reported convergence.</span>
+<span class="sd">    """</span>
+
+    <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+    <span class="n">std</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+    <span class="n">chi2</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">n_points</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">success</span><span class="p">:</span> <span class="nb">bool</span></div>
+
+
+
+<div class="viewcode-block" id="InversionResult">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionResult">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InversionResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Result of an inversion: optical constants, thicknesses, stages and spectra.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    wavelengths : numpy.ndarray</span>
+<span class="sd">        Fit wavelength grid in m, shape ``(W,)``.</span>
+<span class="sd">    nk_model : numpy.ndarray</span>
+<span class="sd">        Complex refractive index n + ik of the fitted dispersion model, shape ``(W,)``.</span>
+<span class="sd">    nk : numpy.ndarray</span>
+<span class="sd">        Complex refractive index after KK refinement, shape ``(W,)``; equals</span>
+<span class="sd">        ``nk_model`` if not refined.</span>
+<span class="sd">    thicknesses : dict of str to float</span>
+<span class="sd">        Unknown-layer thickness in m by sample name.</span>
+<span class="sd">    stages : dict of str to FitStage</span>
+<span class="sd">        Stage outcomes by stage name (``"thickness_search"``, ``"model_fit"``,</span>
+<span class="sd">        ``"kk_refinement"``).</span>
+<span class="sd">    fitted : dict of str to numpy.ndarray</span>
+<span class="sd">        Computed (fitted) spectrum by measurement name.</span>
+<span class="sd">    measured : dict of str to numpy.ndarray</span>
+<span class="sd">        Measured spectrum on the fit grid by measurement name.</span>
+<span class="sd">    model : DispersionModel</span>
+<span class="sd">        The dispersion model with the fitted parameter values.</span>
+<span class="sd">    """</span>
+
+    <span class="n">wavelengths</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">nk_model</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">nk</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>  <span class="c1"># after KK refinement (equals nk_model if not refined)</span>
+    <span class="n">thicknesses</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+    <span class="n">stages</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">FitStage</span><span class="p">]</span>
+    <span class="n">fitted</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>  <span class="c1"># measurement name -&gt; fitted spectrum</span>
+    <span class="n">measured</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
+    <span class="n">model</span><span class="p">:</span> <span class="n">DispersionModel</span>
+
+<div class="viewcode-block" id="InversionResult.write_nk">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionResult.write_nk">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write_nk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">refined</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Write the recovered n, k to a file in SIMsalabim format.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : str or os.PathLike</span>
+<span class="sd">            Output file, e.g. ``nk_&lt;name&gt;.txt``.</span>
+<span class="sd">        refined : bool, optional</span>
+<span class="sd">            Write ``nk`` (after KK refinement) if True, else ``nk_model``.</span>
+<span class="sd">            Default is True.</span>
+<span class="sd">        """</span>
+        <span class="n">write_nk_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nk</span> <span class="k">if</span> <span class="n">refined</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">nk_model</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InversionResult.summary">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionResult.summary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Human-readable summary of every stage.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        text : str</span>
+<span class="sd">            One block per stage: the reduced chi-square, then each parameter value</span>
+<span class="sd">            with its standard deviation where available.</span>
+<span class="sd">        """</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">st</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">stages</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">] reduced chi2 = </span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">chi2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">n_points</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">st</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">s</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">std</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">_key_str</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.6g</span><span class="si">}</span><span class="s2">"</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">" +/- </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">.2g</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_key_str</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Format a parameter key for display, e.g. ``model[1].A`` or ``thickness.s1``."""</span>
+    <span class="k">if</span> <span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"model"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"model[</span><span class="si">{</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">].</span><span class="si">{</span><span class="n">key</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="s2">"."</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">key</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="InversionProblem">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">InversionProblem</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Inversion problem: samples, dispersion model and free parameters on one grid.</span>
+
+<span class="sd">    Every scalar parameter of the model becomes a :class:`Param` with key</span>
+<span class="sd">    ``("model", term_index, name)``; each sample's unknown-layer thickness has key</span>
+<span class="sd">    ``("thickness", sample)``; with a baseline correction each measurement adds</span>
+<span class="sd">    ``("baseline_a", measurement)`` and ``("baseline_b", measurement)``.</span>
+<span class="sd">    Measurements without a name are named ``"&lt;sample&gt;_&lt;kind&gt;"``; duplicate names</span>
+<span class="sd">    get a suffix ``_2``, ``_3``, ...</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    model : DispersionModel</span>
+<span class="sd">        Starting dispersion model of the unknown material.</span>
+<span class="sd">    samples : sequence of Sample</span>
+<span class="sd">        Measured samples.</span>
+<span class="sd">    wavelengths : array_like</span>
+<span class="sd">        Fit wavelength grid in m; measurements are interpolated onto it.</span>
+<span class="sd">    materials_dir : str or os.PathLike, optional</span>
+<span class="sd">        Folder with the known layers' nk files. Default is ``"."``.</span>
+<span class="sd">    model_bounds : mapping, optional</span>
+<span class="sd">        ``{(term_index, parameter): (lo, hi)}`` for the free model parameters;</span>
+<span class="sd">        all others are fixed. Default is None (all fixed).</span>
+<span class="sd">    baseline : bool, optional</span>
+<span class="sd">        If True, each measurement gets a baseline correction: a free scale ``a``</span>
+<span class="sd">        and offset ``b`` (``measured = a * computed + b``). Default is False.</span>
+<span class="sd">    baseline_bounds : tuple, optional</span>
+<span class="sd">        ``((a_lo, a_hi), (b_lo, b_hi))`` bounds of the baseline scale and offset.</span>
+<span class="sd">        Default is ``((0.9, 1.1), (-0.05, 0.05))``.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    params : dict</span>
+<span class="sd">        :class:`Param` by parameter key.</span>
+<span class="sd">    energies : numpy.ndarray</span>
+<span class="sd">        Photon energies of the fit grid in eV.</span>
+<span class="sd">    cauchy : tuple of float</span>
+<span class="sd">        Cauchy ``(A, B)`` found by :meth:`thickness_search` (set only after it runs).</span>
+<span class="sd">    dk : numpy.ndarray</span>
+<span class="sd">        k correction found by :meth:`refine_kk` (set only after it runs).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    KeyError</span>
+<span class="sd">        If ``model_bounds`` refers to a parameter that is not a scalar parameter</span>
+<span class="sd">        of ``model``.</span>
+<span class="sd">    MaterialError</span>
+<span class="sd">        If a measurement does not cover the fit grid, or a known material cannot</span>
+<span class="sd">        be resolved.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">DispersionModel</span><span class="p">,</span> <span class="n">samples</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sample</span><span class="p">],</span> <span class="n">wavelengths</span><span class="p">,</span>
+                 <span class="n">materials_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">,</span>
+                 <span class="n">model_bounds</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">baseline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">baseline_bounds</span><span class="o">=</span><span class="p">((</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">))):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">samples</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">energies</span> <span class="o">=</span> <span class="n">HC_EV_M</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">library</span> <span class="o">=</span> <span class="n">MaterialLibrary</span><span class="p">(</span><span class="n">materials_dir</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">baseline</span> <span class="o">=</span> <span class="n">baseline</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Param</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">model_bounds</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">model_bounds</span> <span class="ow">or</span> <span class="p">{})</span>
+        <span class="k">for</span> <span class="n">ti</span><span class="p">,</span> <span class="n">term</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">terms</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">term</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ndim</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[(</span><span class="s2">"model"</span><span class="p">,</span> <span class="n">ti</span><span class="p">,</span> <span class="n">name</span><span class="p">)]</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">model_bounds</span><span class="o">.</span><span class="n">pop</span><span class="p">((</span><span class="n">ti</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="kc">None</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">model_bounds</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"model_bounds refer to unknown parameters: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">model_bounds</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">:</span>
+            <span class="n">d0</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">unknown_index</span><span class="p">]</span><span class="o">.</span><span class="n">thickness</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[(</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span><span class="n">d0</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">thickness_bounds</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_meas</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># (sample index, Measurement, data on grid)</span>
+        <span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">si</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">measurements</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+                    <span class="n">m</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span>
+                <span class="n">base</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="mi">2</span>
+                <span class="k">while</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                    <span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">baseline</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[(</span><span class="s2">"baseline_a"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">baseline_bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[(</span><span class="s2">"baseline_b"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">baseline_bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_meas</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">si</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">))))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_known</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_known_arrays</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_kk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refinement_kk_matrix</span><span class="p">()</span>
+
+    <span class="c1"># -- setup ----------------------------------------------------------------</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_known_arrays</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="n">Sample</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Fixed arrays of a sample: layer n + ik (unknown layer zeroed), d, media."""</span>
+        <span class="n">wl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">layers</span><span class="p">):</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">wl</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="nb">complex</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">s</span><span class="o">.</span><span class="n">unknown_index</span>
+                        <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">material</span><span class="p">)</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">))</span>
+        <span class="n">n_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">incident</span><span class="p">)</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+        <span class="n">n_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">exit</span><span class="p">)</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">wl</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">thicknesses</span><span class="p">),</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_refinement_kk_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""KK matrix ``K`` with ``dn(E) = K @ dk(E)``.</span>
+
+<span class="sd">        ``dk`` lives on the fit grid and is taken as zero beyond it.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        K : jax.Array</span>
+<span class="sd">            Matrix of shape ``(W, W)`` in the fit-grid (wavelength) order.</span>
+<span class="sd">        """</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">energies</span><span class="p">)</span>
+        <span class="n">E</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">energies</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
+        <span class="n">dE0</span><span class="p">,</span> <span class="n">dE1</span> <span class="o">=</span> <span class="n">E</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">E</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">E</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">E</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">src</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="n">E</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">dE0</span><span class="p">],</span> <span class="n">E</span><span class="p">,</span> <span class="p">[</span><span class="n">E</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">dE1</span><span class="p">]])</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="n">kk_matrix</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">energies</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># pads carry dk = 0</span>
+        <span class="n">Kfull</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+        <span class="n">Kfull</span><span class="p">[:,</span> <span class="n">order</span><span class="p">]</span> <span class="o">=</span> <span class="n">K</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Kfull</span><span class="p">)</span>
+
+    <span class="c1"># -- forward model ----------------------------------------------------------</span>
+
+<div class="viewcode-block" id="InversionProblem.model_params">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.model_params">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">model_params</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Dispersion-model parameters with the ``("model", ...)`` entries of ``p``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        p : mapping</span>
+<span class="sd">            Parameter values by key; keys other than ``("model", ti, name)`` are</span>
+<span class="sd">            ignored.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        params : list of dict</span>
+<span class="sd">            One dict per model term (a JAX pytree), as</span>
+<span class="sd">            :meth:`~optitmm.materials.DispersionModel.params`.</span>
+<span class="sd">        """</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">()</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">),</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"model"</span><span class="p">:</span>
+                <span class="n">params</span><span class="p">[</span><span class="n">rest</span><span class="p">[</span><span class="mi">0</span><span class="p">]][</span><span class="n">rest</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="n">v</span>
+        <span class="k">return</span> <span class="n">params</span></div>
+
+
+<div class="viewcode-block" id="InversionProblem.nk">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.nk">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">dk</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">DispersionModel</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Complex refractive index n + ik of the unknown material on the fit grid.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        p : mapping</span>
+<span class="sd">            Parameter values by key.</span>
+<span class="sd">        dk : jax.Array, optional</span>
+<span class="sd">            KK refinement correction to k, shape ``(W,)``. If given, ``k + dk`` and</span>
+<span class="sd">            ``n + KK[dk]`` are returned.</span>
+<span class="sd">        model : DispersionModel, optional</span>
+<span class="sd">            Model to evaluate instead of the problem's own; it is evaluated with its</span>
+<span class="sd">            own parameters (``p`` is not applied). Default is the problem's model.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        nk : jax.Array</span>
+<span class="sd">            Complex n + ik, shape ``(W,)``.</span>
+<span class="sd">        """</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">model</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span>
+        <span class="n">nk</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_params</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">if</span> <span class="n">model</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">dk</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">nk</span> <span class="o">=</span> <span class="n">nk</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kk</span> <span class="o">@</span> <span class="n">dk</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">dk</span>
+        <span class="k">return</span> <span class="n">nk</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_spectrum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">si</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="n">Measurement</span><span class="p">,</span> <span class="n">nk_unknown</span><span class="p">,</span> <span class="n">d_unknown</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Computed spectrum of measurement ``m`` of sample ``si`` (pure JAX).</span>
+
+<span class="sd">        Applies the measurement's angle, polarization and illumination side,</span>
+<span class="sd">        averages over the thickness spread and applies the baseline correction.</span>
+<span class="sd">        """</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">[</span><span class="n">si</span><span class="p">]</span>
+        <span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_known</span><span class="p">[</span><span class="n">si</span><span class="p">]</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">unknown_index</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">nk_unknown</span><span class="p">)</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">angle_deg</span><span class="p">)</span>
+        <span class="n">inc</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">stack</span><span class="o">.</span><span class="n">incoherent</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">dd</span><span class="p">):</span>
+            <span class="n">dvec</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">unknown_index</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">dd</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">illumination_side</span> <span class="o">==</span> <span class="s2">"back"</span><span class="p">:</span>
+                <span class="n">r</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">solve_arrays</span><span class="p">(</span><span class="n">n</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">dvec</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">n_out</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">inc</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                                      <span class="n">m</span><span class="o">.</span><span class="n">polarization</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">r</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">solve_arrays</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dvec</span><span class="p">,</span> <span class="n">n_in</span><span class="p">,</span> <span class="n">n_out</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">inc</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">polarization</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">R</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"R"</span> <span class="k">else</span> <span class="n">r</span><span class="o">.</span><span class="n">T</span>
+
+        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">thickness_spread</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">spec</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">solve</span><span class="p">(</span><span class="n">d_unknown</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">thickness_spread</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">_GH_X</span><span class="p">,</span> <span class="n">_GH_W</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">spec</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">d_unknown</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">baseline</span><span class="p">:</span>
+            <span class="n">spec</span> <span class="o">=</span> <span class="n">p</span><span class="p">[(</span><span class="s2">"baseline_a"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span> <span class="o">*</span> <span class="n">spec</span> <span class="o">+</span> <span class="n">p</span><span class="p">[(</span><span class="s2">"baseline_b"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="n">spec</span>
+
+<div class="viewcode-block" id="InversionProblem.predict">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.predict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">dk</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nk</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Computed spectra of all measurements (pure JAX).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        p : mapping</span>
+<span class="sd">            Parameter values by key.</span>
+<span class="sd">        dk : jax.Array, optional</span>
+<span class="sd">            KK refinement correction to k, shape ``(W,)``.</span>
+<span class="sd">        nk : jax.Array, optional</span>
+<span class="sd">            Complex index n + ik of the unknown material, shape ``(W,)``;</span>
+<span class="sd">            overrides the model (and ``dk``) if given.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        spectra : list of jax.Array</span>
+<span class="sd">            One spectrum of shape ``(W,)`` per measurement, in the order of</span>
+<span class="sd">            :attr:`measurement_names`.</span>
+<span class="sd">        """</span>
+        <span class="n">nk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dk</span><span class="p">)</span> <span class="k">if</span> <span class="n">nk</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">nk</span>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_spectrum</span><span class="p">(</span><span class="n">si</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">nk</span><span class="p">,</span> <span class="n">p</span><span class="p">[(</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">[</span><span class="n">si</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">)],</span> <span class="n">p</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">si</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meas</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="InversionProblem.residuals">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.residuals">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">residuals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">dk</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nk</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Noise-weighted residuals, stacked over all measurements (pure JAX).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        p : mapping</span>
+<span class="sd">            Parameter values by key.</span>
+<span class="sd">        dk : jax.Array, optional</span>
+<span class="sd">            KK refinement correction to k, shape ``(W,)``.</span>
+<span class="sd">        mask : array_like of bool, optional</span>
+<span class="sd">            Wavelengths to keep, shape ``(W,)``; applied to every measurement.</span>
+<span class="sd">        nk : jax.Array, optional</span>
+<span class="sd">            Complex index n + ik of the unknown material, overriding the model.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        r : jax.Array</span>
+<span class="sd">            ``(computed - measured) / noise``, concatenated over measurements.</span>
+<span class="sd">        """</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">si</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">data</span><span class="p">),</span> <span class="n">spec</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_meas</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dk</span><span class="p">,</span> <span class="n">nk</span><span class="p">)):</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="p">(</span><span class="n">spec</span> <span class="o">-</span> <span class="n">data</span><span class="p">)</span> <span class="o">/</span> <span class="n">m</span><span class="o">.</span><span class="n">noise</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span> <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">r</span><span class="p">[</span><span class="n">mask</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">out</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InversionProblem.log_likelihood">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.log_likelihood">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">log_likelihood</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">dk</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">jax</span><span class="o">.</span><span class="n">Array</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Gaussian log-likelihood with each measurement's noise level (pure JAX).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        p : mapping</span>
+<span class="sd">            Parameter values by key.</span>
+<span class="sd">        dk : jax.Array, optional</span>
+<span class="sd">            KK refinement correction to k, shape ``(W,)``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        logL : jax.Array</span>
+<span class="sd">            Scalar log-likelihood of all measurements.</span>
+<span class="sd">        """</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">residuals</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dk</span><span class="p">)</span>
+        <span class="n">sig</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">jnp</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">noise</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meas</span><span class="p">])</span>
+        <span class="k">return</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">sig</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">pi</span><span class="p">)))</span></div>
+
+
+    <span class="c1"># -- parameter packing ------------------------------------------------------</span>
+
+<div class="viewcode-block" id="InversionProblem.current">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.current">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">current</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Current parameter values.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        p : dict</span>
+<span class="sd">            Value of every parameter (free and fixed) by key.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_free_keys</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">keys</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Free parameter keys, from ``keys`` if given, else from all parameters."""</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="n">keys</span> <span class="k">if</span> <span class="n">keys</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span><span class="o">.</span><span class="n">free</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">free</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_pack</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">keys</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Values of ``keys`` scaled to ``[0, 1]`` by their bounds, as a JAX array."""</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_to_unit</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_unpack</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Copy of ``base`` with ``keys`` set from scaled values ``u``."""</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">keys</span><span class="p">):</span>
+            <span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">_to_physical</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">p</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_stage_stats</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">dk</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FitStage</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a :class:`FitStage`: chi-square and standard deviations of ``keys``.</span>
+
+<span class="sd">        The covariance is ``inv(J.T @ J) * chi2 / dof`` with ``J`` the Jacobian of</span>
+<span class="sd">        the residuals with respect to the physical values of ``keys``; ``std`` is</span>
+<span class="sd">        empty if ``J.T @ J`` is singular.</span>
+<span class="sd">        """</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">residuals</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dk</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+        <span class="n">chi2</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+        <span class="n">std</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">keys</span><span class="p">:</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">res_phys</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+                <span class="n">q</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+                <span class="n">q</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">keys</span><span class="p">)})</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">residuals</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">dk</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+
+            <span class="n">J</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">jacfwd</span><span class="p">(</span><span class="n">res_phys</span><span class="p">)(</span><span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">])))</span>
+            <span class="n">dof</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">cov</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">J</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">J</span><span class="p">)</span> <span class="o">*</span> <span class="n">chi2</span> <span class="o">/</span> <span class="n">dof</span>
+                <span class="n">std</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">cov</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">],</span> <span class="mi">0</span><span class="p">)))</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">keys</span><span class="p">)}</span>
+            <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>
+                <span class="n">std</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">return</span> <span class="n">FitStage</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span> <span class="n">std</span><span class="p">,</span> <span class="n">chi2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">success</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_minimize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loss_fn</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">bounds</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">500</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Minimise ``loss_fn`` with L-BFGS-B and JAX gradients.</span>
+
+<span class="sd">        ``bounds`` is given per entry, ``(0, 1)`` for scaled parameters.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        x : jax.Array</span>
+<span class="sd">            Optimised vector.</span>
+<span class="sd">        success : bool</span>
+<span class="sd">            Whether SciPy reported convergence.</span>
+<span class="sd">        """</span>
+        <span class="n">vg</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">value_and_grad</span><span class="p">(</span><span class="n">loss_fn</span><span class="p">))</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">fun</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+            <span class="n">v</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">vg</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+        <span class="n">res</span> <span class="o">=</span> <span class="n">minimize</span><span class="p">(</span><span class="n">fun</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">jac</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"L-BFGS-B"</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span>
+                       <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">"maxiter"</span><span class="p">:</span> <span class="n">maxiter</span><span class="p">,</span> <span class="s2">"maxfun"</span><span class="p">:</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">maxiter</span><span class="p">,</span> <span class="s2">"ftol"</span><span class="p">:</span> <span class="mf">1e-14</span><span class="p">,</span> <span class="s2">"gtol"</span><span class="p">:</span> <span class="mf">1e-10</span><span class="p">})</span>
+        <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">success</span><span class="p">)</span>
+
+    <span class="c1"># -- stages -----------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="InversionProblem.thickness_search">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.thickness_search">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">thickness_search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">transparent_range</span><span class="p">,</span> <span class="n">n_range</span><span class="o">=</span><span class="p">(</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">),</span> <span class="n">num_n</span><span class="o">=</span><span class="mi">53</span><span class="p">,</span> <span class="n">num_d</span><span class="o">=</span><span class="mi">121</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FitStage</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Stage 0: fit a Cauchy n and the free thicknesses over the transparent range.</span>
+
+<span class="sd">        Within the transparent range the unknown material is taken as</span>
+<span class="sd">        ``n = A + B / lambda^2`` (lambda in µm, B in µm^2) with k = 0. A coarse grid</span>
+<span class="sd">        of ``A`` values over ``n_range`` and thicknesses over each sample's</span>
+<span class="sd">        thickness bounds (or the fixed thickness) is evaluated at once, the best</span>
+<span class="sd">        ``A`` over all samples is kept, and ``A``, ``B`` and the free thicknesses are</span>
+<span class="sd">        then refined with L-BFGS-B. The free thickness parameters are updated in</span>
+<span class="sd">        place and ``(A, B)`` is stored in :attr:`cauchy`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        transparent_range : tuple of float</span>
+<span class="sd">            ``(lo, hi)`` wavelengths in m of the transparent range.</span>
+<span class="sd">        n_range : tuple of float, optional</span>
+<span class="sd">            Range of the Cauchy ``A`` grid. Default is ``(1.3, 2.6)``; the refinement</span>
+<span class="sd">            allows ``A`` 0.2 beyond it and ``B`` in ``(-0.05, 0.2)``.</span>
+<span class="sd">        num_n : int, optional</span>
+<span class="sd">            Number of ``A`` grid points. Default is 53.</span>
+<span class="sd">        num_d : int, optional</span>
+<span class="sd">            Number of thickness grid points per sample with free thickness.</span>
+<span class="sd">            Default is 121.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        stage : FitStage</span>
+<span class="sd">            Free thicknesses and ``("cauchy", "A")``, ``("cauchy", "B")``; no</span>
+<span class="sd">            standard deviations. ``chi2`` is over the transparent range only.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the transparent range contains fewer than 5 fit wavelengths.</span>
+<span class="sd">        """</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">&gt;=</span> <span class="n">transparent_range</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">&lt;=</span> <span class="n">transparent_range</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Transparent range contains fewer than 5 fit wavelengths"</span><span class="p">)</span>
+        <span class="n">p0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
+        <span class="n">lam_um</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">*</span> <span class="mf">1e6</span>
+        <span class="n">A_grid</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">*</span><span class="n">n_range</span><span class="p">,</span> <span class="n">num_n</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">cauchy_nk</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span> <span class="o">/</span> <span class="n">lam_um</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">0</span><span class="n">j</span>
+
+        <span class="c1"># Coarse grid: per sample, error(A, d) evaluated in one vmapped call.</span>
+        <span class="n">best_d</span><span class="p">,</span> <span class="n">err_total</span> <span class="o">=</span> <span class="p">{},</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">num_n</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">si</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">):</span>
+            <span class="n">sample_meas</span> <span class="o">=</span> <span class="p">[(</span><span class="n">m</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meas</span> <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="n">si</span><span class="p">]</span>
+            <span class="n">bounds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[(</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span><span class="o">.</span><span class="n">bounds</span>
+            <span class="n">d_grid</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">*</span><span class="n">bounds</span><span class="p">,</span> <span class="n">num_d</span><span class="p">)</span> <span class="k">if</span> <span class="n">bounds</span> <span class="k">else</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">p0</span><span class="p">[(</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)]])</span>
+
+            <span class="k">def</span><span class="w"> </span><span class="nf">err</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">si</span><span class="o">=</span><span class="n">si</span><span class="p">,</span> <span class="n">sample_meas</span><span class="o">=</span><span class="n">sample_meas</span><span class="p">):</span>
+                <span class="n">nk</span> <span class="o">=</span> <span class="n">cauchy_nk</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+                <span class="n">tot</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">sample_meas</span><span class="p">:</span>
+                    <span class="n">spec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_spectrum</span><span class="p">(</span><span class="n">si</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">nk</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">p0</span><span class="p">)</span>
+                    <span class="n">tot</span> <span class="o">=</span> <span class="n">tot</span> <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">((((</span><span class="n">spec</span> <span class="o">-</span> <span class="n">data</span><span class="p">)</span> <span class="o">/</span> <span class="n">m</span><span class="o">.</span><span class="n">noise</span><span class="p">)[</span><span class="n">mask</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">tot</span>
+
+            <span class="n">E</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">err</span><span class="p">,</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)))(</span><span class="n">A_grid</span><span class="p">,</span> <span class="n">d_grid</span><span class="p">)</span>  <span class="c1"># (nA, nd)</span>
+            <span class="n">err_total</span> <span class="o">=</span> <span class="n">err_total</span> <span class="o">+</span> <span class="n">E</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">best_d</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">d_grid</span><span class="p">)[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">E</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))]</span>
+        <span class="n">ia</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">err_total</span><span class="p">))</span>
+        <span class="n">A0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">A_grid</span><span class="p">[</span><span class="n">ia</span><span class="p">])</span>
+
+        <span class="c1"># Gradient refinement of A, B and the free thicknesses.</span>
+        <span class="n">tkeys</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_free_keys</span><span class="p">([(</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">])</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">p0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="ow">in</span> <span class="n">tkeys</span><span class="p">:</span>
+                <span class="n">start</span><span class="p">[(</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">best_d</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">][</span><span class="n">ia</span><span class="p">])</span>
+        <span class="n">ab_bounds</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"cauchy"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">):</span> <span class="p">(</span><span class="n">n_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">n_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">),</span> <span class="p">(</span><span class="s2">"cauchy"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">):</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)}</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">unpack</span><span class="p">(</span><span class="n">u</span><span class="p">):</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">2</span><span class="p">:],</span> <span class="n">tkeys</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
+            <span class="n">A</span> <span class="o">=</span> <span class="n">_to_physical</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">*</span><span class="n">ab_bounds</span><span class="p">[(</span><span class="s2">"cauchy"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">)])</span>
+            <span class="n">B</span> <span class="o">=</span> <span class="n">_to_physical</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="o">*</span><span class="n">ab_bounds</span><span class="p">[(</span><span class="s2">"cauchy"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">)])</span>
+            <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="n">u</span><span class="p">):</span>
+            <span class="n">p</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">unpack</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+            <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">residuals</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">nk</span><span class="o">=</span><span class="n">cauchy_nk</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+        <span class="n">u0</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">_to_unit</span><span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="o">*</span><span class="n">ab_bounds</span><span class="p">[(</span><span class="s2">"cauchy"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">)]),</span>
+                                         <span class="n">_to_unit</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">*</span><span class="n">ab_bounds</span><span class="p">[(</span><span class="s2">"cauchy"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">)])]),</span>
+                              <span class="bp">self</span><span class="o">.</span><span class="n">_pack</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">tkeys</span><span class="p">)])</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">ok</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_minimize</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">u0</span><span class="p">,</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]</span> <span class="o">*</span> <span class="n">u0</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">unpack</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tkeys</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="n">FitStage</span><span class="p">({</span><span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">tkeys</span><span class="p">},</span> <span class="p">(</span><span class="s2">"cauchy"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">):</span> <span class="nb">float</span><span class="p">(</span><span class="n">A</span><span class="p">),</span>
+                          <span class="p">(</span><span class="s2">"cauchy"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">):</span> <span class="nb">float</span><span class="p">(</span><span class="n">B</span><span class="p">)},</span> <span class="p">{},</span>
+                         <span class="nb">float</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">loss</span><span class="p">(</span><span class="n">u</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_meas</span><span class="p">),</span> <span class="n">ok</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cauchy</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">B</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">stage</span></div>
+
+
+<div class="viewcode-block" id="InversionProblem.fit_model">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.fit_model">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FitStage</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Stage 1: model fit of all free parameters by gradient-based optimisation.</span>
+
+<span class="sd">        Fits the free dispersion-model parameters, thicknesses and baselines with</span>
+<span class="sd">        L-BFGS-B and JAX gradients (parameters scaled to their bounds), starting</span>
+<span class="sd">        from the current values, and updates the parameters in place.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        maxiter : int, optional</span>
+<span class="sd">            Maximum number of L-BFGS-B iterations. Default is 1000.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        stage : FitStage</span>
+<span class="sd">            All parameter values, with standard deviations of the free ones.</span>
+<span class="sd">        """</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_free_keys</span><span class="p">()</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="n">u</span><span class="p">):</span>
+            <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">residuals</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">base</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+        <span class="n">u0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pack</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">keys</span><span class="p">)</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">ok</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_minimize</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">u0</span><span class="p">,</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]</span> <span class="o">*</span> <span class="n">u0</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">maxiter</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stage_stats</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">(),</span> <span class="n">keys</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="n">ok</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InversionProblem.refine_kk">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.refine_kk">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">refine_kk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">smoothness</span><span class="o">=</span><span class="mf">2e-3</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">refit_parameters</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">transparent_range</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Stage 2: KK refinement, ``k = k_model + dk`` and ``n = n_model + KK[dk]``.</span>
+
+<span class="sd">        A free per-wavelength correction ``dk`` is fitted on top of the model fit,</span>
+<span class="sd">        with the matching correction to n from the Kramers-Kronig relation. The</span>
+<span class="sd">        loss adds a smoothness penalty on the second difference of ``dk`` (in</span>
+<span class="sd">        energy order) and a strong penalty on negative total k. The result is</span>
+<span class="sd">        stored in :attr:`dk`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        smoothness : float, optional</span>
+<span class="sd">            Prior standard deviation of the second difference of ``dk`` between</span>
+<span class="sd">            neighbouring wavelengths (smaller = smoother). Default is ``2e-3``.</span>
+<span class="sd">        maxiter : int, optional</span>
+<span class="sd">            Maximum number of L-BFGS-B iterations. Default is 5000.</span>
+<span class="sd">        refit_parameters : bool, optional</span>
+<span class="sd">            If True, the free parameters are fitted together with ``dk`` (and</span>
+<span class="sd">            updated in place); otherwise they are held. Default is False.</span>
+<span class="sd">        transparent_range : tuple of float, optional</span>
+<span class="sd">            ``(lo, hi)`` in m. Inside it ``dk`` is held at zero, as NKFinder keeps</span>
+<span class="sd">            k = 0 in its Cauchy regime: the dispersion model alone describes that</span>
+<span class="sd">            range. Default is None.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        stage : FitStage</span>
+<span class="sd">            Fit quality with the correction applied (standard deviations only of</span>
+<span class="sd">            refitted parameters).</span>
+<span class="sd">        dk : numpy.ndarray</span>
+<span class="sd">            Correction to k on the fit grid, shape ``(W,)``.</span>
+<span class="sd">        """</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_free_keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">refit_parameters</span> <span class="k">else</span> <span class="p">[]</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
+        <span class="n">W</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">size</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">energies</span><span class="p">))</span>
+
+        <span class="n">free</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">transparent_range</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">free</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">&gt;=</span> <span class="n">transparent_range</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span> <span class="o">&lt;=</span> <span class="n">transparent_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">free</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">unpack</span><span class="p">(</span><span class="n">u</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">W</span><span class="p">:],</span> <span class="n">keys</span><span class="p">,</span> <span class="n">base</span><span class="p">),</span> <span class="n">jnp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">free</span><span class="p">,</span> <span class="n">u</span><span class="p">[:</span><span class="n">W</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="n">u</span><span class="p">):</span>
+            <span class="n">p</span><span class="p">,</span> <span class="n">dk</span> <span class="o">=</span> <span class="n">unpack</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">residuals</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dk</span><span class="p">)</span>
+            <span class="n">dks</span> <span class="o">=</span> <span class="n">dk</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
+            <span class="n">curv</span> <span class="o">=</span> <span class="n">dks</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">dks</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">dks</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+            <span class="n">k_tot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">imag</span> <span class="o">+</span> <span class="n">dk</span>
+            <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">curv</span> <span class="o">/</span> <span class="n">smoothness</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+                          <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">jax</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="o">-</span><span class="n">k_tot</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e-4</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+
+        <span class="n">u0</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">W</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pack</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">keys</span><span class="p">)])</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">ok</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_minimize</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">u0</span><span class="p">,</span> <span class="p">[(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span> <span class="o">*</span> <span class="n">W</span> <span class="o">+</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">),</span> <span class="n">maxiter</span><span class="p">)</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">dk</span> <span class="o">=</span> <span class="n">unpack</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dk</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_stage_stats</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">(),</span> <span class="n">keys</span><span class="p">,</span> <span class="n">dk</span><span class="o">=</span><span class="n">dk</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="n">ok</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dk</span><span class="p">)</span></div>
+
+
+    <span class="c1"># -- pipeline ---------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="InversionProblem.result">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.result">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">stages</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">FitStage</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dk</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InversionResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Bundle the current parameter values and an optional KK correction.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        stages : mapping of str to FitStage, optional</span>
+<span class="sd">            Stage outcomes to include. Default is None (no stages).</span>
+<span class="sd">        dk : array_like, optional</span>
+<span class="sd">            KK refinement correction to k, shape ``(W,)``. Default is None.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        result : InversionResult</span>
+<span class="sd">            The n, k, thicknesses, fitted and measured spectra and the fitted model.</span>
+<span class="sd">        """</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
+        <span class="n">dk</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">dk</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">jnp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">dk</span><span class="p">)</span>
+        <span class="n">nk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dk</span><span class="p">))</span>
+        <span class="n">nk_model</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nk</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+        <span class="n">fitted</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_meas</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dk</span><span class="p">))}</span>
+        <span class="n">measured</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meas</span><span class="p">}</span>
+        <span class="n">fitted_model</span> <span class="o">=</span> <span class="n">DispersionModel</span><span class="o">.</span><span class="n">from_spec</span><span class="p">(</span>
+            <span class="p">[{</span><span class="s2">"term"</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">kind</span><span class="p">,</span> <span class="o">**</span><span class="n">mp</span><span class="p">}</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">mp</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">terms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_params</span><span class="p">(</span><span class="n">p</span><span class="p">))],</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">InversionResult</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">nk_model</span><span class="p">,</span> <span class="n">nk</span><span class="p">,</span>
+                               <span class="p">{</span><span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">p</span><span class="p">[(</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">},</span>
+                               <span class="nb">dict</span><span class="p">(</span><span class="n">stages</span> <span class="ow">or</span> <span class="p">{}),</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">measured</span><span class="p">,</span> <span class="n">fitted_model</span><span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">measurement_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Names of all measurements, in residual and :meth:`predict` order."""</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_meas</span><span class="p">]</span>
+
+<div class="viewcode-block" id="InversionProblem.run">
+<a class="viewcode-back" href="../../optitmm.html#optitmm.inversion.InversionProblem.run">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">transparent_range</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">refine</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">smoothness</span><span class="o">=</span><span class="mf">2e-3</span><span class="p">,</span> <span class="o">**</span><span class="n">search_kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InversionResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run the inversion: thickness search, model fit, then KK refinement.</span>
+
+<span class="sd">        The thickness search runs only if ``transparent_range`` is given and at least</span>
+<span class="sd">        one thickness is free.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        transparent_range : tuple of float, optional</span>
+<span class="sd">            ``(lo, hi)`` wavelengths in m of the transparent range, used by the</span>
+<span class="sd">            thickness search and by the KK refinement. Default is None.</span>
+<span class="sd">        refine : bool, optional</span>
+<span class="sd">            Whether to run the KK refinement. Default is True.</span>
+<span class="sd">        smoothness : float, optional</span>
+<span class="sd">            Smoothness of the KK refinement (see :meth:`refine_kk`). Default is</span>
+<span class="sd">            ``2e-3``.</span>
+<span class="sd">        **search_kwargs</span>
+<span class="sd">            Passed to :meth:`thickness_search` (``n_range``, ``num_n``, ``num_d``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        result : InversionResult</span>
+<span class="sd">            Result with stages ``"thickness_search"`` (if run), ``"model_fit"`` and</span>
+<span class="sd">            ``"kk_refinement"`` (if refined).</span>
+<span class="sd">        """</span>
+        <span class="n">stages</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">transparent_range</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">params</span><span class="p">[(</span><span class="s2">"thickness"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span><span class="o">.</span><span class="n">free</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">):</span>
+            <span class="n">stages</span><span class="p">[</span><span class="s2">"thickness_search"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">thickness_search</span><span class="p">(</span><span class="n">transparent_range</span><span class="p">,</span> <span class="o">**</span><span class="n">search_kwargs</span><span class="p">)</span>
+        <span class="n">stages</span><span class="p">[</span><span class="s2">"model_fit"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fit_model</span><span class="p">()</span>
+        <span class="n">dk</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">refine</span><span class="p">:</span>
+            <span class="n">stages</span><span class="p">[</span><span class="s2">"kk_refinement"</span><span class="p">],</span> <span class="n">dk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">refine_kk</span><span class="p">(</span><span class="n">smoothness</span><span class="p">,</span> <span class="n">transparent_range</span><span class="o">=</span><span class="n">transparent_range</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="n">stages</span><span class="p">,</span> <span class="n">dk</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

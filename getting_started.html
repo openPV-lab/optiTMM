@@ -1,0 +1,241 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting started &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Change Log" href="change_log.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#a-first-device-in-python">A first device in Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-same-device-from-yaml">The same device from YAML</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-next">Where next</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Getting started</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/getting_started.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="getting-started">
+<h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h1>
+<p>This page simulates a complete organic solar cell, first from Python and then from a YAML file. The n,k data are the SIMsalabim files shipped in <code class="docutils literal notranslate"><span class="pre">data/simsalabim</span></code>, and the snippets run from the repository root.</p>
+<section id="a-first-device-in-python">
+<h2>A first device in Python<a class="headerlink" href="#a-first-device-in-python" title="Link to this heading"></a></h2>
+<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">Stack</span></code> is an ordered list of <code class="xref py py-class docutils literal notranslate"><span class="pre">Layer</span></code> objects between an incident medium (where light comes from) and an exit medium. Thicknesses are in metres. The 1 mm glass substrate is marked incoherent, because interference averages out in it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">optitmm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ot</span>
+
+<span class="n">stack</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Stack</span><span class="p">(</span>
+    <span class="p">[</span><span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"SiO2"</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="n">coherent</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>      <span class="c1"># glass substrate, incoherent</span>
+     <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"ITO"</span><span class="p">,</span> <span class="mf">110e-9</span><span class="p">),</span>
+     <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"PEDOT"</span><span class="p">,</span> <span class="mf">35e-9</span><span class="p">),</span>
+     <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"P3HTPCBM_BHJ"</span><span class="p">,</span> <span class="mf">220e-9</span><span class="p">),</span>             <span class="c1"># the absorber</span>
+     <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"Ca"</span><span class="p">,</span> <span class="mf">7e-9</span><span class="p">),</span>
+     <span class="n">ot</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"Al"</span><span class="p">,</span> <span class="mf">200e-9</span><span class="p">)],</span>
+    <span class="n">incident</span><span class="o">=</span><span class="s2">"Air"</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="s2">"Air"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Air | SiO2 (1e+06 nm, incoherent) | ITO (110 nm) | PEDOT (35 nm) | P3HTPCBM_BHJ (220 nm) | Ca (7 nm) | Al (200 nm) | Air
+</pre></div>
+</div>
+<p>Material names refer to <code class="docutils literal notranslate"><span class="pre">nk_&lt;name&gt;.txt</span></code> files in <code class="docutils literal notranslate"><span class="pre">materials_dir</span></code>. A <code class="xref py py-class docutils literal notranslate"><span class="pre">Run</span></code> adds the wavelengths, the illumination spectrum (<code class="docutils literal notranslate"><span class="pre">AM15G.txt</span></code> by default) and, optionally, <strong>subcells</strong>: named groups of layers whose absorption counts as photocurrent.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="o">=</span> <span class="n">ot</span><span class="o">.</span><span class="n">Run</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">ot</span><span class="o">.</span><span class="n">wavelength_range</span><span class="p">(</span><span class="mf">350e-9</span><span class="p">,</span> <span class="mf">800e-9</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">),</span>
+             <span class="n">materials_dir</span><span class="o">=</span><span class="s2">"data/simsalabim"</span><span class="p">,</span>
+             <span class="n">subcells</span><span class="o">=</span><span class="p">{</span><span class="s2">"active"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"P3HTPCBM_BHJ"</span><span class="p">]})</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The <code class="xref py py-class docutils literal notranslate"><span class="pre">RunResult</span></code> holds everything as NumPy arrays in SI units:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res</span><span class="o">.</span><span class="n">R</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">T</span>                       <span class="c1"># reflectance and transmittance, shape (W,)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">absorptance</span><span class="p">[</span><span class="s2">"P3HTPCBM_BHJ"</span><span class="p">]</span>    <span class="c1"># absorptance of one layer, shape (W,)</span>
+<span class="n">res</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="p">[</span><span class="s2">"active"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">10</span>    <span class="c1"># Jsc_max in mA/cm^2 (A/m^2 / 10): 13.94</span>
+<span class="n">res</span><span class="o">.</span><span class="n">jsc_parasitic</span> <span class="o">/</span> <span class="mi">10</span>             <span class="c1"># photocurrent lost in the other layers: 5.00</span>
+</pre></div>
+</div>
+<p>Jsc_max assumes every absorbed photon in a subcell gives one collected electron (internal quantum efficiency of 1).</p>
+<p>The generation rate is <strong>analytic</strong> inside every layer, so it can be evaluated anywhere without a spatial grid:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">,</span> <span class="n">G</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">generation_profile</span><span class="p">(</span><span class="s2">"active"</span><span class="p">)</span>    <span class="c1"># x in m from the start of the subcell, G in m^-3 s^-1</span>
+<span class="n">G_mid</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">generation</span><span class="p">(</span><span class="s2">"P3HTPCBM_BHJ"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">110e-9</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>A thickness sweep is one compiled, vectorised call:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">50e-9</span><span class="p">,</span> <span class="mf">300e-9</span><span class="p">,</span> <span class="mi">101</span><span class="p">)</span>
+<span class="n">sweep</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">run_sweep</span><span class="p">(</span><span class="s2">"P3HTPCBM_BHJ"</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+<span class="n">best</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">sweep</span><span class="o">.</span><span class="n">jsc_subcells</span><span class="p">[</span><span class="s2">"active"</span><span class="p">])]</span>
+</pre></div>
+</div>
+</section>
+<section id="the-same-device-from-yaml">
+<h2>The same device from YAML<a class="headerlink" href="#the-same-device-from-yaml" title="Link to this heading"></a></h2>
+<p>Every run can also be described in a YAML file. <code class="docutils literal notranslate"><span class="pre">examples/opv_p3ht.yaml</span></code> is this device:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">materials_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../data/simsalabim</span><span class="w">     </span><span class="c1"># relative to the YAML file</span>
+<span class="nt">stack</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">incident</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Air</span>
+<span class="w">  </span><span class="nt">layers</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">SiO2</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">1.0e-3</span><span class="p p-Indicator">,</span><span class="nt"> coherent</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">ITO</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">110e-9</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">PEDOT</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">35e-9</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">P3HTPCBM_BHJ</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">220e-9</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">Ca</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">7e-9</span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">material</span><span class="p">:</span><span class="w"> </span><span class="nv">Al</span><span class="p p-Indicator">,</span><span class="nt"> thickness</span><span class="p">:</span><span class="w"> </span><span class="nv">200e-9</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">exit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Air</span>
+<span class="nt">wavelengths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="nv">350e-9</span><span class="p p-Indicator">,</span><span class="nt"> stop</span><span class="p">:</span><span class="w"> </span><span class="nv">800e-9</span><span class="p p-Indicator">,</span><span class="nt"> step</span><span class="p">:</span><span class="w"> </span><span class="nv">1e-9</span><span class="p p-Indicator">}</span>
+<span class="nt">illumination</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AM15G</span>
+<span class="nt">subcells</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">P3HTPCBM_BHJ</span><span class="p p-Indicator">]}</span>
+<span class="nt">sweep</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">layer</span><span class="p">:</span><span class="w"> </span><span class="nv">P3HTPCBM_BHJ</span><span class="p p-Indicator">,</span><span class="nt"> start</span><span class="p">:</span><span class="w"> </span><span class="nv">50e-9</span><span class="p p-Indicator">,</span><span class="nt"> stop</span><span class="p">:</span><span class="w"> </span><span class="nv">300e-9</span><span class="p p-Indicator">,</span><span class="nt"> num</span><span class="p">:</span><span class="w"> </span><span class="nv">51</span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+<p>Run it from the command line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>optitmm<span class="w"> </span>run<span class="w"> </span>examples/opv_p3ht.yaml<span class="w"> </span>--plot
+</pre></div>
+</div>
+<p>The command writes the reflectance, transmittance and per-layer absorptance, the generation profile of each subcell, a summary of the currents, the sweep, and with <code class="docutils literal notranslate"><span class="pre">--plot</span></code> PNG plots. <a class="reference internal" href="yaml_and_cli.html"><span class="doc">YAML run files and the command line</span></a> lists every key and output file. <code class="docutils literal notranslate"><span class="pre">ot.load_run(&quot;examples/opv_p3ht.yaml&quot;)</span></code> builds the same <code class="xref py py-class docutils literal notranslate"><span class="pre">Run</span></code> in Python.</p>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="forward_simulation.html"><span class="doc">Forward simulation</span></a>: angles, polarization, back illumination, coherence, field and absorption profiles, gradients.</p></li>
+<li><p><a class="reference internal" href="materials.html"><span class="doc">Materials</span></a>: nk files, dispersion models and refractiveindex.info.</p></li>
+<li><p><a class="reference internal" href="inversion.html"><span class="doc">n,k inversion</span></a>: recovering n,k and thicknesses from measured R and T.</p></li>
+<li><p>The example notebooks, starting with the Stanford-style OPV calculation.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="change_log.html" class="btn btn-neutral float-right" title="Change Log" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

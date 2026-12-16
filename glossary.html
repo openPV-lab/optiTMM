@@ -1,0 +1,267 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glossary &mdash; optiTMM 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=859e6366" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="API reference" href="modules.html" />
+    <link rel="prev" title="Validating optiTMM" href="validation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/optiTMM_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="units_and_files.html">Units and file formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="materials.html">Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forward_simulation.html">Forward simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_and_cli.html">YAML run files and the command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inversion.html">n,k inversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="optimpv_agents.html">optimPV agents</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Forward simulations:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/01_stanford_style_forward.html">Stanford-style transfer-matrix calculation with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/05_refractiveindex_info.html">n,k from refractiveindex.info → SIMsalabim nk files</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">n,k inversion:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/02_nkfinder_style_inversion.html">NKFinder-style n,k extraction with optiTMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/03_inversion_tutorial.html">n,k inversion from R and T: a guided tour on synthetic data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/04_inversion_optimpv_agents.html">n,k inversion with the optimPV agents: optimisation, Bayesian posterior, device uncertainty</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Notebook gallery:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Notebook_Gallery.html">Notebook gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Physics:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validating optiTMM</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Glossary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#core-terms">Core terms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#stack">Stack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#optical-response">Optical response</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#inversion">Inversion</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">API reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">optiTMM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Glossary</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/openPV-lab/optiTMM/blob/main/docs/source/glossary.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="glossary">
+<h1>Glossary<a class="headerlink" href="#glossary" title="Link to this heading"></a></h1>
+<p>The words used in optiTMM’s code and documentation, and the ones they replace. This page is
+the project’s domain vocabulary (<code class="docutils literal notranslate"><span class="pre">CONTEXT.md</span></code> in the repository).</p>
+<section id="core-terms">
+<h2>Core terms<a class="headerlink" href="#core-terms" title="Link to this heading"></a></h2>
+<p><strong>Forward solve</strong>:
+Computing the optical response (reflectance, transmittance, absorption and generation) of a known stack.
+<em>Avoid</em>: simulation, run, model</p>
+<p><strong>Inversion</strong>:
+Recovering a material’s optical constants — the primary goal — and, optionally, film thicknesses from measured reflectance/transmittance spectra by repeatedly running the forward solve. Thicknesses may instead be fixed from an independent measurement (e.g. profilometry).
+<em>Avoid</em>: NK finding, fitting, extraction</p>
+<section id="stack">
+<h3>Stack<a class="headerlink" href="#stack" title="Link to this heading"></a></h3>
+<p><strong>Stack</strong>:
+The ordered sequence of layers light passes through, bounded by an incident medium and an exit medium.
+<em>Avoid</em>: device, structure, multilayer</p>
+<p><strong>Layer</strong>:
+One film in a stack: a material, a thickness, and whether it is treated coherently.
+<em>Avoid</em>: film, slab</p>
+<p><strong>Incident medium</strong>:
+The semi-infinite, non-absorbing medium light arrives from (usually air).
+<em>Avoid</em>: ambient, superstrate, layer 0</p>
+<p><strong>Exit medium</strong>:
+The semi-infinite medium behind the last layer, into which transmitted light leaves.
+<em>Avoid</em>: substrate, back medium</p>
+<p><strong>Material</strong>:
+A named source of optical constants (complex refractive index n + ik versus wavelength) that layers refer to; either tabulated or a dispersion model.
+<em>Avoid</em>: nk file, index</p>
+<p><strong>Tabulated material</strong>:
+A material whose n, k are measured values at discrete wavelengths, read from an nk file and interpolated; undefined outside its wavelength range.
+<em>Avoid</em>: data material, file material</p>
+<p><strong>Dispersion model</strong>:
+A material whose n, k come from a parametric formula (e.g. Cauchy, Tauc–Lorentz, Drude); its parameters are what inversion fits.
+<em>Avoid</em>: oscillator, fit model, parametric material</p>
+<p><strong>Coherent layer</strong>:
+A layer thin enough that light reflected within it interferes; it is described by field amplitudes and phase.
+<em>Avoid</em>: thin layer</p>
+<p><strong>Incoherent layer</strong>:
+A layer thick enough (e.g. glass, a Si wafer) that interference averages out; only intensities are tracked through it. Layers thinner than 1 µm are always solved coherently, even when marked incoherent (the intensity treatment can turn non-physical for thin absorbing layers).
+<em>Avoid</em>: thick layer, substrate</p>
+<p><strong>Coherent group</strong>:
+A maximal run of adjacent coherent layers between two incoherent layers or media, solved together as one interference stack.
+<em>Avoid</em>: coherent block, sub-stack</p>
+</section>
+<section id="optical-response">
+<h3>Optical response<a class="headerlink" href="#optical-response" title="Link to this heading"></a></h3>
+<p><strong>Layer absorptance</strong>:
+The fraction of incident photons at a given wavelength absorbed in one layer, integrated over its thickness.
+<em>Avoid</em>: absorption, A</p>
+<p><strong>Absorption profile</strong>:
+The absorbed power density versus depth inside a layer at one wavelength, normalised to the incident power.
+<em>Avoid</em>: field profile, |E|² profile</p>
+<p><strong>Generation rate</strong>:
+Photons absorbed per unit volume per second at a depth, summed over the illumination spectrum; G(x), assuming one electron-hole pair per absorbed photon.
+<em>Avoid</em>: exciton generation, Q</p>
+<p><strong>Illumination</strong>:
+The incident photon spectrum (e.g. AM1.5G) that weights absorption into generation and current.
+<em>Avoid</em>: light source, sun, spectrum</p>
+<p><strong>Jsc_max</strong>:
+The short-circuit current density a layer would deliver if every photon it absorbs were collected (IQE = 100%).
+<em>Avoid</em>: Jsc, current, photocurrent</p>
+<p><strong>Subcell</strong>:
+A named group of one or more layers whose absorbed photons count toward one junction’s current; a tandem has several.
+<em>Avoid</em>: active layer, junction, absorber</p>
+<p><strong>Parasitic absorption</strong>:
+Absorption in any layer that belongs to no subcell.
+<em>Avoid</em>: loss, dead absorption</p>
+<p><strong>AVT</strong>:
+Average visible transmittance: the stack’s transmittance weighted by the illumination and the photopic (eye) response; the figure of merit for semitransparent cells.
+<em>Avoid</em>: transparency, visible T</p>
+<p><strong>LUE</strong>:
+Light utilisation efficiency: the product of a cell’s efficiency (here approximated by Jsc_max) and its AVT.
+<em>Avoid</em>: —</p>
+<p><strong>Sweep</strong>:
+A batch of forward solves of the same stack structure, varying one layer’s thickness (or another numeric parameter) over a set of values.
+<em>Avoid</em>: scan, vary-thickness, parameter study</p>
+</section>
+<section id="inversion">
+<h3>Inversion<a class="headerlink" href="#inversion" title="Link to this heading"></a></h3>
+<p><strong>Inversion problem</strong>:
+The complete specification of an inversion: the unknown material’s dispersion model, the samples and their measured spectra, which parameters are free (with bounds), and the loss.
+<em>Avoid</em>: fit setup, NK problem</p>
+<p><strong>Sample</strong>:
+One physical specimen that was measured: a stack containing the unknown material, with its own (possibly unknown) layer thicknesses.
+<em>Avoid</em>: film, device, specimen</p>
+<p><strong>Measured spectrum</strong>:
+One reflectance or transmittance spectrum of one sample, at a given angle and polarization.
+<em>Avoid</em>: data, curve, experiment</p>
+<p><strong>Model fit</strong>:
+The first inversion stage: fitting a dispersion model’s parameters (and sample thicknesses) to the measured spectra.
+<em>Avoid</em>: rough fit, stage 1</p>
+<p><strong>KK refinement</strong>:
+The optional second inversion stage: a free per-wavelength correction to k on top of the model fit, with the matching correction to n obtained by Kramers–Kronig, so the result stays physically consistent.
+<em>Avoid</em>: point-by-point fit, fine fit, stage 2</p>
+<p><strong>Transparent range</strong>:
+The wavelength range where the unknown material’s k is negligible, used in the thickness search to pin down thicknesses and n before absorption is fitted.
+<em>Avoid</em>: Cauchy regime, Cauchy range</p>
+<p><strong>Baseline correction</strong>:
+A per-spectrum linear scale and offset (measured ≈ a·computed + b) absorbing instrument calibration and weak diffuse scattering.
+<em>Avoid</em>: offset, scattering factor</p>
+<p><strong>Thickness spread</strong>:
+The standard deviation of a layer’s thickness over the measurement spot; spectra are averaged over it, which damps interference fringes.
+<em>Avoid</em>: non-uniformity, roughness</p>
+<p><strong>Noise level</strong>:
+The standard deviation σ of one measured spectrum’s random error, fixed or fitted, which sets that spectrum’s weight in the likelihood.
+<em>Avoid</em>: weight, error bar, uncertainty</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="validation.html" class="btn btn-neutral float-left" title="Validating optiTMM" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="modules.html" class="btn btn-neutral float-right" title="API reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Vincent M. Le Corre.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
