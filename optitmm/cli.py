@@ -1,4 +1,8 @@
-"""Command line: ``optitmm run device.yaml [--out DIR] [--plot]``."""
+"""Command line: ``optitmm run device.yaml [--out DIR] [--plot]``.
+
+``optitmm run`` performs the forward solve (and sweep, if any) of a YAML run file and
+writes the outputs with :func:`~optitmm.io.write_outputs`.
+"""
 
 from __future__ import annotations
 
@@ -12,6 +16,22 @@ from .materials import MaterialError
 
 
 def _cmd_run(args) -> int:
+    """Run ``optitmm run``: forward solve, optional sweep, write outputs.
+
+    Prints each subcell's (or, without subcells, each layer's) Jsc_max in mA/cm^2
+    when the run has an illumination, and the number of files written. The output
+    directory defaults to the run file's path without its suffix.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Parsed arguments with ``file``, ``out`` and ``plot``.
+
+    Returns
+    -------
+    status : int
+        Exit status, 0.
+    """
     run = load_run(args.file)
     result = run.solve()
     sweep = run.run_sweep(run.sweep.layer, run.sweep.values) if run.sweep else None
@@ -25,6 +45,21 @@ def _cmd_run(args) -> int:
 
 
 def main(argv=None) -> int:
+    """Entry point of the ``optitmm`` command.
+
+    Parameters
+    ----------
+    argv : list of str, optional
+        Command-line arguments without the program name. Default is
+        ``sys.argv[1:]``.
+
+    Returns
+    -------
+    status : int
+        Exit status: 0 on success, 2 if the run file or a material cannot be read
+        (:class:`ConfigError`, :class:`MaterialError` or ``FileNotFoundError``,
+        reported on stderr).
+    """
     parser = argparse.ArgumentParser(prog="optitmm", description="JAX transfer-matrix optics")
     sub = parser.add_subparsers(dest="command", required=True)
     p_run = sub.add_parser("run", help="forward solve of a YAML run file")

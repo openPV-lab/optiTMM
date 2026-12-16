@@ -8,6 +8,33 @@ import numpy as np
 
 
 def plot_result(result, outdir, sweep=None) -> list[Path]:
+    """Plot a forward-solve result (and sweep) to PNG files.
+
+    Writes ``RTA.png`` (R, layer absorptances and T stacked versus wavelength in nm);
+    with an illumination spectrum also ``generation.png`` (G versus position in nm, one
+    curve per subcell or one over all layers); and with a sweep and an illumination
+    spectrum ``sweep.png`` (Jsc_max in mA/cm^2 versus the swept thickness in nm, per
+    subcell or, without subcells, per layer). Uses the non-interactive ``Agg`` backend.
+
+    Parameters
+    ----------
+    result : RunResult
+        The forward-solve result.
+    outdir : str or os.PathLike
+        Directory to write into; must exist.
+    sweep : SweepResult, optional
+        Sweep result to plot. Default is None.
+
+    Returns
+    -------
+    written : list of pathlib.Path
+        The PNG files written.
+
+    Raises
+    ------
+    ImportError
+        If matplotlib is not installed.
+    """
     try:
         import matplotlib
 

@@ -1,4 +1,9 @@
-"""YAML run files: build the same Python objects as the API."""
+"""YAML run files: build the same Python objects as the API.
+
+A run file is parsed into a :class:`~optitmm.Run` (with its :class:`~optitmm.Stack`,
+layers, wavelengths and optional sweep); see ``docs/source/yaml_and_cli.md`` for the
+keys and their defaults.
+"""
 
 from __future__ import annotations
 
@@ -14,7 +19,7 @@ from .stack import Layer, Stack
 
 
 class ConfigError(ValueError):
-    """A run file is malformed."""
+    """A run file is malformed (unknown key, missing section or invalid value)."""
 
 
 RUN_KEYS = {
@@ -24,6 +29,13 @@ RUN_KEYS = {
 
 
 def _num(value, what):
+    """Convert ``value`` to float (YAML may read ``1e-9`` as a string).
+
+    Raises
+    ------
+    ConfigError
+        If ``value`` is not a number; the message names it as ``what``.
+    """
     try:
         return float(value)
     except (TypeError, ValueError):
@@ -31,12 +43,34 @@ def _num(value, what):
 
 
 def _check_keys(mapping: Mapping, allowed: set, where: str):
+    """Raise :class:`ConfigError` if ``mapping`` has keys outside ``allowed``."""
     unknown = set(mapping) - allowed
     if unknown:
         raise ConfigError(f"Unknown key(s) {sorted(unknown)} in {where}; allowed: {sorted(allowed)}")
 
 
 def parse_layer(spec: Mapping[str, Any], i: int) -> Layer:
+    """Build a :class:`~optitmm.Layer` from one entry of ``stack.layers``.
+
+    Parameters
+    ----------
+    spec : mapping
+        Layer entry with keys ``material`` and ``thickness`` (in m, required),
+        ``coherent`` (default ``True``) and ``name`` (default: the material name).
+    i : int
+        Index of the entry in ``stack.layers``, used in error messages.
+
+    Returns
+    -------
+    layer : Layer
+        The layer.
+
+    Raises
+    ------
+    ConfigError
+        If ``spec`` is not a mapping, has unknown keys, lacks ``material`` or
+        ``thickness``, or the thickness is not a number.
+    """
     if not isinstance(spec, Mapping):
         raise ConfigError(f"stack.layers[{i}] must be a mapping, got {spec!r}")
     _check_keys(spec, {"material", "thickness", "coherent", "name"}, f"stack.layers[{i}]")
@@ -51,6 +85,26 @@ def parse_layer(spec: Mapping[str, Any], i: int) -> Layer:
 
 
 def parse_stack(spec: Mapping[str, Any]) -> Stack:
+    """Build a :class:`~optitmm.Stack` from the ``stack`` section.
+
+    Parameters
+    ----------
+    spec : mapping
+        Section with keys ``layers`` (required, non-empty list, front to back),
+        ``incident`` (incident medium, default ``"Air"``) and ``exit`` (exit
+        medium, default ``"Air"``).
+
+    Returns
+    -------
+    stack : Stack
+        The stack.
+
+    Raises
+    ------
+    ConfigError
+        If ``spec`` is not a mapping, has unknown keys or has no layers, or a
+        layer entry is invalid.
+    """
     if not isinstance(spec, Mapping):
         raise ConfigError("'stack' must be a mapping with 'layers'")
     _check_keys(spec, {"incident", "layers", "exit"}, "stack")
@@ -65,6 +119,25 @@ def parse_stack(spec: Mapping[str, Any]) -> Stack:
 
 
 def parse_wavelengths(spec) -> np.ndarray:
+    """Build the wavelength grid from the ``wavelengths`` entry.
+
+    Parameters
+    ----------
+    spec : mapping or list
+        ``{start, stop, step}`` (inclusive, evenly spaced) or an explicit list of
+        wavelengths, all in m.
+
+    Returns
+    -------
+    wavelengths : numpy.ndarray
+        Wavelengths in m.
+
+    Raises
+    ------
+    ConfigError
+        If ``spec`` is neither form, has unknown or missing keys, or contains a
+        value that is not a number.
+    """
     if isinstance(spec, Mapping):
         _check_keys(spec, {"start", "stop", "step"}, "wavelengths")
         try:
@@ -77,6 +150,26 @@ def parse_wavelengths(spec) -> np.ndarray:
 
 
 def parse_sweep(spec) -> SweepSpec:
+    """Build a sweep from the ``sweep`` entry.
+
+    Parameters
+    ----------
+    spec : mapping
+        ``{layer, start, stop, num}`` (evenly spaced values, inclusive) or
+        ``{layer, values: [...]}``; ``values`` takes precedence if both are given.
+
+    Returns
+    -------
+    sweep : SweepSpec
+        Layer name and the values to sweep (thicknesses in m).
+
+    Raises
+    ------
+    ConfigError
+        If ``spec`` is not a mapping with ``layer``, has unknown keys, lacks
+        ``start``, ``stop`` or ``num`` without ``values``, or contains a value
+        that is not a number.
+    """
     if not isinstance(spec, Mapping) or "layer" not in spec:
         raise ConfigError("sweep needs 'layer' and either start/stop/num or values")
     _check_keys(spec, {"layer", "start", "stop", "num", "values"}, "sweep")
@@ -92,6 +185,33 @@ def parse_sweep(spec) -> SweepSpec:
 
 
 def run_from_dict(cfg: Mapping[str, Any], base_dir: str | os.PathLike = ".") -> Run:
+    """Build a :class:`~optitmm.Run` from a parsed run file.
+
+    Only ``stack`` is required. Defaults: ``materials_dir`` ``"."`` (relative to
+    ``base_dir``), ``illumination`` ``"AM15G"``, ``illumination_side`` ``"front"``,
+    ``angle_deg`` ``0``, ``polarization`` ``"unpolarized"``, no ``photopic``,
+    ``subcells`` or ``sweep``, ``output.points_per_layer`` ``100``; ``wavelengths``
+    defaults to the :class:`~optitmm.Run` default (300-1000 nm, 1 nm step).
+
+    Parameters
+    ----------
+    cfg : mapping
+        Top-level run-file mapping (keys in :data:`RUN_KEYS`).
+    base_dir : str or os.PathLike, optional
+        Directory against which ``materials_dir`` is resolved. Default is ``"."``.
+
+    Returns
+    -------
+    run : Run
+        The run, ready for :meth:`~optitmm.Run.solve`.
+
+    Raises
+    ------
+    ConfigError
+        If ``cfg`` is not a mapping, has unknown keys, lacks ``stack``, contains
+        an invalid entry, or :class:`~optitmm.Run` rejects the values
+        (``ValueError`` or ``KeyError``).
+    """
     if not isinstance(cfg, Mapping):
         raise ConfigError("A run file must be a mapping at the top level")
     _check_keys(cfg, RUN_KEYS, "run file")
@@ -124,7 +244,20 @@ def run_from_dict(cfg: Mapping[str, Any], base_dir: str | os.PathLike = ".") -> 
 
 
 def load_run(path: str | os.PathLike) -> Run:
-    """Load a YAML run file. Relative paths are resolved from the file's directory."""
+    """Load a YAML run file.
+
+    Relative paths are resolved from the file's directory.
+
+    Parameters
+    ----------
+    path : str or os.PathLike
+        The YAML run file.
+
+    Returns
+    -------
+    run : Run
+        The run described by the file.
+    """
     path = Path(path)
     with path.open() as fh:
         cfg = yaml.safe_load(fh)

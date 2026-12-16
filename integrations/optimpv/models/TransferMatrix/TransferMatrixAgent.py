@@ -61,6 +61,7 @@ LEGACY_SUBSTRATE_THICKNESS = 1.1e-3  # m, replaces the old agents' substrate thi
 
 
 def _as_list(value, n=None):
+    """Wrap ``value`` in a list (``n`` Nones for None); lists and tuples are copied."""
     if value is None:
         return [None] * (n or 1)
     if isinstance(value, (str, bytes, int, float, bool)) or not isinstance(value, (list, tuple)):
@@ -70,7 +71,44 @@ def _as_list(value, n=None):
 
 def legacy_run(layers, thicknesses, activeLayer, lambda_min, lambda_max, lambda_step,
                mat_dir, spectrum, photopic_file):
-    """Translate the original TransferMatrixAgent arguments into an optiTMM Run."""
+    """Translate the original TransferMatrixAgent arguments into an optiTMM Run.
+
+    ``layers[0]`` becomes an incoherent substrate lit from air (a thickness of 0
+    means ``LEGACY_SUBSTRATE_THICKNESS``, 1.1 mm), the films in between become
+    coherent layers, the last entry becomes the exit medium and ``activeLayer``
+    becomes the single subcell ``'active'``.
+
+    Parameters
+    ----------
+    layers : list of str
+        Material names (``nk_<name>.txt`` in ``mat_dir``): substrate, films,
+        exit medium.
+    thicknesses : list of float
+        Thicknesses in m, one per entry of ``layers`` (the last one is unused).
+    activeLayer : int
+        Index in ``layers`` of the layer that makes current.
+    lambda_min, lambda_max, lambda_step : float
+        Wavelength grid in m.
+    mat_dir : str
+        Directory of the nk files and spectra.
+    spectrum : str
+        Illumination spectrum file.
+    photopic_file : str or None
+        Photopic response file, needed for AVT and LUE.
+
+    Returns
+    -------
+    run : optitmm.Run
+        The run, with stack, wavelengths, illumination, photopic response and
+        subcell ``'active'``.
+
+    Raises
+    ------
+    ValueError
+        If ``layers`` and ``thicknesses`` differ in length, ``layers`` has fewer
+        than 3 entries, or ``activeLayer`` does not index a film between the
+        substrate and the exit medium.
+    """
     if len(layers) != len(thicknesses):
         raise ValueError('layers and thicknesses must have the same length')
     if len(layers) < 3:
@@ -89,41 +127,116 @@ def legacy_run(layers, thicknesses, activeLayer, lambda_min, lambda_max, lambda_
 class TransferMatrixAgent(BaseAgent):
     """optimPV agent for transfer-matrix simulations with optiTMM.
 
+    The device is given either as ``stack`` (an optiTMM Stack, Run or YAML run
+    file) or, when ``stack`` is None, by the original arguments (``layers``,
+    ``thicknesses``, ``activeLayer``, ...), which keep their old meaning; see the
+    module docstring for both, and for the parameter names and exp_format values.
+
     Parameters
     ----------
     params : list of FitParam
         Parameters of the optimisation (see the module docstring for names).
     y : array-like or list, optional
         Target data, one entry per exp_format, by default None.
-    layers, thicknesses, activeLayer, lambda_min, lambda_max, lambda_step, x_step,
-    mat_dir, spectrum, photopic_file :
-        The original arguments; used only when ``stack`` is None.
+    layers : list of str, optional
+        Original argument: material names, substrate first and exit medium last.
+        Used only when ``stack`` is None (then required), by default None.
+    thicknesses : list of float, optional
+        Original argument: thicknesses in m, one per entry of ``layers``; 0 for
+        the substrate means 1.1 mm (``LEGACY_SUBSTRATE_THICKNESS``). Used only
+        when ``stack`` is None (then required), by default None.
+    activeLayer : int, optional
+        Original argument: index in ``layers`` of the layer that makes current;
+        it becomes the subcell ``'active'``. By default None.
+    lambda_min : float, optional
+        Shortest wavelength in m, by default 350e-9.
+    lambda_max : float, optional
+        Longest wavelength in m, by default 800e-9.
+    lambda_step : float, optional
+        Wavelength step in m, by default 1e-9.
+    x_step : float, optional
+        Accepted for compatibility and ignored: absorption profiles are
+        analytic. By default 1e-9.
+    mat_dir : str, optional
+        Original argument: directory of the nk files and spectra. Required when
+        ``stack`` is None, by default None.
+    spectrum : str, optional
+        Original argument: illumination spectrum file. Required when ``stack``
+        is None, by default None.
+    photopic_file : str, optional
+        Original argument: photopic response file, needed for AVT and LUE, by
+        default None.
     exp_format : str or list of str, optional
         Outputs to compare or optimise, by default 'Jsc'.
-    metric, loss, threshold, minimize :
-        As in the other optimPV agents, one per exp_format (``metric=None`` and
-        ``loss=None`` return the raw value, e.g. to maximise Jsc).
-    tracking_metric, tracking_loss, tracking_exp_format, tracking_y, tracking_X :
-        Extra metrics reported by run_Ax but not optimised.
+    metric : str or list of str, optional
+        As in the other optimPV agents, one per exp_format. ``metric=None`` (with
+        ``loss=None``) returns the raw value, e.g. to maximise Jsc. By default None.
+    loss : str or list of str, optional
+        optimPV loss applied to the metric, one per exp_format; None returns the
+        raw value. By default None.
+    threshold : float or list of float, optional
+        Objective thresholds, one per exp_format, by default 10.
+    minimize : bool or list of bool, optional
+        Whether each objective is minimised, by default False.
+    tracking_metric : str or list of str, optional
+        Metrics of extra outputs reported by run_Ax but not optimised, by
+        default None (no tracking).
+    tracking_loss : str or list of str, optional
+        Losses of the tracked outputs, by default 'linear' for each.
+    tracking_exp_format : str or list of str, optional
+        Tracked outputs, by default the same as exp_format.
+    tracking_y : array-like or list, optional
+        Targets of the tracked outputs; by default the matching entries of ``y``
+        (then every tracked format must be in exp_format).
     transforms : str or list of str, optional
-        Data transformation before the metric, see optimpv.general.transform_data.
+        Data transformation before the metric, see optimpv.general.transform_data,
+        by default 'linear'.
     name : str, optional
         Agent name, by default 'TM'.
     stack : optitmm.Stack, optitmm.Run or str, optional
         The device. A Run or YAML file carries its own wavelengths, spectra and
-        subcells; with a Stack they come from the arguments below.
+        subcells; with a Stack they come from the arguments below. By default
+        None (use the original arguments).
     X : array-like or list, optional
-        Wavelengths (m) of spectral targets in ``y``, one entry per exp_format.
+        Wavelengths (m) of spectral targets in ``y``, one entry per exp_format;
+        by default the run's wavelengths.
+    tracking_X : array-like or list, optional
+        Wavelengths (m) of the tracked spectral targets; by default the matching
+        entries of ``X``.
     wavelengths : array-like, optional
         Wavelengths (m) for a Stack; default lambda_min..lambda_max.
     materials_dir : str, optional
         Where ``nk_<name>.txt`` and spectra are found (default: mat_dir or '.').
-    illumination, photopic : str, optional
-        Spectrum files for a Stack (defaults: spectrum / photopic_file, else 'AM15G').
+    illumination : str, optional
+        Illumination spectrum file for a Stack (default: spectrum, else 'AM15G').
+    photopic : str, optional
+        Photopic response file for a Stack (default: photopic_file).
     subcells : dict, optional
         ``{name: [layer names]}`` for a Stack.
-    angle_deg, polarization, illumination_side :
-        Passed to optiTMM for a Stack.
+    angle_deg : float, optional
+        Angle of incidence in degrees, passed to optiTMM for a Stack, by default 0.0.
+    polarization : str, optional
+        Passed to optiTMM for a Stack, by default 'unpolarized'.
+    illumination_side : str, optional
+        Passed to optiTMM for a Stack, by default 'front'.
+
+    Attributes
+    ----------
+    run_template : optitmm.Run
+        The run that parameters are applied to, with layer names frozen and the
+        illumination and photopic spectra already read.
+    legacy : bool
+        True when the device was given by the original arguments.
+
+    Raises
+    ------
+    ValueError
+        If required original arguments are missing, the per-exp_format
+        arguments differ in length, an exp_format is invalid or lacks what it
+        needs (illumination, photopic file, subcells), or the tracking arguments
+        are inconsistent.
+    TypeError
+        If ``stack`` is not an optitmm Stack, Run or path.
     """
 
     def __init__(self, params, y=None, layers=None, thicknesses=None, activeLayer=None,
@@ -239,9 +352,18 @@ class TransferMatrixAgent(BaseAgent):
 
     @property
     def stack(self):
+        """The template's :class:`optitmm.Stack` (before parameters are applied)."""
         return self.run_template.stack
 
     def _check_format(self, form):
+        """Check that exp_format ``form`` is valid and the run has what it needs.
+
+        Raises
+        ------
+        ValueError
+            If ``form`` is unknown, or needs an illumination spectrum, a photopic
+            file or (enough) subcells that the run does not have.
+        """
         run = self.run_template
         needs_light = form in SCALAR_FORMATS or form.startswith('Jsc_')
         if needs_light and run.illumination is None:
@@ -263,10 +385,30 @@ class TransferMatrixAgent(BaseAgent):
                          f'({list(run.stack.names)})')
 
     def _y(self, i):
+        """Target data of exp_format ``i`` (``y`` itself if it is not a list)."""
         return self.y[i] if isinstance(self.y, list) else self.y
 
     def _layer_index(self, token):
-        """Stack index of a layer token from a parameter name; 'exit'/'incident' for the media."""
+        """Stack index of a layer token from a parameter name.
+
+        Parameters
+        ----------
+        token : str
+            A layer index (counted like the old agent), a layer name, or
+            ``'exit'``/``'incident'``.
+
+        Returns
+        -------
+        index : int or str
+            The stack layer index, or ``'exit'``/``'incident'`` for the media
+            (with the original arguments, index ``len(stack.layers)`` is the exit
+            medium).
+
+        Raises
+        ------
+        ValueError
+            If a numeric index is beyond the stack.
+        """
         stack = self.run_template.stack
         if token in ('exit', 'incident'):
             return token
@@ -282,7 +424,30 @@ class TransferMatrixAgent(BaseAgent):
     # -- simulation ----------------------------------------------------------------------------
 
     def build_run(self, parameters):
-        """optiTMM Run with ``parameters`` (already rescaled, SI) applied to the template."""
+        """optiTMM Run with ``parameters`` (rescaled, SI) applied to the template.
+
+        ``d_*`` set thicknesses, ``nk_*`` set materials (of layers or outer media),
+        ``model__*`` set dispersion-model parameters; other names are ignored.
+
+        Parameters
+        ----------
+        parameters : dict
+            ``{parameter name: value}`` in SI units.
+
+        Returns
+        -------
+        run : optitmm.Run
+            A copy of :attr:`run_template` with the new stack; it shares the
+            template's cache of loaded nk files.
+
+        Raises
+        ------
+        ValueError
+            If a ``model__`` name is malformed, targets an outer medium or a layer
+            without a dispersion model.
+        KeyError
+            If a model term has no parameter of that name.
+        """
         base = self.run_template
         layers = list(base.stack.layers)
         media = {'incident': base.stack.incident, 'exit': base.stack.exit}
@@ -326,11 +491,41 @@ class TransferMatrixAgent(BaseAgent):
         return run
 
     def solve(self, parameters):
-        """Full optiTMM result (``optitmm.RunResult``) for optimiser-scaled ``parameters``."""
+        """Full optiTMM result for optimiser-scaled ``parameters``.
+
+        Parameters
+        ----------
+        parameters : dict
+            ``{parameter name: value}`` as the optimiser sees them (before
+            ``params_rescale``).
+
+        Returns
+        -------
+        result : optitmm.RunResult
+            Spectra, absorptances, profiles, generation rate and currents.
+        """
         return self.build_run(self.params_rescale(parameters, self.params)).solve()
 
     def output(self, result, form, X=None):
-        """Value of one exp_format from an optiTMM RunResult (spectra interpolated onto X)."""
+        """Value of one exp_format from a RunResult (spectra interpolated onto X).
+
+        Parameters
+        ----------
+        result : optitmm.RunResult
+            Result of :meth:`solve`.
+        form : str
+            The exp_format, e.g. ``'Jsc'``, ``'Jsc_<subcell>'``, ``'AVT'``, ``'R'``
+            or ``'A_<layer or subcell>'``.
+        X : array-like, optional
+            Wavelengths in m to interpolate spectra onto; by default the run's
+            wavelengths.
+
+        Returns
+        -------
+        value : float or numpy.ndarray
+            A scalar (Jsc in A/m^2; NaN for AVT, LUE, mismatch or parasitic when
+            optiTMM gives None) or a spectrum.
+        """
         if form == 'Jsc':
             return sum(result.jsc_subcells.values())
         if form.startswith('Jsc_'):
@@ -352,7 +547,22 @@ class TransferMatrixAgent(BaseAgent):
         return np.interp(np.asarray(X, dtype=float), result.wavelengths, np.asarray(spec))
 
     def target_metric(self, y, yfit=None, metric_name=None):
-        """Raw value when no metric is given, else optimpv's calc_metric."""
+        """Raw value when no metric is given, else optimpv's calc_metric.
+
+        Parameters
+        ----------
+        y : float or array-like
+            Target data (or the raw value when no metric is given).
+        yfit : float or array-like, optional
+            Computed values, by default None.
+        metric_name : str, optional
+            Metric name for calc_metric; None or ``''`` returns ``y``.
+
+        Returns
+        -------
+        value : float or array-like
+            ``y``, or the metric of ``y`` against ``yfit``.
+        """
         if metric_name is None or metric_name == '':
             return y
         return calc_metric(y, yfit, metric_name=metric_name)
@@ -360,8 +570,21 @@ class TransferMatrixAgent(BaseAgent):
     def run(self, parameters):
         """Run the simulation and return (Jsc, AVT, LUE) like the original agent.
 
-        Jsc is the sum over subcells in A/m^2; AVT and LUE are NaN without a photopic file.
         Use :meth:`solve` for everything else (spectra, per-layer currents, profiles).
+
+        Parameters
+        ----------
+        parameters : dict
+            ``{parameter name: value}`` as the optimiser sees them.
+
+        Returns
+        -------
+        Jsc : float
+            Sum over subcells in A/m^2 (NaN without subcells).
+        AVT : float
+            Average visible transmittance (NaN without a photopic file).
+        LUE : float
+            Light utilisation efficiency (NaN without a photopic file).
         """
         result = self.solve(parameters)
         jsc = sum(result.jsc_subcells.values()) if result.run.subcells else np.nan
@@ -370,6 +593,7 @@ class TransferMatrixAgent(BaseAgent):
         return jsc, np.nan if avt is None else avt, np.nan if lue is None else lue
 
     def _score(self, value, y, X, metric, loss):
+        """Loss of ``value`` against ``y``; the raw metric when ``loss`` is None."""
         if loss is None:
             return self.target_metric(value, metric_name=metric)
         if self.transforms == 'linear':
@@ -380,7 +604,18 @@ class TransferMatrixAgent(BaseAgent):
         return loss_function(metric_value, loss=loss)
 
     def run_Ax(self, parameters):
-        """Run the simulation and return {metric name: value} for the optimiser."""
+        """Run the simulation and return {metric name: value} for the optimiser.
+
+        Parameters
+        ----------
+        parameters : dict
+            ``{parameter name: value}`` as the optimiser sees them.
+
+        Returns
+        -------
+        values : dict
+            ``{metric name: loss}`` for every exp_format, plus the tracking metrics.
+        """
         result = self.solve(parameters)
         out = {}
         for i, form in enumerate(self.exp_format):
