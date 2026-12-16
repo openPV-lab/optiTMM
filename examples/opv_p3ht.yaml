@@ -1,0 +1,20 @@
+# Classic P3HT:PCBM cell (Burkhard, Hoke & McGehee, Adv. Mater. 2010).
+# n,k files and AM15G.txt come from SIMsalabim (https://github.com/kostergroup/SIMsalabim),
+# copied into data/simsalabim. Run from the repository root:
+#   optitmm run examples/opv_p3ht.yaml --plot
+materials_dir: ../data/simsalabim
+stack:
+  incident: Air
+  layers:
+    - {material: SiO2, thickness: 1.0e-3, coherent: false}   # 1 mm glass substrate
+    - {material: ITO, thickness: 110e-9}
+    - {material: PEDOT, thickness: 35e-9}
+    - {material: P3HTPCBM_BHJ, thickness: 220e-9}
+    - {material: Ca, thickness: 7e-9}
+    - {material: Al, thickness: 200e-9}
+  exit: Air
+wavelengths: {start: 350e-9, stop: 800e-9, step: 1e-9}
+illumination: AM15G
+subcells: {active: [P3HTPCBM_BHJ]}
+sweep: {layer: P3HTPCBM_BHJ, start: 50e-9, stop: 300e-9, num: 51}
+output: {points_per_layer: 100}
