@@ -1,4 +1,9 @@
-"""Stack and Layer: the structure light passes through."""
+"""Stack and Layer: the structure light passes through.
+
+A :class:`Stack` is an ordered sequence of :class:`Layer` objects between a
+semi-infinite incident medium and exit medium. Layers marked incoherent are only
+solved incoherently when at least :data:`MIN_INCOHERENT_THICKNESS` (1 um) thick.
+"""
 
 from __future__ import annotations
 
@@ -18,18 +23,54 @@ MIN_INCOHERENT_THICKNESS = 1e-6
 
 
 def incoherent_flags(layers: Sequence["Layer"], thicknesses=None) -> tuple[bool, ...]:
-    """Which layers are solved incoherently: marked incoherent and >= MIN_INCOHERENT_THICKNESS."""
+    """Flag the layers that are solved incoherently.
+
+    A layer is solved incoherently when it is marked incoherent
+    (``coherent=False``) and at least :data:`MIN_INCOHERENT_THICKNESS` thick.
+
+    Parameters
+    ----------
+    layers : sequence of Layer
+        The layers, front to back.
+    thicknesses : array_like, optional
+        Concrete thicknesses in m to use instead of the layers' own, one per layer.
+        Default is None (use ``layer.thickness``).
+
+    Returns
+    -------
+    flags : tuple of bool
+        One flag per layer, True where the layer is solved incoherently.
+    """
     d = [layer.thickness for layer in layers] if thicknesses is None else np.asarray(thicknesses, float)
     return tuple((not layer.coherent) and float(t) >= MIN_INCOHERENT_THICKNESS for layer, t in zip(layers, d))
 
 
 @dataclass(frozen=True)
 class Layer:
-    """One film: a material reference, a thickness in m, and its coherence.
+    """One film in a stack: a material reference, a thickness in m, and its coherence.
 
-    ``material`` is a name (``nk_<name>.txt`` in the materials directory), a
-    dict (``{"model": [...]}``, ``{"n": 1.5, "k": 0}``, ``{"file": ...}``) or a
-    :class:`~optitmm.materials.Material`.
+    Layers marked incoherent but thinner than :data:`MIN_INCOHERENT_THICKNESS`
+    (1 um) are solved coherently.
+
+    Parameters
+    ----------
+    material : str, dict or Material
+        Material reference: a name (``nk_<name>.txt`` in the materials directory),
+        a dict (``{"model": [...]}``, ``{"n": 1.5, "k": 0}``, ``{"file": ...}``)
+        or a :class:`~optitmm.materials.Material`.
+    thickness : float
+        Layer thickness in m; finite, >= 0 and at most 1 cm. Stored as a float.
+    coherent : bool, optional
+        Whether the layer is treated coherently. Default is True.
+    name : str or None, optional
+        Layer name. Default is None (the material's label is used, see
+        :attr:`label`).
+
+    Raises
+    ------
+    ValueError
+        If `thickness` is not finite, is negative, or exceeds 1e-2 m (1 cm), which
+        usually means it was not given in metres.
     """
 
     material: Any
@@ -49,12 +90,40 @@ class Layer:
 
     @property
     def label(self) -> str:
+        """Layer name, or the material's default display name if no name was given."""
         return self.name or material_label(self.material)
 
 
 @dataclass(frozen=True)
 class Stack:
-    """Ordered layers between a semi-infinite incident and exit medium."""
+    """Ordered layers between a semi-infinite incident medium and exit medium.
+
+    Layer names are made unique by appending ``_2``, ``_3``, ... to repeated
+    labels. A :class:`UserWarning` is issued for layers marked incoherent but
+    thinner than :data:`MIN_INCOHERENT_THICKNESS`, which are solved coherently.
+
+    Parameters
+    ----------
+    layers : sequence of Layer
+        The layers, in the order light passes through them (at least one).
+        Stored as a tuple.
+    incident : str, dict or Material, optional
+        Incident medium material reference. Default is ``"Air"``.
+    exit : str, dict or Material, optional
+        Exit medium material reference. Default is ``"Air"``.
+
+    Attributes
+    ----------
+    names : tuple of str
+        Unique layer names, front to back.
+
+    Raises
+    ------
+    ValueError
+        If `layers` is empty or the layer names are not unique.
+    TypeError
+        If an element of `layers` is not a :class:`Layer`.
+    """
 
     layers: Sequence[Layer]
     incident: Any = "Air"
@@ -89,19 +158,50 @@ class Stack:
 
     @property
     def thicknesses(self) -> np.ndarray:
+        """Layer thicknesses in m, front to back."""
         return np.array([layer.thickness for layer in self.layers])
 
     @property
     def incoherent(self) -> tuple[bool, ...]:
-        """Layers solved incoherently (marked incoherent and at least 1 um thick)."""
+        """Per-layer flags: solved incoherently (marked incoherent, >= 1 um)."""
         return incoherent_flags(self.layers)
 
     def incoherent_for(self, thicknesses) -> tuple[bool, ...]:
-        """As :attr:`incoherent`, for other (concrete) thicknesses, e.g. in a sweep."""
+        """As :attr:`incoherent`, for other (concrete) thicknesses, e.g. in a sweep.
+
+        Parameters
+        ----------
+        thicknesses : array_like
+            Layer thicknesses in m, one per layer.
+
+        Returns
+        -------
+        flags : tuple of bool
+            One flag per layer, True where the layer is solved incoherently.
+        """
         return incoherent_flags(self.layers, thicknesses)
 
     def index(self, name: str | int) -> int:
-        """Index of a layer given its name (or an index, passed through)."""
+        """Index of a layer given its name (or an index, passed through).
+
+        Parameters
+        ----------
+        name : str or int
+            Layer name (see :attr:`names`) or integer index; negative indices count
+            from the back.
+
+        Returns
+        -------
+        index : int
+            Non-negative layer index.
+
+        Raises
+        ------
+        IndexError
+            If an integer index is out of range.
+        KeyError
+            If no layer has the given name.
+        """
         if isinstance(name, (int, np.integer)):
             if not -len(self.layers) <= name < len(self.layers):
                 raise IndexError(f"Layer index {name} out of range")
@@ -112,13 +212,36 @@ class Stack:
             raise KeyError(f"No layer named '{name}'. Layers: {list(self.names)}") from None
 
     def with_thickness(self, name: str | int, thickness: float) -> "Stack":
+        """Return a copy of the stack with one layer's thickness changed.
+
+        The modified layer keeps its current name from :attr:`names`.
+
+        Parameters
+        ----------
+        name : str or int
+            Layer name or index (see :meth:`index`).
+        thickness : float
+            New thickness in m.
+
+        Returns
+        -------
+        stack : Stack
+            The new stack.
+        """
         i = self.index(name)
         layers = list(self.layers)
         layers[i] = replace(layers[i], thickness=thickness, name=self.names[i])
         return Stack(layers, self.incident, self.exit)
 
     def reversed(self) -> "Stack":
-        """The same stack seen from the exit side (layer names are kept)."""
+        """The same stack seen from the exit side (layer names are kept).
+
+        Returns
+        -------
+        stack : Stack
+            A stack with the layers in reverse order and the incident and exit
+            media swapped.
+        """
         layers = [replace(layer, name=name) for layer, name in zip(self.layers, self.names)]
         return Stack(layers[::-1], self.exit, self.incident)
 

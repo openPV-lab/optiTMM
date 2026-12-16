@@ -27,10 +27,16 @@ __version__ = "0.1.0"
 
 
 def use_float32() -> None:
-    """Switch JAX to 32-bit floats (faster on GPU, less robust). Call before solving."""
+    """Switch JAX to 32-bit floats.
+
+    Faster on GPU, less robust. Call before solving.
+    """
     jax.config.update("jax_enable_x64", False)
 
 
 def use_float64() -> None:
-    """Switch JAX back to 64-bit floats (the default)."""
+    """Switch JAX back to 64-bit floats (the default).
+
+    Undoes :func:`use_float32`.
+    """
     jax.config.update("jax_enable_x64", True)

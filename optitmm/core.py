@@ -1,14 +1,19 @@
 """Pure-JAX optical core: stable coherent and incoherent recursions.
 
 Everything here works on plain arrays so it can be jitted, vmapped and
-differentiated. Shapes: ``L`` layers, ``W`` wavelengths. Layer coherence and
-polarization are static; thicknesses, refractive indices, wavelengths and the
-angle are traced.
+differentiated. Shapes: ``L`` layers, ``W`` wavelengths, so per-layer arrays are
+``(L, W)``. All quantities are in SI units (m, 1/m) and angles are in rad. Layer
+coherence and polarization are static; thicknesses, refractive indices,
+wavelengths and the angle are traced.
 
 Conventions follow Byrnes' ``tmm`` (n + ik with k >= 0 absorbing, Fresnel
 coefficients for the E-field), but the recursions are written so that every
-exponential has magnitude <= 1 (see docs/adr/0004).
+exponential has magnitude <= 1 (see ``docs/adr/0004``). Each coherent group is
+solved with Airy-type reflection/transmission recursions; incoherent layers are
+connected by an intensity (power) recursion.
 
+Notes
+-----
 Absorption profile in each layer (power per unit length, normalised to the
 incident power), for 0 <= x <= d::
 
@@ -26,7 +31,48 @@ POLARIZATIONS = ("s", "p", "unpolarized")
 
 
 class OpticalResult(NamedTuple):
-    """Result of one optical solve. All arrays carry a trailing wavelength axis."""
+    """Result of one optical solve.
+
+    All arrays carry a trailing wavelength axis. The absorption profile of layer
+    ``j`` at depth ``x`` (m, 0 <= x <= ``d[j]``), normalised to the incident
+    power, is::
+
+        A(x) = c_f exp(-alpha x) + c_b exp(-alpha (d - x)) + Re(c_x exp(i q x))
+
+    and ``e_f``, ``e_b``, ``e_x`` give ``|E|^2`` in the same form.
+
+    Attributes
+    ----------
+    R : jax.Array
+        Reflectance, shape ``(W,)``.
+    T : jax.Array
+        Transmittance, shape ``(W,)``.
+    A : jax.Array
+        Layer absorptance, shape ``(L, W)``.
+    c_f : jax.Array
+        Profile coefficient decaying from the layer's left side, shape ``(L, W)``,
+        in 1/m.
+    c_b : jax.Array
+        Profile coefficient decaying from the layer's right side, shape ``(L, W)``,
+        in 1/m.
+    c_x : jax.Array
+        Complex interference coefficient of the profile, shape ``(L, W)``, in 1/m.
+    alpha : jax.Array
+        Power attenuation coefficient, shape ``(L, W)``, in 1/m.
+    q : jax.Array
+        Interference wavenumber, shape ``(L, W)``, in 1/m.
+    d : jax.Array
+        Layer thicknesses, shape ``(L,)``, in m.
+    e_f : jax.Array
+        ``|E|^2`` coefficient multiplying ``exp(-alpha x)``, shape ``(L, W)``,
+        normalised to a unit incident field amplitude.
+    e_b : jax.Array
+        ``|E|^2`` coefficient multiplying ``exp(-alpha (d - x))``, shape ``(L, W)``,
+        normalised to a unit incident field amplitude.
+    e_x : jax.Array
+        Complex ``|E|^2`` interference coefficient, shape ``(L, W)``, normalised to
+        a unit incident field amplitude.
+    """
 
     R: jax.Array  # (W,) reflectance
     T: jax.Array  # (W,) transmittance
@@ -48,10 +94,24 @@ class OpticalResult(NamedTuple):
 
 
 def n_cos(n: jax.Array, beta: jax.Array) -> jax.Array:
-    """n cos(theta) in a medium of index ``n`` for Snell invariant ``beta``.
+    """Compute n cos(theta) in a medium of index ``n`` for Snell invariant ``beta``.
 
-    Picks the forward-going branch: Im > 0 (decaying), or Re > 0 when the
-    imaginary part vanishes.
+    Evaluates ``sqrt(n^2 - beta^2)`` and picks the forward-going branch:
+    Im > 0 (decaying), or Re > 0 when the imaginary part vanishes (within a
+    relative tolerance of 1e-12).
+
+    Parameters
+    ----------
+    n : jax.Array
+        Complex refractive index of the medium.
+    beta : jax.Array
+        Snell invariant ``n_in sin(theta_in)``, broadcastable against ``n``.
+
+    Returns
+    -------
+    nc : jax.Array
+        Complex n cos(theta) on the forward-going branch, broadcast shape of
+        ``n`` and ``beta``.
     """
     z = jnp.sqrt(n * n - beta * beta + 0j)
     tol = 1e-12 * (jnp.abs(z) + 1.0)
@@ -60,7 +120,25 @@ def n_cos(n: jax.Array, beta: jax.Array) -> jax.Array:
 
 
 def fresnel(pol: str, n_i, n_f, nc_i, nc_f):
-    """Amplitude r, t at an interface i -> f. ``nc`` is n cos(theta)."""
+    """Fresnel amplitude coefficients r, t at an interface i -> f.
+
+    Parameters
+    ----------
+    pol : str
+        ``"s"`` or ``"p"``; any value other than ``"s"`` is treated as p.
+    n_i, n_f : jax.Array
+        Complex refractive indices of the media on the incident (i) and far (f)
+        sides of the interface.
+    nc_i, nc_f : jax.Array
+        The product n cos(theta) in the two media (see :func:`n_cos`).
+
+    Returns
+    -------
+    r : jax.Array
+        Amplitude reflection coefficient for the E-field.
+    t : jax.Array
+        Amplitude transmission coefficient for the E-field.
+    """
     if pol == "s":
         den = nc_i + nc_f
         return (nc_i - nc_f) / den, 2 * nc_i / den
@@ -72,25 +150,67 @@ def fresnel(pol: str, n_i, n_f, nc_i, nc_f):
 
 
 def _power_norm(pol: str, n, nc):
-    """Quantity whose real part converts |amplitude|^2 into normal power flow."""
+    """Return the factor that converts ``|amplitude|^2`` into normal power flow.
+
+    Parameters
+    ----------
+    pol : str
+        ``"s"`` or ``"p"``; any value other than ``"s"`` is treated as p.
+    n : jax.Array
+        Complex refractive index of the medium.
+    nc : jax.Array
+        The product n cos(theta) in the medium.
+
+    Returns
+    -------
+    norm : jax.Array
+        Real factor: ``Re(nc)`` for s, ``Re(n conj(nc / n))`` for p.
+    """
     if pol == "s":
         return nc.real
     return (n * jnp.conj(nc / n)).real
 
 
 def _safe_div(a, b):
-    """a / b, or 0 where b == 0, with finite gradients on both branches.
+    """Return a / b, or 0 where b == 0, with finite gradients on both branches.
 
     b vanishes for the power normalisation of an evanescent medium (no
     propagating power, e.g. beyond the critical angle). Amplitudes normalised
     to it are then multiplied by zero power, so the quotient is set to 0.
+
+    Parameters
+    ----------
+    a : jax.Array
+        Numerator.
+    b : jax.Array
+        Denominator.
+
+    Returns
+    -------
+    quotient : jax.Array
+        ``a / b`` where ``b != 0``, else 0.
     """
     ok = b != 0
     return jnp.where(ok, a / jnp.where(ok, b, 1.0), 0.0)
 
 
 def _integral_exp(alpha, d):
-    """Integral of exp(-alpha x) over [0, d], safe as alpha*d -> 0."""
+    """Integrate exp(-alpha x) over [0, d], safe as alpha d -> 0.
+
+    Uses ``d (1 - alpha d / 2)`` when ``alpha d < 1e-8``.
+
+    Parameters
+    ----------
+    alpha : jax.Array
+        Power attenuation coefficient in 1/m.
+    d : jax.Array
+        Thickness in m, broadcastable against ``alpha``.
+
+    Returns
+    -------
+    integral : jax.Array
+        ``(1 - exp(-alpha d)) / alpha`` in m.
+    """
     ad = alpha * d
     small = ad < 1e-8
     alpha_safe = jnp.where(small, 1.0, alpha)
@@ -98,7 +218,23 @@ def _integral_exp(alpha, d):
 
 
 def _integral_osc(c_x, q, d):
-    """Integral of Re(c_x exp(i q x)) over [0, d], safe as q -> 0."""
+    """Integrate Re(c_x exp(i q x)) over [0, d], safe as q -> 0.
+
+    Parameters
+    ----------
+    c_x : jax.Array
+        Complex interference coefficient.
+    q : jax.Array
+        Interference wavenumber in 1/m.
+    d : jax.Array
+        Thickness in m, broadcastable against ``q``.
+
+    Returns
+    -------
+    integral : jax.Array
+        Real value of the integral, computed as
+        ``Re(c_x d exp(i q d / 2) sinc(q d / 2))``.
+    """
     qd = q * d
     # (exp(i q d) - 1) / (i q) = d exp(i q d / 2) sinc(q d / 2)
     val = c_x * d * jnp.exp(0.5j * qd) * jnp.sinc(qd / (2 * jnp.pi))
@@ -106,14 +242,58 @@ def _integral_osc(c_x, q, d):
 
 
 def layer_absorptance(c_f, c_b, c_x, alpha, q, d):
-    """Exact integral of the absorption profile over each layer."""
+    """Integrate the absorption profile exactly over each layer.
+
+    Parameters
+    ----------
+    c_f, c_b : jax.Array
+        Profile coefficients decaying from the left and right side of each
+        layer, shape ``(L, W)`` (or ``(W,)`` for one layer), in 1/m.
+    c_x : jax.Array
+        Complex interference coefficient, same shape as ``c_f``.
+    alpha : jax.Array
+        Power attenuation coefficient in 1/m, same shape as ``c_f``.
+    q : jax.Array
+        Interference wavenumber in 1/m, same shape as ``c_f``.
+    d : jax.Array
+        Thicknesses in m, shape ``(L,)``; broadcast over wavelengths when the
+        coefficients are 2-D.
+
+    Returns
+    -------
+    A : jax.Array
+        Layer absorptance, same shape as ``c_f``.
+    """
     d = d[:, None] if jnp.ndim(d) == 1 and jnp.ndim(c_f) == 2 else d
     e = _integral_exp(alpha, d)
     return c_f * e + c_b * e + _integral_osc(c_x, q, d)
 
 
 def profile(c_f, c_b, c_x, alpha, q, d, x):
-    """Evaluate A(x) for one layer. Coefficients (W,), positions x (P,) -> (P, W)."""
+    """Evaluate the absorption profile A(x) of one layer.
+
+    Parameters
+    ----------
+    c_f, c_b : jax.Array
+        Profile coefficients decaying from the layer's left and right side,
+        shape ``(W,)``, in 1/m.
+    c_x : jax.Array
+        Complex interference coefficient, shape ``(W,)``.
+    alpha : jax.Array
+        Power attenuation coefficient, shape ``(W,)``, in 1/m.
+    q : jax.Array
+        Interference wavenumber, shape ``(W,)``, in 1/m.
+    d : float or jax.Array
+        Layer thickness in m.
+    x : array_like
+        Depths from the layer's left side, shape ``(P,)``, in m.
+
+    Returns
+    -------
+    A : jax.Array
+        Absorbed power per unit length normalised to the incident power, shape
+        ``(P, W)``, in 1/m.
+    """
     x = jnp.asarray(x)[:, None]
     return (
         c_f * jnp.exp(-alpha * x)
@@ -128,6 +308,14 @@ def profile(c_f, c_b, c_x, alpha, q, d, x):
 
 
 class _Group(NamedTuple):
+    """Result of :func:`coherent_group` for one coherent group of ``N`` layers.
+
+    ``r`` and ``t`` are the complex amplitude coefficients of the whole group,
+    ``R`` and ``T`` its reflectance and transmittance, shape ``(W,)``. The
+    remaining fields are the per-layer profile and ``|E|^2`` coefficients of
+    :class:`OpticalResult`, shape ``(N, W)``, for unit incident power.
+    """
+
     r: jax.Array
     t: jax.Array
     R: jax.Array
@@ -145,9 +333,30 @@ class _Group(NamedTuple):
 def coherent_group(pol: str, n: jax.Array, nc: jax.Array, d: jax.Array, wl: jax.Array) -> _Group:
     """Solve a coherent group bounded by two semi-infinite media.
 
-    ``n`` and ``nc`` have shape (N + 2, W): incident medium, N layers, exit
-    medium. ``d`` has shape (N,). Light comes from the incident medium with unit
-    power.
+    Light comes from the incident medium with unit power. A backward pass
+    builds the reflection coefficient seen at each interface (Airy-type
+    recursion), a forward pass the forward amplitude in each layer; every
+    propagation phase factor has magnitude <= 1.
+
+    Parameters
+    ----------
+    pol : str
+        ``"s"`` or ``"p"``.
+    n : jax.Array
+        Complex refractive indices, shape ``(N + 2, W)``: incident medium,
+        ``N`` layers, exit medium.
+    nc : jax.Array
+        The product n cos(theta) for the same media, shape ``(N + 2, W)``.
+    d : jax.Array
+        Layer thicknesses, shape ``(N,)``, in m.
+    wl : jax.Array
+        Vacuum wavelengths, shape ``(W,)``, in m.
+
+    Returns
+    -------
+    group : _Group
+        Amplitude coefficients ``r``, ``t``, reflectance ``R``, transmittance
+        ``T`` and per-layer profile and ``|E|^2`` coefficients, shape ``(N, W)``.
     """
     num_layers = n.shape[0] - 2
     rs, ts = [], []
@@ -232,7 +441,34 @@ def coherent_group(pol: str, n: jax.Array, nc: jax.Array, d: jax.Array, wl: jax.
 
 
 def _mirror_coeffs(f, b, x, q, d):
-    """Coefficients of a profile solved from the right, mapped to left-to-right x."""
+    """Map profile coefficients solved from the right to left-to-right depth x.
+
+    A profile computed on the reversed layer order (light from the right) is
+    rewritten in the original orientation: the two decaying terms swap and the
+    interference coefficient becomes ``conj(c_x exp(i q d))``.
+
+    Parameters
+    ----------
+    f, b : jax.Array
+        Coefficients decaying from the left and right side in the reversed
+        frame, shape ``(N, W)``, in reversed layer order.
+    x : jax.Array
+        Complex interference coefficients in the reversed frame, shape
+        ``(N, W)``, in reversed layer order.
+    q : jax.Array
+        Interference wavenumbers, shape ``(N, W)``, in reversed layer order.
+    d : jax.Array
+        Layer thicknesses, shape ``(N,)``, in m, in original layer order.
+
+    Returns
+    -------
+    c_f : jax.Array
+        Coefficient decaying from the left side, original layer order.
+    c_b : jax.Array
+        Coefficient decaying from the right side, original layer order.
+    c_x : jax.Array
+        Complex interference coefficient, original layer order.
+    """
     return b[::-1], f[::-1], jnp.conj(x[::-1] * jnp.exp(1j * q[::-1] * d[:, None]))
 
 
@@ -242,6 +478,37 @@ def _mirror_coeffs(f, b, x, q, d):
 
 
 def _solve_pol(pol, n, d, n_in, n_out, wl, angle, incoherent):
+    """Solve the full stack for one polarization.
+
+    The incoherent layers split the stack into coherent groups; each group is
+    solved with :func:`coherent_group` from both sides, and the groups are
+    connected by an intensity recursion through the incoherent layers. The
+    integrated absorptance of each incoherent layer is obtained by flux balance
+    (as Byrnes' ``inc_tmm``) and its Beer-Lambert profile is rescaled to match,
+    so R + T + sum(A) is exactly 1.
+
+    Parameters
+    ----------
+    pol : str
+        ``"s"`` or ``"p"``.
+    n : jax.Array
+        Complex refractive indices of the layers, shape ``(L, W)``.
+    d : jax.Array
+        Layer thicknesses, shape ``(L,)``, in m.
+    n_in, n_out : jax.Array
+        Complex indices of the incident and exit media, shape ``(W,)``.
+    wl : jax.Array
+        Vacuum wavelengths, shape ``(W,)``, in m.
+    angle : jax.Array
+        Angle of incidence in the incident medium, in rad.
+    incoherent : tuple of bool
+        One flag per layer, ``True`` for an incoherent layer.
+
+    Returns
+    -------
+    result : OpticalResult
+        Reflectance, transmittance, layer absorptance and profile coefficients.
+    """
     num_layers = n.shape[0]
     media_n = jnp.concatenate([n_in[None], n, n_out[None]], axis=0)  # (L + 2, W)
     beta = n_in.real * jnp.sin(angle)
@@ -368,6 +635,21 @@ def _solve_pol(pol, n, d, n_in, n_out, wl, angle, incoherent):
 
 
 def _average(a: OpticalResult, b: OpticalResult) -> OpticalResult:
+    """Average two results (s and p) into an unpolarized one.
+
+    ``alpha``, ``q`` and ``d`` are taken from ``a``.
+
+    Parameters
+    ----------
+    a, b : OpticalResult
+        Results for the two polarizations.
+
+    Returns
+    -------
+    result : OpticalResult
+        Mean of the reflectance, transmittance, absorptance and profile
+        coefficients.
+    """
     return OpticalResult(
         0.5 * (a.R + b.R),
         0.5 * (a.T + b.T),
@@ -396,15 +678,40 @@ def solve_arrays(
 ) -> OpticalResult:
     """Solve a stack given as arrays.
 
+    This is the forward solve on plain arrays; ``"unpolarized"`` averages the
+    s and p results. ``solve_arrays_jit`` is the jitted version with
+    ``incoherent`` and ``pol`` static.
+
     Parameters
     ----------
-    n : (L, W) complex refractive index of each layer.
-    d : (L,) thicknesses in m.
-    n_in, n_out : (W,) complex index of the incident and exit media.
-    wavelengths : (W,) vacuum wavelengths in m.
-    angle : angle of incidence in radians (in the incident medium).
-    incoherent : static tuple of L booleans.
-    pol : 's', 'p' or 'unpolarized'.
+    n : jax.Array
+        Complex refractive index of each layer, shape ``(L, W)``.
+    d : jax.Array
+        Layer thicknesses, shape ``(L,)``, in m.
+    n_in, n_out : jax.Array
+        Complex index of the incident and exit media, shape ``(W,)``. Only the
+        real part of ``n_in`` enters the Snell invariant.
+    wavelengths : jax.Array
+        Vacuum wavelengths, shape ``(W,)``, in m.
+    angle : jax.Array or float
+        Angle of incidence in the incident medium, in rad.
+    incoherent : sequence of bool
+        One flag per layer, ``True`` for an incoherent layer; static under
+        :func:`jax.jit`.
+    pol : str, optional
+        ``"s"``, ``"p"`` or ``"unpolarized"``. Default is ``"unpolarized"``.
+
+    Returns
+    -------
+    result : OpticalResult
+        Reflectance, transmittance, layer absorptance and absorption-profile
+        coefficients.
+
+    Raises
+    ------
+    ValueError
+        If ``incoherent`` does not have one entry per layer, or ``pol`` is not
+        one of ``"s"``, ``"p"``, ``"unpolarized"``.
     """
     incoherent = tuple(bool(x) for x in incoherent)
     if len(incoherent) != n.shape[0]:
@@ -429,7 +736,23 @@ solve_arrays_jit = jax.jit(solve_arrays, static_argnames=("incoherent", "pol"))
 
 
 def reverse_result(res: OpticalResult) -> OpticalResult:
-    """Map a result solved on the reversed stack back to the original orientation."""
+    """Map a result solved on the reversed stack back to the original orientation.
+
+    Layer arrays are reversed and the profile and ``|E|^2`` coefficients are
+    rewritten for depth measured from each layer's original left side. ``R``
+    and ``T`` are kept as they are (they refer to illumination of the reversed
+    stack).
+
+    Parameters
+    ----------
+    res : OpticalResult
+        Result of a solve on the reversed layer order.
+
+    Returns
+    -------
+    result : OpticalResult
+        The same result with layers in the original order.
+    """
     d = res.d[::-1]
     c_f, c_b, c_x = _mirror_coeffs(res.c_f, res.c_b, res.c_x, res.q, d)
     e_f, e_b, e_x = _mirror_coeffs(res.e_f, res.e_b, res.e_x, res.q, d)

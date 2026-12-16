@@ -54,6 +54,7 @@ myst_heading_anchors = 3
 autodoc_member_order = 'bysource'
 autodoc_typehints = 'description'
 napoleon_numpy_docstring = True
+napoleon_use_ivar = True  # Attributes sections as :ivar:, no duplicates of autodoc members
 intersphinx_mapping = {
     'python': ('https://docs.python.org/3', None),
     'numpy': ('https://numpy.org/doc/stable/', None),
